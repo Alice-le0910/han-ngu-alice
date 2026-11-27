@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hán ngữ Alice" />
+  <meta name="theme-color" content="#F472B6" />
+  <link id="appFavicon" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <title>Hán ngữ Alice 🌸 — Học Từ Vựng Tiếng Trung Thông Minh</title>
   
   <!-- Tailwind CSS -->
@@ -606,6 +612,12 @@
 
         <!-- Audio Player Box (Hidden Hanzi) -->
         <div class="bg-gradient-to-br from-blush-50 to-rosepetal-100/60 rounded-3xl p-6 border border-rosepetal-200 text-center space-y-4 mb-5">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-semibold text-ink-700">Lọc bài học:</span>
+            <select id="dictationLessonFilter" onchange="initDictation()" class="px-3 py-1 rounded-xl bg-white border border-rosepetal-200 text-xs font-bold text-ink-800 focus:outline-none">
+              <option value="all">Tất cả bài học</option>
+            </select>
+          </div>
           <p class="text-xs font-semibold text-ink-700/75">Lắng nghe phát âm và gõ lại Pinyin (có dấu hoặc không dấu) hoặc Chữ Hán:</p>
           
           <div class="flex items-center justify-center gap-3">
@@ -665,10 +677,10 @@
         <!-- Game Header Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-blush-100">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-ink-800">🧩 Ghép thẻ tốc độ</h3>
-            <p class="text-xs text-ink-700/75">Chạm nối 6 cặp Chữ Hán với Nghĩa Việt & Pinyin nhanh nhất có thể!</p>
-          </div>
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <select id="matchLessonFilter" onchange="initMatchGame()" class="px-3 py-2 rounded-2xl bg-blush-50 border border-blush-200 text-xs font-bold text-ink-800 focus:outline-none">
+              <option value="all">Tất cả bài</option>
+            </select>
             <div class="px-3.5 py-2 rounded-2xl bg-rosepetal-100 text-rosepetal-600 font-bold text-sm flex items-center gap-1.5">
               <i data-lucide="timer" class="w-4 h-4"></i>
               <span id="matchTimerDisplay">0.0s</span>
@@ -699,119 +711,7 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- TAB 5: STROKE ORDER (HANZIWRITER) & HANDWRITING CANVAS    -->
-    <!-- ========================================================= -->
-    <section id="view-writing" class="tab-view hidden animate-fade-in">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        
-        <!-- Left Word Selector -->
-        <div class="lg:col-span-4 bg-white rounded-3xl p-4 border border-blush-200 shadow-card flex flex-col max-h-[540px]">
-          <div class="mb-3">
-            <h3 class="font-bold text-base text-ink-800">Chọn từ cần luyện viết</h3>
-            <p class="text-xs text-ink-700/70">Xem hoạt ảnh thứ tự nét & tập tô chấm điểm</p>
-          </div>
-          <div id="writingWordSelector" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
-        </div>
-
-        <!-- Right Practice Area -->
-        <div class="lg:col-span-8 space-y-5">
-          <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-              <div id="writingSelectedEmoji" class="w-12 h-12 rounded-2xl bg-rosepetal-100 flex items-center justify-center text-2xl">✍️</div>
-              <div>
-                <div class="flex items-center gap-2.5">
-                  <span id="writingSelectedWord" class="font-chinese text-3xl font-bold text-ink-800">你好</span>
-                  <span id="writingSelectedPinyin" class="text-base font-bold text-rosepetal-600">nǐ hǎo</span>
-                  <button onclick="speakText(currentWritingWord?.hanzi || '你好')" class="p-1.5 rounded-lg bg-rosepetal-100 text-rosepetal-600 hover:bg-rosepetal-200 transition">
-                    <i data-lucide="volume-2" class="w-4 h-4"></i>
-                  </button>
-                </div>
-                <p id="writingSelectedMeaning" class="text-sm text-ink-700 font-medium mt-0.5">Xin chào</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-semibold text-ink-700/70">Chọn từng chữ:</span>
-              <div id="charPillsContainer" class="flex items-center gap-1.5"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Box 1: HanziWriter Animated Stroke Order -->
-            <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-col items-center">
-              <div class="w-full flex items-center justify-between mb-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-rosepetal-600">1. Thứ tự nét (Bút thuận)</span>
-                <span id="strokeStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blush-100 text-ink-700">Xem mẫu</span>
-              </div>
-
-              <div id="hanziWriterTarget" class="mizige-grid w-[220px] h-[220px] rounded-2xl border-2 border-rosepetal-200 shadow-inner flex items-center justify-center overflow-hidden"></div>
-
-              <div class="grid grid-cols-2 gap-2 w-full mt-4">
-                <button onclick="animateHanziStroke()" class="py-2 px-3 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Chạy nét mẫu
-                </button>
-                <button onclick="startHanziStrokeQuiz()" class="py-2 px-3 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
-                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Tập tô chấm điểm
-                </button>
-              </div>
-              <p id="hanziQuizFeedback" class="text-xs text-center text-ink-700/75 mt-2.5 min-h-[18px]">
-                Bấm "Tập tô chấm điểm" rồi viết theo thứ tự nét trên ô Mễ Tự Cách.
-              </p>
-            </div>
-
-            <!-- Box 2: Freehand Calligraphy Pad -->
-            <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-col items-center">
-              <div class="w-full flex items-center justify-between mb-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-lavender-600">2. Bảng tự luyện viết tay</span>
-                <div class="flex items-center gap-2">
-                  <button onclick="toggleBrushColor()" id="brushColorBtn" class="w-5 h-5 rounded-full bg-ink-800 border-2 border-white shadow-xs" title="Đổi màu mực bút"></button>
-                  <label class="inline-flex items-center gap-1 text-xs font-semibold text-ink-700 cursor-pointer">
-                    <input type="checkbox" id="toggleWatermarkChar" checked onchange="drawWatermarkOnCanvas()" class="rounded text-rosepetal-500" />
-                    <span>Chữ mờ</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="relative w-[220px] h-[220px] rounded-2xl border-2 border-lavender-200 overflow-hidden mizige-grid">
-                <div id="canvasWatermark" class="absolute inset-0 flex items-center justify-center font-chinese text-[155px] text-rosepetal-500/15 pointer-events-none select-none leading-none">
-                  你
-                </div>
-                <canvas id="freehandCanvas" width="220" height="220" class="relative z-10 w-full h-full touch-none cursor-crosshair"></canvas>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 w-full mt-4">
-                <button onclick="clearFreehandCanvas()" class="py-2 px-3 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-800 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Xóa bảng
-                </button>
-                <button onclick="nextWritingWord()" class="py-2 px-3 rounded-xl bg-lavender-500 hover:bg-lavender-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
-                  <span>Từ tiếp theo</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-              <p class="text-xs text-center text-ink-700/75 mt-2.5">
-                Hỗ trợ viết bằng chuột hoặc ngón tay / Apple Pencil trên iPhone & iPad.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 6: REFLEX QUIZ                                        -->
-    <!-- ========================================================= -->
-    <section id="view-quiz" class="tab-view hidden animate-fade-in">
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-blush-200 shadow-card">
-        
-        <!-- Quiz Mode Selector -->
-        <div id="quizSetupPanel">
-          <div class="text-center mb-6">
-            <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rosepetal-100 text-rosepetal-600 text-2xl mb-3">🌸</span>
-            <h3 class="text-xl sm:text-2xl font-bold text-ink-800">Trắc nghiệm phản xạ từ vựng</h3>
-            <p class="text-sm text-ink-700/75 mt-1">Chọn hình thức kiểm tra cho thư mục hiện tại</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             <button onclick="startQuiz('hanzi-to-meaning')" class="p-4 rounded-2xl border-2 border-blush-200 hover:border-rosepetal-400 bg-blush-50/60 hover:bg-rosepetal-100/50 text-left transition group">
               <span class="text-xl block mb-1.5">🀄</span>
               <p class="font-bold text-sm text-ink-800 group-hover:text-rosepetal-600">Nhìn Chữ Hán</p>
@@ -832,7 +732,7 @@
           </div>
         </div>
 
-        <!-- Active Quiz Panel -->
+        <!-- Active Quiz Question Panel -->
         <div id="quizActivePanel" class="hidden space-y-5">
           <div class="flex items-center justify-between gap-3">
             <span id="quizProgressText" class="text-xs font-bold text-rosepetal-600 bg-rosepetal-100 px-3 py-1 rounded-full">Câu 1 / 10</span>
@@ -843,11 +743,9 @@
           </div>
 
           <div class="bg-blush-50 rounded-2xl p-6 text-center border border-blush-200">
-            <p id="quizPromptInstruction" class="text-xs font-bold uppercase tracking-wider text-ink-700/60 mb-2">Chọn nghĩa đúng của từ sau:</p>
-            <div id="quizPromptDisplay" class="font-chinese text-4xl sm:text-5xl font-bold text-ink-800 my-2">
-              谢谢
-            </div>
-            <button id="quizReplayAudioBtn" onclick="replayQuizAudio()" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 text-xs font-bold transition">
+            <p id="quizPromptInstruction" class="text-xs font-semibold uppercase tracking-wider text-ink-700/60 mb-2">Chọn nghĩa đúng của từ sau:</p>
+            <div id="quizPromptDisplay" class="font-chinese text-4xl sm:text-5xl font-bold text-ink-800 my-2">你好</div>
+            <button id="quizReplayAudioBtn" onclick="replayQuizAudio()" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 text-xs font-semibold transition">
               <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm
             </button>
           </div>
@@ -855,26 +753,26 @@
           <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
           <div id="quizFeedbackBar" class="hidden pt-2 flex items-center justify-between gap-3">
-            <p id="quizFeedbackMessage" class="text-sm font-bold"></p>
-            <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-bold flex items-center gap-1.5 shadow-soft transition">
+            <p id="quizFeedbackMessage" class="text-sm font-semibold"></p>
+            <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-semibold flex items-center gap-1.5 shadow-soft transition">
               <span>Tiếp tục</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <!-- Quiz Result Panel -->
+        <!-- Quiz Summary Panel -->
         <div id="quizResultPanel" class="hidden text-center py-4 space-y-4">
           <div class="text-5xl">🎉</div>
-          <h3 class="text-2xl font-bold text-ink-800">Hoàn thành bài trắc nghiệm!</h3>
+          <h3 class="text-2xl font-bold text-ink-800">Hoàn thành bài luyện tập!</h3>
           <p id="quizFinalScoreText" class="text-base text-ink-700">Alice trả lời đúng <strong class="text-rosepetal-600">8/10</strong> câu hỏi.</p>
-          <p class="text-xs font-semibold text-amber-700 bg-butter-100 inline-block px-3.5 py-1.5 rounded-xl">
-            Các câu trả lời nhầm đã được tự động gắn sao ★ để Alice ôn tập lại.
+          <p class="text-xs text-amber-700 bg-butter-100 inline-block px-3.5 py-1.5 rounded-xl">
+            Các từ trả lời nhầm đã được tự động gắn sao ★ để Alice ôn lại.
           </p>
           <div class="pt-3 flex items-center justify-center gap-3">
-            <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-bold transition">
+            <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-semibold transition">
               Luyện tập tiếp
             </button>
-            <button onclick="switchTab('list')" class="px-5 py-2.5 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-800 text-sm font-bold transition">
+            <button onclick="switchTab('list')" class="px-5 py-2.5 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-800 text-sm font-semibold transition">
               Về danh sách từ
             </button>
           </div>
@@ -886,15 +784,13 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL: ADD SINGLE WORD OR BULK IMPORT (CSV / EXCEL)       -->
+  <!-- MODAL: ADD / EDIT SINGLE WORD OR BULK IMPORT              -->
   <!-- ========================================================= -->
   <div id="addWordModal" class="fixed inset-0 z-50 bg-ink-800/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full border border-blush-200 shadow-2xl overflow-hidden animate-fade-in">
       <div class="px-6 py-4 border-b border-blush-100 flex items-center justify-between bg-blush-50">
         <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-rosepetal-500 text-white flex items-center justify-center">
-            <i data-lucide="folder-plus" class="w-4 h-4"></i>
-          </span>
+          <span class="w-8 h-8 rounded-xl bg-rosepetal-500 text-white flex items-center justify-center">🌸</span>
           <h3 class="font-bold text-lg text-ink-800">Cập nhật từ vựng — Hán ngữ Alice 🌸</h3>
         </div>
         <button onclick="closeAddWordModal()" class="p-1.5 rounded-lg text-ink-700 hover:bg-blush-200 transition">
@@ -902,8 +798,8 @@
         </button>
       </div>
 
-      <!-- Modal Tabs -->
-      <div class="px-6 pt-4 flex gap-3 border-b border-blush-100">
+      <!-- Modal Mode Tabs -->
+      <div class="px-6 pt-4 flex gap-2 border-b border-blush-100">
         <button onclick="switchAddModalTab('single')" id="modalTabSingle" class="pb-2.5 px-3 text-sm font-bold border-b-2 border-rosepetal-500 text-rosepetal-600 transition">
           Thêm từng từ lẻ
         </button>
@@ -913,9 +809,11 @@
       </div>
 
       <div class="p-6 max-h-[75vh] overflow-y-auto">
+        <!-- Target Folder Selector -->
         <div class="mb-4">
           <label class="block text-xs font-bold text-ink-700 mb-1">Lưu vào thư mục:</label>
-          <select id="modalTargetFolder" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-blush-200 text-sm font-bold text-ink-800 focus:outline-none focus:border-rosepetal-400"></select>
+          <select id="modalTargetFolder" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-blush-200 text-sm font-semibold text-ink-800 focus:outline-none focus:border-rosepetal-400">
+          </select>
         </div>
 
         <!-- Tab 1: Single Word Form -->
@@ -1830,7 +1728,7 @@
       const folderWords = getFolderWords();
       const lessons = [...new Set(folderWords.map(w => w.lesson).filter(Boolean))];
 
-      ['lessonFilterSelect', 'fcLessonFilter'].forEach(selectId => {
+      ['lessonFilterSelect', 'fcLessonFilter', 'dictationLessonFilter', 'matchLessonFilter', 'quizLessonFilter'].forEach(selectId => {
         const select = document.getElementById(selectId);
         if (!select) return;
         const prevVal = select.value;
@@ -1937,6 +1835,13 @@
 
             <p class="text-base font-bold text-ink-800 mt-3">${word.meaning}</p>
 
+            ${word.radicalInfo ? `
+              <div class="mt-2 px-3 py-2 rounded-xl bg-lavender-100/55 border border-lavender-200/80 text-xs font-body">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-lavender-600 block">🧩 Cấu tạo chữ & Bộ thủ</span>
+                <p class="text-ink-800 font-medium mt-0.5 leading-relaxed">${word.radicalInfo}</p>
+              </div>
+            ` : ''}
+
             ${word.example_cn ? `
               <div class="mt-2.5 p-2.5 rounded-xl bg-blush-50 border border-blush-100 text-xs space-y-0.5 font-body">
                 <div class="flex items-center justify-between gap-2">
@@ -1959,9 +1864,15 @@
               <span>${word.mastered ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}</span>
             </button>
 
-            <button onclick="deleteWord('${word.id}')" class="text-ink-700/40 hover:text-rosepetal-500 p-1 rounded-lg transition" title="Xóa từ">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
+            <div class="flex items-center gap-1">
+              <button onclick="openEditWordModal('${word.id}')" class="text-ink-700/60 hover:text-lavender-600 px-2 py-1 rounded-lg hover:bg-lavender-100/60 font-semibold inline-flex items-center gap-1 transition" title="Chỉnh sửa từ này">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                <span>Sửa</span>
+              </button>
+              <button onclick="deleteWord('${word.id}')" class="text-ink-700/40 hover:text-rosepetal-500 p-1 rounded-lg transition" title="Xóa từ">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           </div>
         </div>
       `}).join('');
@@ -2262,7 +2173,9 @@
     // 7. TAB 3: DICTATION (NGHE & CHÉP CHÍNH TẢ)
     // =========================================================================
     function initDictation() {
-      const pool = getFolderWords();
+      const lessonFilter = document.getElementById('dictationLessonFilter')?.value || 'all';
+      let pool = getFolderWords();
+      if (lessonFilter !== 'all') pool = pool.filter(w => w.lesson === lessonFilter);
       dictationDeck = [...pool].sort(() => Math.random() - 0.5);
       dictationIndex = 0;
       renderDictationWord();
@@ -2378,9 +2291,11 @@
       const bestTime = matchBestMap[currentFolderId];
       bestDisplay.textContent = typeof bestTime === 'number' ? `${bestTime.toFixed(1)}s` : '--';
 
-      const pool = getFolderWords();
+      const lessonFilter = document.getElementById('matchLessonFilter')?.value || 'all';
+      let pool = getFolderWords();
+      if (lessonFilter !== 'all') pool = pool.filter(w => w.lesson === lessonFilter);
       if (pool.length < 2) {
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-ink-700/75">Thư mục cần ít nhất 2 từ vựng để chơi ghép thẻ tốc độ.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-ink-700/75">Bài học hoặc thư mục cần ít nhất 2 từ vựng để chơi ghép thẻ tốc độ.</div>`;
         return;
       }
 
@@ -2708,9 +2623,11 @@
     }
 
     function startQuiz(mode) {
-      const pool = getFolderWords();
+      const lessonFilter = document.getElementById('quizLessonFilter')?.value || 'all';
+      let pool = getFolderWords();
+      if (lessonFilter !== 'all') pool = pool.filter(w => w.lesson === lessonFilter);
       if (pool.length < 2) {
-        showToast('Thư mục cần ít nhất 2 từ vựng để tạo bài trắc nghiệm!', '⚠️');
+        showToast('Bài học hoặc thư mục cần ít nhất 2 từ vựng để tạo bài trắc nghiệm!', '⚠️');
         return;
       }
 
@@ -2850,6 +2767,7 @@
     // =========================================================================
     let pendingSingleImageData = '';
     let quickImageTargetWordId = null;
+    let editingWordId = null;
     let pendingSingleWordCandidate = null;
     let pendingSingleExistingId = null;
     let pendingBulkParsedBatch = null;
@@ -3033,8 +2951,14 @@
     }
 
     function openAddWordModal() {
+      editingWordId = null;
       const modal = document.getElementById('addWordModal');
       const select = document.getElementById('modalTargetFolder');
+      document.getElementById('singleWordForm').reset();
+      clearSingleWordImage();
+      document.getElementById('modalTabSingle').textContent = 'Thêm từng từ lẻ';
+      document.getElementById('modalTabBulk').classList.remove('hidden');
+      switchAddModalTab('single');
       if (currentFolderId !== 'starred' && currentFolderId !== 'srs-due') {
         select.value = currentFolderId;
       }
@@ -3044,7 +2968,45 @@
       lucide.createIcons();
     }
 
+    function openEditWordModal(wordId) {
+      const target = words.find(w => w.id === wordId);
+      if (!target) return;
+
+      editingWordId = wordId;
+      const modal = document.getElementById('addWordModal');
+      const select = document.getElementById('modalTargetFolder');
+      select.value = target.folderId || 'hanngu-1';
+
+      switchAddModalTab('single');
+      document.getElementById('modalTabSingle').textContent = 'Chỉnh sửa từ vựng';
+      document.getElementById('modalTabBulk').classList.add('hidden');
+
+      document.getElementById('inputHanzi').value = target.hanzi || '';
+      document.getElementById('inputPinyin').value = target.pinyin || '';
+      document.getElementById('inputMeaning').value = target.meaning || '';
+      document.getElementById('inputHanViet').value = target.hanviet || '';
+      document.getElementById('inputLesson').value = target.lesson || 'Bài mở rộng';
+      document.getElementById('inputEmoji').value = target.emoji || '🌸';
+      document.getElementById('inputRadical').value = target.radicalInfo || '';
+      document.getElementById('inputExampleZh').value = target.example_cn || '';
+      document.getElementById('inputExamplePy').value = target.example_py || '';
+      document.getElementById('inputExampleVi').value = target.example_vi || '';
+
+      if (target.image) {
+        pendingSingleImageData = target.image;
+        document.getElementById('inputImageUrl').value = target.image.startsWith('data:') ? '' : target.image;
+        showSingleImagePreview(target.image);
+      } else {
+        clearSingleWordImage();
+      }
+
+      hideSingleDuplicateBox();
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
     function closeAddWordModal() {
+      editingWordId = null;
       hideSingleDuplicateBox();
       hideBulkDuplicateBox();
       document.getElementById('addWordModal').classList.add('hidden');
@@ -3089,6 +3051,32 @@
       const meaning = document.getElementById('inputMeaning').value.trim();
 
       if (!hanzi || !pinyin || !meaning) return;
+
+      if (editingWordId) {
+        const idx = words.findIndex(w => w.id === editingWordId);
+        if (idx !== -1) {
+          const old = words[idx];
+          const updatedWord = {
+            ...old,
+            folderId: targetFolder,
+            lesson: document.getElementById('inputLesson').value.trim() || 'Từ mới',
+            hanzi,
+            pinyin,
+            pinyinPlain: stripPinyinTones(pinyin),
+            meaning,
+            hanviet: document.getElementById('inputHanViet').value.trim().toUpperCase(),
+            emoji: document.getElementById('inputEmoji').value.trim() || '🌸',
+            radicalInfo: document.getElementById('inputRadical').value.trim() || `Cấu tạo gồm ${Array.from(hanzi).length} chữ Hán: ${hanzi}.`,
+            example_cn: document.getElementById('inputExampleZh').value.trim(),
+            example_py: document.getElementById('inputExamplePy').value.trim(),
+            example_vi: document.getElementById('inputExampleVi').value.trim(),
+            image: pendingSingleImageData
+          };
+          words[idx] = updatedWord;
+          await commitSingleWord(updatedWord, targetFolder, 'replace');
+          return;
+        }
+      }
 
       const newWord = createWord(
         targetFolder,
@@ -3535,12 +3523,77 @@
     });
 
     window.onload = async function () {
+      generateSakuraAppIcon();
       await loadState();
       updateStreakUI();
       renderSidebar();
       initFreehandCanvas();
       selectFolder('hanngu-1');
     };
+
+    function generateSakuraAppIcon() {
+      try {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Rounded squircle pink pastel gradient background
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#F472B6');
+        grad.addColorStop(1, '#DB2777');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, 58);
+        ctx.fill();
+
+        // 5-petal sakura blossom
+        ctx.save();
+        ctx.translate(size / 2, size / 2 + 4);
+        for (let i = 0; i < 5; i++) {
+          ctx.save();
+          ctx.rotate((i * 2 * Math.PI) / 5);
+          ctx.fillStyle = '#FBCFE8';
+          ctx.beginPath();
+          ctx.moveTo(0, -10);
+          ctx.bezierCurveTo(-34, -36, -32, -82, -6, -90);
+          ctx.lineTo(0, -78);
+          ctx.lineTo(6, -90);
+          ctx.bezierCurveTo(32, -82, 34, -36, 0, -10);
+          ctx.fill();
+          ctx.restore();
+        }
+        // White center & stamens
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 0, 12, 0, Math.PI * 2);
+        ctx.fill();
+        for (let i = 0; i < 5; i++) {
+          const angle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          const sx = Math.cos(angle) * 26;
+          const sy = Math.sin(angle) * 26;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(sx, sy);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const fav = document.getElementById('appFavicon');
+        const appleIcon = document.getElementById('appleTouchIcon');
+        if (fav) fav.href = dataUrl;
+        if (appleIcon) appleIcon.href = dataUrl;
+      } catch (err) {
+        console.error('Icon generation skipped:', err);
+      }
+    }
   </script>
 </body>
 </html>
