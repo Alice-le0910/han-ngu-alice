@@ -1,0 +1,3546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hán ngữ Alice 🌸 — Học Từ Vựng Tiếng Trung Thông Minh</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Quicksand, Be Vietnam Pro & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- HanziWriter CDN for Stroke Order Animation & Quiz -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  
+  <!-- SheetJS (XLSX) CDN for direct Excel (.xlsx / .xls / .csv) file upload -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Quicksand"', '"Be Vietnam Pro"', 'sans-serif'],
+            body: ['"Be Vietnam Pro"', 'sans-serif'],
+            chinese: ['"Noto Sans SC"', 'KaiTi', 'STKaiti', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF5F7',
+              100: '#FDF2F5',
+              200: '#FCE7F3',
+              300: '#FBCFE8',
+            },
+            rosepetal: {
+              100: '#FCE7F3',
+              200: '#FBCFE8',
+              300: '#F9A8D4',
+              400: '#F472B6',
+              500: '#EC4899',
+              600: '#DB2777',
+            },
+            lavender: {
+              100: '#F3E8FF',
+              200: '#E9D5FF',
+              400: '#C084FC',
+              500: '#A855F7',
+              600: '#9333EA',
+            },
+            mint: {
+              100: '#ECFDF5',
+              200: '#A7F3D0',
+              500: '#10B981',
+              600: '#059669',
+            },
+            butter: {
+              100: '#FFFBEB',
+              200: '#FDE68A',
+              400: '#FBBF24',
+              500: '#F59E0B',
+            },
+            ink: {
+              700: '#5C4D54',
+              800: '#3B2D34',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 28px -8px rgba(236, 72, 153, 0.18)',
+            'card': '0 4px 20px -2px rgba(59, 45, 52, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF5F7;
+      color: #3B2D34;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F9A8D4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EC4899;
+    }
+
+    /* Flashcard 3D Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Mi Zi Ge (Mễ Tự Cách) Pastel Pink Grid */
+    .mizige-grid {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(236, 72, 153, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 72, 153, 0.28) 1px, transparent 1px),
+        linear-gradient(45deg, transparent 49.4%, rgba(236, 72, 153, 0.18) 49.4%, rgba(236, 72, 153, 0.18) 50.6%, transparent 50.6%),
+        linear-gradient(-45deg, transparent 49.4%, rgba(236, 72, 153, 0.18) 49.4%, rgba(236, 72, 153, 0.18) 50.6%, transparent 50.6%);
+      background-size: 50% 50%, 50% 50%, 100% 100%, 100% 100%;
+      background-position: center center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+
+    @keyframes popMatch {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(0.92); opacity: 0.25; }
+    }
+    .matched-card {
+      animation: popMatch 0.35s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake-card {
+      animation: shakeError 0.28s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row font-sans antialiased selection:bg-rosepetal-200 selection:text-ink-800">
+
+  <!-- Mobile Sticky Top Bar -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-blush-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="mobileMenuBtn" class="p-2 rounded-xl bg-blush-100 text-ink-800 hover:bg-rosepetal-100 transition shrink-0" aria-label="Mở menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div class="min-w-0">
+        <h1 class="font-bold text-base leading-tight text-ink-800 truncate">Hán ngữ Alice 🌸</h1>
+        <p id="mobileCurrentFolderLabel" class="text-[11px] text-rosepetal-600 font-semibold truncate">Giáo trình Hán ngữ 1</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span class="px-2.5 py-1 rounded-xl bg-butter-100 border border-butter-200 text-amber-700 text-xs font-bold flex items-center gap-1">
+        🔥 <span id="mobileStreakCount">0</span>
+      </span>
+      <button onclick="openAddWordModal()" class="px-3 py-1.5 rounded-xl bg-rosepetal-500 text-white text-xs font-bold flex items-center gap-1 shadow-xs active:scale-95 transition">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm từ
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-ink-800/30 backdrop-blur-xs z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- Left Navigation Sidebar -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-blush-200 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+    <!-- Brand Logo -->
+    <div class="p-5 border-b border-blush-100 flex items-center justify-between bg-gradient-to-r from-blush-50 to-white">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rosepetal-400 to-rosepetal-600 text-white font-bold text-xl flex items-center justify-center shadow-soft">
+          🌸
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-ink-800">Hán ngữ Alice 🌸</h1>
+          <p class="text-xs text-ink-700/75 font-medium">Góc học tập thông minh</p>
+        </div>
+      </div>
+      <button class="lg:hidden p-1.5 rounded-lg text-ink-700 hover:bg-blush-100" onclick="toggleMobileSidebar(false)">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Smart & Textbook Folders -->
+    <div class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      
+      <!-- Smart Folders: SRS Due Today & Starred -->
+      <div class="space-y-1.5">
+        <div class="px-3 mb-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-ink-700/60">Thư mục thông minh</span>
+        </div>
+
+        <button onclick="selectFolder('srs-due')" id="folder-btn-srs-due"
+          class="folder-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosepetal-100/70 text-rosepetal-600 hover:bg-rosepetal-100 border border-rosepetal-200">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-7 h-7 rounded-xl bg-white text-rosepetal-500 flex items-center justify-center shadow-2xs shrink-0">
+              ⏰
+            </span>
+            <span class="truncate">Cần ôn hôm nay</span>
+          </span>
+          <span id="count-srs-due" class="text-xs px-2 py-0.5 rounded-full bg-rosepetal-500 text-white font-bold shadow-2xs">0</span>
+        </button>
+
+        <button onclick="selectFolder('starred')" id="folder-btn-starred"
+          class="folder-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-butter-100/80 text-amber-800 hover:bg-butter-100 border border-butter-200">
+          <span class="flex items-center gap-2.5 truncate">
+            <span class="w-7 h-7 rounded-xl bg-white text-amber-500 flex items-center justify-center shadow-2xs shrink-0">
+              ★
+            </span>
+            <span class="truncate">Từ khó đã đánh dấu</span>
+          </span>
+          <span id="count-starred" class="text-xs px-2 py-0.5 rounded-full bg-amber-400 text-white font-bold shadow-2xs">0</span>
+        </button>
+      </div>
+
+      <!-- Group 1: Giáo trình Chuẩn Hán ngữ 1 - 6 -->
+      <div>
+        <div class="px-3 mb-2 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rosepetal-600">Giáo trình Hán ngữ (1–6)</span>
+          <span class="w-2 h-2 rounded-full bg-rosepetal-400"></span>
+        </div>
+        <div id="group-hanngu-list" class="space-y-1"></div>
+      </div>
+
+      <!-- Group 2: Giáo trình Chuẩn HSK 1 - 6 -->
+      <div>
+        <div class="px-3 mb-2 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-lavender-600">Giáo trình Chuẩn HSK (1–6)</span>
+          <span class="w-2 h-2 rounded-full bg-lavender-400"></span>
+        </div>
+        <div id="group-hsk-list" class="space-y-1"></div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar Footer Tools -->
+    <div class="p-3.5 border-t border-blush-200 bg-blush-50/90 space-y-2">
+      <button onclick="openAddWordModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rosepetal-500 to-rosepetal-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-soft transition cursor-pointer">
+        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+        <span>Thêm / Nhập từ mới</span>
+      </button>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button onclick="downloadSampleCSV()" class="py-1.5 px-1.5 rounded-xl bg-white border border-blush-200 hover:border-rosepetal-400 text-[11px] font-semibold text-rosepetal-600 flex items-center justify-center gap-1 transition" title="Tải file mẫu CSV để nhập từ Excel">
+          <i data-lucide="file-spreadsheet" class="w-3 h-3"></i> Mẫu CSV
+        </button>
+        <button onclick="exportDataJSON()" class="py-1.5 px-1.5 rounded-xl bg-white border border-blush-200 hover:border-rosepetal-400 text-[11px] font-semibold text-ink-700 flex items-center justify-center gap-1 transition" title="Sao lưu toàn bộ dữ liệu & lịch SRS">
+          <i data-lucide="download" class="w-3 h-3 text-rosepetal-500"></i> Sao lưu
+        </button>
+        <button onclick="document.getElementById('importFileInput').click()" class="py-1.5 px-1.5 rounded-xl bg-white border border-blush-200 hover:border-rosepetal-400 text-[11px] font-semibold text-ink-700 flex items-center justify-center gap-1 transition" title="Khôi phục từ file sao lưu JSON">
+          <i data-lucide="upload" class="w-3 h-3 text-lavender-500"></i> Khôi phục
+        </button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Workspace -->
+  <main class="flex-1 min-w-0 flex flex-col max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 lg:py-6">
+    
+    <!-- Top Banner: Folder Title, Streak & Progress -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 border border-blush-200 shadow-card mb-5 relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-rosepetal-100/50 pointer-events-none"></div>
+      <div class="relative flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+            <span id="folderGroupBadge" class="text-xs font-bold px-3 py-0.5 rounded-full bg-rosepetal-100 text-rosepetal-600">
+              Giáo trình Hán ngữ
+            </span>
+            <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-butter-100 text-amber-700 border border-butter-200">
+              🔥 Chuỗi ngày học: <span id="desktopStreakCount">0</span> ngày
+            </span>
+            <span id="storageStatusBadge" class="text-xs font-semibold px-3 py-0.5 rounded-full bg-mint-100 text-mint-600 border border-mint-200 inline-flex items-center gap-1.5" title="Dữ liệu được lưu trữ bền vững trong IndexedDB của trình duyệt">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i>
+              <span>IndexedDB • <strong id="storageTotalCount">0</strong> từ</span>
+            </span>
+          </div>
+          <h2 id="currentFolderTitle" class="text-2xl sm:text-3xl font-bold text-ink-800 tracking-tight">
+            Giáo trình Hán ngữ — Quyển 1
+          </h2>
+          <p id="currentFolderSubtitle" class="text-sm text-ink-700/80 mt-1 font-body">
+            Nền tảng phát âm, chào hỏi, giao tiếp cơ bản và chữ Hán nhập môn.
+          </p>
+        </div>
+
+        <!-- 4 Mini Metric Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+          <div class="bg-blush-50 border border-blush-200 rounded-2xl px-3 py-2 text-center min-w-[82px]">
+            <p class="text-[11px] font-semibold text-ink-700/75">Tổng từ</p>
+            <p id="statTotalWords" class="text-lg sm:text-xl font-bold text-ink-800">0</p>
+          </div>
+          <div class="bg-rosepetal-100/60 border border-rosepetal-200 rounded-2xl px-3 py-2 text-center min-w-[82px]">
+            <p class="text-[11px] font-semibold text-rosepetal-600">Đến hạn SRS</p>
+            <p id="statDueWords" class="text-lg sm:text-xl font-bold text-rosepetal-600">0</p>
+          </div>
+          <div class="bg-mint-100 border border-mint-200 rounded-2xl px-3 py-2 text-center min-w-[82px]">
+            <p class="text-[11px] font-semibold text-mint-600">Đã thuộc</p>
+            <p id="statMasteredWords" class="text-lg sm:text-xl font-bold text-mint-600">0</p>
+          </div>
+          <div class="bg-butter-100 border border-butter-200 rounded-2xl px-3 py-2 text-center min-w-[82px]">
+            <p class="text-[11px] font-semibold text-amber-700">Từ khó ★</p>
+            <p id="statStarredWords" class="text-lg sm:text-xl font-bold text-amber-600">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="relative mt-4 pt-3.5 border-t border-blush-100 flex items-center gap-3">
+        <span class="text-xs font-bold text-ink-700 shrink-0">Tiến độ ghi nhớ:</span>
+        <div class="flex-1 h-2.5 bg-blush-100 rounded-full overflow-hidden">
+          <div id="folderProgressBar" class="h-full bg-gradient-to-r from-rosepetal-400 to-rosepetal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="folderProgressPercent" class="text-xs font-bold text-rosepetal-600 w-10 text-right">0%</span>
+      </div>
+    </section>
+
+    <!-- 6 Learning Mode Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-2 mb-5 no-scrollbar" aria-label="6 chế độ học tập">
+      <button onclick="switchTab('list')" id="tab-btn-list" class="mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-rosepetal-500 text-white shadow-soft">
+        <i data-lucide="headphones" class="w-4 h-4"></i>
+        <span>Danh sách & Auto-play</span>
+      </button>
+      <button onclick="switchTab('flashcard')" id="tab-btn-flashcard" class="mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-white text-ink-700 border border-blush-200 hover:bg-rosepetal-100/50">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Flashcard SRS</span>
+      </button>
+      <button onclick="switchTab('dictation')" id="tab-btn-dictation" class="mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-white text-ink-700 border border-blush-200 hover:bg-rosepetal-100/50">
+        <i data-lucide="keyboard" class="w-4 h-4"></i>
+        <span>Chép chính tả</span>
+      </button>
+      <button onclick="switchTab('match')" id="tab-btn-match" class="mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-white text-ink-700 border border-blush-200 hover:bg-rosepetal-100/50">
+        <i data-lucide="puzzle" class="w-4 h-4"></i>
+        <span>Ghép thẻ tốc độ</span>
+      </button>
+      <button onclick="switchTab('writing')" id="tab-btn-writing" class="mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-white text-ink-700 border border-blush-200 hover:bg-rosepetal-100/50">
+        <i data-lucide="pen-tool" class="w-4 h-4"></i>
+        <span>Luyện viết & Nét chữ</span>
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-white text-ink-700 border border-blush-200 hover:bg-rosepetal-100/50">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Trắc nghiệm</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: VOCABULARY LIST & PASSIVE AUTO-PLAY                -->
+    <!-- ========================================================= -->
+    <section id="view-list" class="tab-view animate-fade-in space-y-4">
+      <!-- Passive Audio Auto-play Control Bar -->
+      <div class="bg-gradient-to-r from-rosepetal-100/80 via-white to-lavender-100/70 p-4 rounded-2xl border border-rosepetal-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="autoPlayPulseIcon" class="w-10 h-10 rounded-2xl bg-rosepetal-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <i data-lucide="headphones" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-ink-800">🎧 Nghe thụ động tự động (Auto-play)</h3>
+            <p id="autoPlayStatusText" class="text-xs text-ink-700/80 font-body">Đọc tiếng Trung 2 lần → nghỉ nhịp → tự động chuyển từ tiếp theo.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <select id="autoPlaySpeedSelect" class="px-2.5 py-2 rounded-xl bg-white border border-blush-200 text-xs font-bold text-ink-800 focus:outline-none">
+            <option value="1.0">Tốc độ 1.0x</option>
+            <option value="0.75">Chậm 0.75x</option>
+          </select>
+          <button onclick="togglePassiveAutoPlay()" id="autoPlayToggleBtn" class="px-4 py-2 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> <span>Phát tất cả</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="bg-white p-4 rounded-2xl border border-blush-200 shadow-2xs flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-ink-700/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="searchInput" oninput="renderWordList()" placeholder="Tìm chữ Hán, Pinyin, nghĩa tiếng Việt hoặc âm Hán Việt..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400 focus:bg-white transition" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="lessonFilterSelect" onchange="renderWordList()" class="px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-xs sm:text-sm font-semibold text-ink-800 focus:outline-none focus:border-rosepetal-400">
+            <option value="all">Tất cả bài học</option>
+          </select>
+
+          <select id="statusFilterSelect" onchange="renderWordList()" class="px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-xs sm:text-sm font-semibold text-ink-800 focus:outline-none focus:border-rosepetal-400">
+            <option value="all">Mọi trạng thái</option>
+            <option value="due">Đến hạn ôn SRS</option>
+            <option value="starred">Từ khó ★</option>
+            <option value="mastered">Đã thuộc ✓</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vocabulary Cards Grid -->
+      <div id="vocabListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SMART SRS FLASHCARD (ANKI ALGORITHM)               -->
+    <!-- ========================================================= -->
+    <section id="view-flashcard" class="tab-view hidden animate-fade-in">
+      <div class="max-w-2xl mx-auto">
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white px-4 py-3 rounded-2xl border border-blush-200">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="fcCounter" class="text-xs sm:text-sm font-bold text-rosepetal-600 bg-rosepetal-100 px-3 py-1 rounded-xl">1 / 10</span>
+            <select id="fcLessonFilter" onchange="initFlashcards()" class="px-2.5 py-1.5 rounded-xl bg-blush-50 border border-blush-200 text-xs font-semibold text-ink-800 focus:outline-none">
+              <option value="all">Tất cả bài</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 ml-1 cursor-pointer select-none">
+              <input type="checkbox" id="fcOnlyDue" onchange="initFlashcards()" class="rounded text-rosepetal-500 focus:ring-rosepetal-400" />
+              <span>Chỉ thẻ đến hạn SRS</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="shuffleFlashcards()" class="px-2.5 py-1.5 rounded-xl bg-blush-100 hover:bg-blush-200 text-xs font-bold text-ink-800 flex items-center gap-1 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Trộn thẻ
+            </button>
+            <button onclick="toggleAutoPlayAudio()" id="fcAutoAudioBtn" class="px-2.5 py-1.5 rounded-xl bg-rosepetal-100 text-rosepetal-600 text-xs font-bold flex items-center gap-1 transition">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Tự đọc: Bật
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="flashcardEmptyState" class="hidden bg-white rounded-3xl p-10 text-center border border-blush-200">
+          <p class="text-4xl mb-3">🎉</p>
+          <h3 class="font-bold text-lg text-ink-800">Alice đã hoàn thành hết thẻ trong bộ lọc này!</h3>
+          <p class="text-sm text-ink-700/75 mt-1 font-body">Bạn có thể bỏ chọn lọc "Chỉ thẻ đến hạn SRS" hoặc chuyển sang thư mục khác để học tiếp nhé.</p>
+        </div>
+
+        <!-- 3D Flip Card Stage -->
+        <div id="flashcardStage" class="perspective-1000">
+          <div id="flashcardInner" onclick="flipFlashcard()" class="relative w-full min-h-[410px] sm:min-h-[435px] transform-style-3d cursor-pointer select-none">
+            
+            <!-- FRONT SIDE -->
+            <div class="backface-hidden absolute inset-0 bg-white rounded-3xl border border-blush-200 shadow-soft p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="fcLessonTag" class="text-xs font-bold px-3 py-1 rounded-full bg-rosepetal-100 text-rosepetal-600">Bài 1</span>
+                  <span id="fcSrsStatusTag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blush-100 text-ink-700">Thẻ mới</span>
+                </div>
+                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button onclick="speakCurrentFlashcard(1.0)" class="p-2.5 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 transition" title="Phát âm chuẩn 1.0x">
+                    <i data-lucide="volume-2" class="w-5 h-5"></i>
+                  </button>
+                  <button onclick="speakCurrentFlashcard(0.65)" class="px-2.5 py-2 rounded-xl bg-lavender-100 hover:bg-lavender-200 text-lavender-600 text-xs font-bold transition" title="Đọc chậm 0.7x">
+                    0.7x
+                  </button>
+                  <button onclick="toggleStarCurrentFlashcard()" id="fcFrontStarBtn" class="p-2.5 rounded-xl bg-butter-100 hover:bg-butter-200 text-amber-500 transition" title="Đánh dấu từ khó ★">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Center Hanzi & Illustration -->
+              <div class="my-auto text-center py-4">
+                <div id="fcVisualBadge" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs overflow-hidden">
+                  🌸
+                </div>
+                <div id="fcHanzi" class="font-chinese text-5xl sm:text-6xl font-bold text-ink-800 tracking-wide">
+                  你好
+                </div>
+                <p id="fcPinyinHint" class="text-base text-rosepetal-600 font-bold mt-3 opacity-0 transition-opacity">
+                  nǐ hǎo
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-ink-700/70 pt-2 border-t border-blush-100">
+                <button onclick="event.stopPropagation(); togglePinyinHint()" class="text-rosepetal-600 font-bold hover:underline">
+                  Hiện/ẩn gợi ý Pinyin
+                </button>
+                <span class="flex items-center gap-1 font-medium">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Chạm thẻ để xem nghĩa & chiết tự
+                </span>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-white rounded-3xl border-2 border-rosepetal-200 shadow-soft p-5 sm:p-7 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between border-b border-blush-100 pb-3">
+                <div class="flex items-center gap-3">
+                  <span id="fcBackHanzi" class="font-chinese text-2xl sm:text-3xl font-bold text-ink-800">你好</span>
+                  <div>
+                    <p id="fcBackPinyin" class="text-base font-bold text-rosepetal-600">nǐ hǎo</p>
+                    <p id="fcBackHanViet" class="text-xs text-ink-700/70 font-semibold uppercase tracking-wider">Hán Việt: NHĨ HẢO</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button onclick="speakCurrentFlashcard(1.0)" class="p-2 rounded-xl bg-rosepetal-100 text-rosepetal-600 hover:bg-rosepetal-200 transition">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="openStrokeModalForCurrent()" class="px-2.5 py-2 rounded-xl bg-lavender-100 text-lavender-600 hover:bg-lavender-200 text-xs font-bold flex items-center gap-1 transition">
+                    <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i> Nét chữ
+                  </button>
+                </div>
+              </div>
+
+              <!-- Meaning, Radical Breakdown & Example -->
+              <div class="my-auto py-3 space-y-3">
+                <div>
+                  <h3 id="fcMeaning" class="text-xl sm:text-2xl font-bold text-ink-800">Xin chào</h3>
+                </div>
+
+                <!-- Radical / Component Analysis Box -->
+                <div class="bg-lavender-100/60 rounded-2xl px-3.5 py-2.5 border border-lavender-200">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-lavender-600 block">🧩 Cấu tạo chữ & Bộ thủ</span>
+                  <p id="fcRadicalInfo" class="text-xs sm:text-sm text-ink-800 font-medium mt-0.5 font-body">
+                    你 (bộ Nhân đứng 亻 + Nhĩ 尔) + 好 (bộ Nữ 女 + Tử 子).
+                  </p>
+                </div>
+
+                <!-- Example Sentence Box -->
+                <div class="bg-blush-50 rounded-2xl p-3.5 border border-blush-200" onclick="event.stopPropagation()">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-ink-700/60">💬 Ví dụ giao tiếp</span>
+                    <button onclick="speakExampleFlashcard()" class="text-xs text-rosepetal-600 font-bold flex items-center gap-1 hover:underline">
+                      <i data-lucide="volume-1" class="w-3.5 h-3.5"></i> Nghe ví dụ
+                    </button>
+                  </div>
+                  <p id="fcExampleZh" class="font-chinese text-base font-medium text-ink-800">你好！很高兴认识你。</p>
+                  <p id="fcExamplePy" class="text-xs text-rosepetal-600 mt-0.5">Nǐ hǎo! Hěn gāoxìng rènshi nǐ.</p>
+                  <p id="fcExampleVi" class="text-xs text-ink-700 mt-0.5 italic font-body">Xin chào! Rất vui được quen biết bạn.</p>
+                </div>
+              </div>
+
+              <div class="text-center text-[11px] text-ink-700/60 space-y-0.5">
+                <div>Chọn mức độ ghi nhớ bên dưới để hệ thống SRS xếp lịch ôn tập</div>
+                <div class="text-rosepetal-600/80 font-semibold">⌨️ Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">Space</kbd> Lật thẻ • <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">→</kbd> Từ tiếp • <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">←</kbd> Từ trước</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Anki SRS Rating Buttons -->
+          <div class="mt-5 space-y-3">
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="rateFlashcardSRS('again')" class="py-2.5 px-2 rounded-2xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 font-bold text-xs sm:text-sm flex flex-col items-center gap-0.5 border border-rosepetal-200 transition">
+                <span>Quên</span>
+                <span class="text-[10px] font-semibold opacity-80">1 phút</span>
+              </button>
+              <button onclick="rateFlashcardSRS('hard')" class="py-2.5 px-2 rounded-2xl bg-butter-100 hover:bg-butter-200 text-amber-700 font-bold text-xs sm:text-sm flex flex-col items-center gap-0.5 border border-butter-200 transition">
+                <span>Khó</span>
+                <span class="text-[10px] font-semibold opacity-80">1 ngày</span>
+              </button>
+              <button onclick="rateFlashcardSRS('good')" class="py-2.5 px-2 rounded-2xl bg-lavender-100 hover:bg-lavender-200 text-lavender-600 font-bold text-xs sm:text-sm flex flex-col items-center gap-0.5 border border-lavender-200 transition">
+                <span>Tốt</span>
+                <span class="text-[10px] font-semibold opacity-80">4 ngày</span>
+              </button>
+              <button onclick="rateFlashcardSRS('easy')" class="py-2.5 px-2 rounded-2xl bg-mint-500 hover:bg-mint-600 text-white font-bold text-xs sm:text-sm flex flex-col items-center gap-0.5 shadow-soft transition">
+                <span>Dễ</span>
+                <span class="text-[10px] font-semibold opacity-90">10 ngày</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-white border border-blush-200 hover:bg-blush-100 text-xs sm:text-sm font-bold text-ink-700 flex items-center gap-1.5 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Thẻ trước
+              </button>
+              <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-white border border-blush-200 hover:bg-blush-100 text-xs sm:text-sm font-bold text-ink-700 flex items-center gap-1.5 transition">
+                Bỏ qua <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: DICTATION (NGHE & CHÉP CHÍNH TẢ)                   -->
+    <!-- ========================================================= -->
+    <section id="view-dictation" class="tab-view hidden animate-fade-in">
+      <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-blush-200 shadow-card">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rosepetal-600">Luyện nghe & phản xạ gõ</span>
+            <h3 class="text-xl font-bold text-ink-800">Chép chính tả (Dictation)</h3>
+          </div>
+          <span id="dictationCounterBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-rosepetal-100 text-rosepetal-600">Câu 1 / 10</span>
+        </div>
+
+        <!-- Audio Player Box (Hidden Hanzi) -->
+        <div class="bg-gradient-to-br from-blush-50 to-rosepetal-100/60 rounded-3xl p-6 border border-rosepetal-200 text-center space-y-4 mb-5">
+          <p class="text-xs font-semibold text-ink-700/75">Lắng nghe phát âm và gõ lại Pinyin (có dấu hoặc không dấu) hoặc Chữ Hán:</p>
+          
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="playDictationAudio(1.0)" class="w-16 h-16 rounded-full bg-rosepetal-500 hover:bg-rosepetal-600 text-white flex items-center justify-center shadow-soft active:scale-95 transition" title="Nghe tốc độ chuẩn">
+              <i data-lucide="volume-2" class="w-8 h-8"></i>
+            </button>
+            <button onclick="playDictationAudio(0.65)" class="px-3.5 py-2.5 rounded-2xl bg-white border border-rosepetal-200 hover:bg-rosepetal-50 text-rosepetal-600 text-xs font-bold flex items-center gap-1 transition">
+              <span>🐢 Đọc chậm 0.7x</span>
+            </button>
+          </div>
+
+          <!-- Optional Meaning Hint -->
+          <div>
+            <button onclick="toggleDictationMeaningHint()" class="text-xs font-bold text-lavender-600 hover:underline">
+              💡 Xem gợi ý nghĩa tiếng Việt
+            </button>
+            <p id="dictationMeaningHint" class="hidden text-sm font-bold text-ink-800 mt-1.5 bg-white/80 inline-block px-3.5 py-1 rounded-xl border border-blush-200">
+              Nghĩa: Xin chào
+            </p>
+          </div>
+        </div>
+
+        <!-- Input Form -->
+        <form onsubmit="checkDictationAnswer(event)" class="space-y-3">
+          <div class="relative">
+            <input type="text" id="dictationInput" autocomplete="off" placeholder="Gõ Pinyin (vd: ni hao hoặc nǐ hǎo) hoặc Chữ Hán..."
+              class="w-full px-4 py-3.5 rounded-2xl bg-blush-50 border-2 border-blush-200 text-base font-semibold text-center text-ink-800 focus:outline-none focus:border-rosepetal-400 focus:bg-white transition" />
+          </div>
+
+          <div class="flex gap-2.5">
+            <button type="submit" id="dictationCheckBtn" class="flex-1 py-3 rounded-2xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold text-sm shadow-soft transition">
+              Kiểm tra đáp án
+            </button>
+            <button type="button" onclick="nextDictationWord()" class="px-4 py-3 rounded-2xl bg-blush-100 hover:bg-blush-200 text-ink-800 font-bold text-sm transition">
+              Từ tiếp →
+            </button>
+          </div>
+        </form>
+
+        <!-- Result Feedback Card -->
+        <div id="dictationResultBox" class="hidden mt-5 p-4 rounded-2xl border transition-all space-y-1.5">
+          <p id="dictationResultTitle" class="font-bold text-sm"></p>
+          <div class="flex items-baseline gap-2.5 flex-wrap pt-1">
+            <span id="dictationRevealHanzi" class="font-chinese text-2xl font-bold text-ink-800">你好</span>
+            <span id="dictationRevealPinyin" class="text-sm font-bold text-rosepetal-600">nǐ hǎo</span>
+            <span id="dictationRevealMeaning" class="text-sm text-ink-700 font-medium">— Xin chào</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: SPEED MATCH MINI-GAME (GHÉP THẺ TỐC ĐỘ)            -->
+    <!-- ========================================================= -->
+    <section id="view-match" class="tab-view hidden animate-fade-in">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-7 border border-blush-200 shadow-card">
+        <!-- Game Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-blush-100">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-ink-800">🧩 Ghép thẻ tốc độ</h3>
+            <p class="text-xs text-ink-700/75">Chạm nối 6 cặp Chữ Hán với Nghĩa Việt & Pinyin nhanh nhất có thể!</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="px-3.5 py-2 rounded-2xl bg-rosepetal-100 text-rosepetal-600 font-bold text-sm flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-4 h-4"></i>
+              <span id="matchTimerDisplay">0.0s</span>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-butter-100 border border-butter-200 text-amber-700 font-bold text-xs sm:text-sm">
+              🏆 Kỷ lục: <span id="matchBestTimeDisplay">--</span>
+            </div>
+            <button onclick="initMatchGame()" class="p-2.5 rounded-2xl bg-blush-100 hover:bg-blush-200 text-ink-800 transition" title="Chơi ván mới">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 12 Cards Grid (6 Hanzi + 6 Meaning/Pinyin) -->
+        <div id="matchGridContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Victory Overlay Banner -->
+        <div id="matchVictoryBanner" class="hidden mt-5 p-6 rounded-3xl bg-gradient-to-r from-rosepetal-100 to-lavender-100 border border-rosepetal-200 text-center space-y-3">
+          <div class="text-4xl">🌸🎉🌸</div>
+          <h4 class="text-xl font-bold text-ink-800">Tuyệt vời Alice! Hoàn thành xuất sắc!</h4>
+          <p id="matchFinalTimeMsg" class="text-sm font-semibold text-rosepetal-600">Thời gian của bạn: 12.4 giây</p>
+          <button onclick="initMatchGame()" class="px-6 py-2.5 rounded-2xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold text-sm shadow-soft transition">
+            Chơi ván mới ngay
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: STROKE ORDER (HANZIWRITER) & HANDWRITING CANVAS    -->
+    <!-- ========================================================= -->
+    <section id="view-writing" class="tab-view hidden animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- Left Word Selector -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-4 border border-blush-200 shadow-card flex flex-col max-h-[540px]">
+          <div class="mb-3">
+            <h3 class="font-bold text-base text-ink-800">Chọn từ cần luyện viết</h3>
+            <p class="text-xs text-ink-700/70">Xem hoạt ảnh thứ tự nét & tập tô chấm điểm</p>
+          </div>
+          <div id="writingWordSelector" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+
+        <!-- Right Practice Area -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div id="writingSelectedEmoji" class="w-12 h-12 rounded-2xl bg-rosepetal-100 flex items-center justify-center text-2xl">✍️</div>
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span id="writingSelectedWord" class="font-chinese text-3xl font-bold text-ink-800">你好</span>
+                  <span id="writingSelectedPinyin" class="text-base font-bold text-rosepetal-600">nǐ hǎo</span>
+                  <button onclick="speakText(currentWritingWord?.hanzi || '你好')" class="p-1.5 rounded-lg bg-rosepetal-100 text-rosepetal-600 hover:bg-rosepetal-200 transition">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p id="writingSelectedMeaning" class="text-sm text-ink-700 font-medium mt-0.5">Xin chào</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-ink-700/70">Chọn từng chữ:</span>
+              <div id="charPillsContainer" class="flex items-center gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Box 1: HanziWriter Animated Stroke Order -->
+            <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-col items-center">
+              <div class="w-full flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosepetal-600">1. Thứ tự nét (Bút thuận)</span>
+                <span id="strokeStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blush-100 text-ink-700">Xem mẫu</span>
+              </div>
+
+              <div id="hanziWriterTarget" class="mizige-grid w-[220px] h-[220px] rounded-2xl border-2 border-rosepetal-200 shadow-inner flex items-center justify-center overflow-hidden"></div>
+
+              <div class="grid grid-cols-2 gap-2 w-full mt-4">
+                <button onclick="animateHanziStroke()" class="py-2 px-3 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Chạy nét mẫu
+                </button>
+                <button onclick="startHanziStrokeQuiz()" class="py-2 px-3 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Tập tô chấm điểm
+                </button>
+              </div>
+              <p id="hanziQuizFeedback" class="text-xs text-center text-ink-700/75 mt-2.5 min-h-[18px]">
+                Bấm "Tập tô chấm điểm" rồi viết theo thứ tự nét trên ô Mễ Tự Cách.
+              </p>
+            </div>
+
+            <!-- Box 2: Freehand Calligraphy Pad -->
+            <div class="bg-white rounded-3xl p-5 border border-blush-200 shadow-card flex flex-col items-center">
+              <div class="w-full flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-lavender-600">2. Bảng tự luyện viết tay</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleBrushColor()" id="brushColorBtn" class="w-5 h-5 rounded-full bg-ink-800 border-2 border-white shadow-xs" title="Đổi màu mực bút"></button>
+                  <label class="inline-flex items-center gap-1 text-xs font-semibold text-ink-700 cursor-pointer">
+                    <input type="checkbox" id="toggleWatermarkChar" checked onchange="drawWatermarkOnCanvas()" class="rounded text-rosepetal-500" />
+                    <span>Chữ mờ</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="relative w-[220px] h-[220px] rounded-2xl border-2 border-lavender-200 overflow-hidden mizige-grid">
+                <div id="canvasWatermark" class="absolute inset-0 flex items-center justify-center font-chinese text-[155px] text-rosepetal-500/15 pointer-events-none select-none leading-none">
+                  你
+                </div>
+                <canvas id="freehandCanvas" width="220" height="220" class="relative z-10 w-full h-full touch-none cursor-crosshair"></canvas>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 w-full mt-4">
+                <button onclick="clearFreehandCanvas()" class="py-2 px-3 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-800 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Xóa bảng
+                </button>
+                <button onclick="nextWritingWord()" class="py-2 px-3 rounded-xl bg-lavender-500 hover:bg-lavender-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <span>Từ tiếp theo</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <p class="text-xs text-center text-ink-700/75 mt-2.5">
+                Hỗ trợ viết bằng chuột hoặc ngón tay / Apple Pencil trên iPhone & iPad.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: REFLEX QUIZ                                        -->
+    <!-- ========================================================= -->
+    <section id="view-quiz" class="tab-view hidden animate-fade-in">
+      <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-blush-200 shadow-card">
+        
+        <!-- Quiz Mode Selector -->
+        <div id="quizSetupPanel">
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rosepetal-100 text-rosepetal-600 text-2xl mb-3">🌸</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink-800">Trắc nghiệm phản xạ từ vựng</h3>
+            <p class="text-sm text-ink-700/75 mt-1">Chọn hình thức kiểm tra cho thư mục hiện tại</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <button onclick="startQuiz('hanzi-to-meaning')" class="p-4 rounded-2xl border-2 border-blush-200 hover:border-rosepetal-400 bg-blush-50/60 hover:bg-rosepetal-100/50 text-left transition group">
+              <span class="text-xl block mb-1.5">🀄</span>
+              <p class="font-bold text-sm text-ink-800 group-hover:text-rosepetal-600">Nhìn Chữ Hán</p>
+              <p class="text-xs text-ink-700/70 mt-0.5">Chọn nghĩa tiếng Việt đúng</p>
+            </button>
+
+            <button onclick="startQuiz('audio-to-hanzi')" class="p-4 rounded-2xl border-2 border-blush-200 hover:border-rosepetal-400 bg-blush-50/60 hover:bg-rosepetal-100/50 text-left transition group">
+              <span class="text-xl block mb-1.5">🎧</span>
+              <p class="font-bold text-sm text-ink-800 group-hover:text-rosepetal-600">Nghe phát âm</p>
+              <p class="text-xs text-ink-700/70 mt-0.5">Chọn mặt Chữ Hán tương ứng</p>
+            </button>
+
+            <button onclick="startQuiz('meaning-to-pinyin')" class="p-4 rounded-2xl border-2 border-blush-200 hover:border-rosepetal-400 bg-blush-50/60 hover:bg-rosepetal-100/50 text-left transition group">
+              <span class="text-xl block mb-1.5">🔤</span>
+              <p class="font-bold text-sm text-ink-800 group-hover:text-rosepetal-600">Nhìn Nghĩa Việt</p>
+              <p class="text-xs text-ink-700/70 mt-0.5">Chọn Chữ Hán & Pinyin chuẩn</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Quiz Panel -->
+        <div id="quizActivePanel" class="hidden space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <span id="quizProgressText" class="text-xs font-bold text-rosepetal-600 bg-rosepetal-100 px-3 py-1 rounded-full">Câu 1 / 10</span>
+            <div class="flex-1 h-2 bg-blush-100 rounded-full overflow-hidden">
+              <div id="quizProgressBar" class="h-full bg-rosepetal-500 transition-all duration-300" style="width: 10%"></div>
+            </div>
+            <span id="quizScoreBadge" class="text-xs font-bold text-amber-700 bg-butter-100 px-3 py-1 rounded-full">Điểm: 0</span>
+          </div>
+
+          <div class="bg-blush-50 rounded-2xl p-6 text-center border border-blush-200">
+            <p id="quizPromptInstruction" class="text-xs font-bold uppercase tracking-wider text-ink-700/60 mb-2">Chọn nghĩa đúng của từ sau:</p>
+            <div id="quizPromptDisplay" class="font-chinese text-4xl sm:text-5xl font-bold text-ink-800 my-2">
+              谢谢
+            </div>
+            <button id="quizReplayAudioBtn" onclick="replayQuizAudio()" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 text-xs font-bold transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm
+            </button>
+          </div>
+
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <div id="quizFeedbackBar" class="hidden pt-2 flex items-center justify-between gap-3">
+            <p id="quizFeedbackMessage" class="text-sm font-bold"></p>
+            <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-bold flex items-center gap-1.5 shadow-soft transition">
+              <span>Tiếp tục</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Panel -->
+        <div id="quizResultPanel" class="hidden text-center py-4 space-y-4">
+          <div class="text-5xl">🎉</div>
+          <h3 class="text-2xl font-bold text-ink-800">Hoàn thành bài trắc nghiệm!</h3>
+          <p id="quizFinalScoreText" class="text-base text-ink-700">Alice trả lời đúng <strong class="text-rosepetal-600">8/10</strong> câu hỏi.</p>
+          <p class="text-xs font-semibold text-amber-700 bg-butter-100 inline-block px-3.5 py-1.5 rounded-xl">
+            Các câu trả lời nhầm đã được tự động gắn sao ★ để Alice ôn tập lại.
+          </p>
+          <div class="pt-3 flex items-center justify-center gap-3">
+            <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-bold transition">
+              Luyện tập tiếp
+            </button>
+            <button onclick="switchTab('list')" class="px-5 py-2.5 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-800 text-sm font-bold transition">
+              Về danh sách từ
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ADD SINGLE WORD OR BULK IMPORT (CSV / EXCEL)       -->
+  <!-- ========================================================= -->
+  <div id="addWordModal" class="fixed inset-0 z-50 bg-ink-800/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-blush-200 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-blush-100 flex items-center justify-between bg-blush-50">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-rosepetal-500 text-white flex items-center justify-center">
+            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+          </span>
+          <h3 class="font-bold text-lg text-ink-800">Cập nhật từ vựng — Hán ngữ Alice 🌸</h3>
+        </div>
+        <button onclick="closeAddWordModal()" class="p-1.5 rounded-lg text-ink-700 hover:bg-blush-200 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-6 pt-4 flex gap-3 border-b border-blush-100">
+        <button onclick="switchAddModalTab('single')" id="modalTabSingle" class="pb-2.5 px-3 text-sm font-bold border-b-2 border-rosepetal-500 text-rosepetal-600 transition">
+          Thêm từng từ lẻ
+        </button>
+        <button onclick="switchAddModalTab('bulk')" id="modalTabBulk" class="pb-2.5 px-3 text-sm font-semibold border-b-2 border-transparent text-ink-700/70 hover:text-ink-800 transition">
+          Nhập hàng loạt (Excel / CSV)
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[75vh] overflow-y-auto">
+        <div class="mb-4">
+          <label class="block text-xs font-bold text-ink-700 mb-1">Lưu vào thư mục:</label>
+          <select id="modalTargetFolder" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50 border border-blush-200 text-sm font-bold text-ink-800 focus:outline-none focus:border-rosepetal-400"></select>
+        </div>
+
+        <!-- Tab 1: Single Word Form -->
+        <form id="singleWordForm" onsubmit="handleSaveSingleWord(event)" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Chữ Hán <span class="text-rosepetal-500">*</span></label>
+              <input type="text" id="inputHanzi" required placeholder="VD: 学习" class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 font-chinese text-lg focus:outline-none focus:border-rosepetal-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Pinyin <span class="text-rosepetal-500">*</span></label>
+              <input type="text" id="inputPinyin" required placeholder="VD: xuéxí" class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Nghĩa tiếng Việt <span class="text-rosepetal-500">*</span></label>
+              <input type="text" id="inputMeaning" required placeholder="VD: Học tập" class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Âm Hán Việt</label>
+              <input type="text" id="inputHanViet" placeholder="VD: HỌC TẬP" class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Bài học</label>
+              <input type="text" id="inputLesson" value="Bài mở rộng" placeholder="VD: Bài 1" class="w-full px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Biểu tượng</label>
+              <input type="text" id="inputEmoji" value="🌸" placeholder="VD: 📚" class="w-full px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm text-center focus:outline-none focus:border-rosepetal-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Phân tích bộ thủ</label>
+              <input type="text" id="inputRadical" placeholder="VD: Bộ Tử 子" class="w-full px-3 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+          </div>
+
+          <!-- Image Upload or URL Input -->
+          <div class="bg-blush-50/80 p-3 rounded-2xl border border-blush-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold text-ink-700 flex items-center gap-1.5">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-rosepetal-500"></i>
+                <span>Hình ảnh minh họa (Tùy chọn)</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="document.getElementById('inputImageFile').click()" class="px-2.5 py-1 rounded-lg bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 text-xs font-bold flex items-center gap-1 transition">
+                  <i data-lucide="upload" class="w-3 h-3"></i> Tải ảnh từ máy
+                </button>
+                <button type="button" id="clearSingleImageBtn" onclick="clearSingleWordImage()" class="hidden px-2 py-1 rounded-lg bg-white border border-blush-200 text-ink-700 text-xs font-semibold hover:text-rosepetal-600 transition">
+                  Xóa ảnh
+                </button>
+              </div>
+              <input type="file" id="inputImageFile" accept="image/*" class="hidden" onchange="handleSingleImageFileUpload(event)" />
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input type="text" id="inputImageUrl" oninput="previewSingleImageUrl(this.value)" placeholder="Hoặc dán đường link hình ảnh (https://...)..."
+                class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-blush-200 text-xs focus:outline-none focus:border-rosepetal-400" />
+              <div id="singleImagePreviewWrap" class="hidden w-11 h-11 rounded-xl border border-rosepetal-200 bg-white overflow-hidden shrink-0">
+                <img id="singleImagePreview" src="" alt="Xem trước" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-ink-700 mb-1">Câu ví dụ tiếng Trung</label>
+            <input type="text" id="inputExampleZh" placeholder="VD: 我每天都学习汉语。" class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 font-chinese text-sm focus:outline-none focus:border-rosepetal-400" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Pinyin của câu ví dụ</label>
+              <input type="text" id="inputExamplePy" placeholder="VD: Wǒ měitiān dōu xuéxí Hànyǔ." class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Dịch nghĩa câu ví dụ</label>
+              <input type="text" id="inputExampleVi" placeholder="VD: Tôi mỗi ngày đều học tiếng Hán." class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+          </div>
+
+          <!-- Single Word Duplicate Warning Box -->
+          <div id="singleDuplicateBox" class="hidden p-3.5 rounded-2xl bg-butter-100 border border-butter-200 text-xs text-ink-800 space-y-2.5">
+            <p id="singleDuplicateMsg" class="font-bold text-amber-800">⚠️ Từ này đã có trong thư mục!</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resolveSingleDuplicate('skip')" class="px-3 py-1.5 rounded-xl bg-white border border-butter-200 hover:bg-butter-200/50 text-ink-800 font-bold transition">
+                Bỏ qua (Skip)
+              </button>
+              <button type="button" onclick="resolveSingleDuplicate('replace')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition">
+                Ghi đè từ cũ (Replace)
+              </button>
+              <button type="button" onclick="resolveSingleDuplicate('add-new')" class="px-3 py-1.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold transition">
+                Vẫn thêm bản mới
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeAddWordModal()" class="px-4 py-2.5 rounded-xl bg-blush-100 text-ink-700 text-sm font-bold hover:bg-blush-200 transition">Hủy</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-bold shadow-soft transition">Lưu từ mới</button>
+          </div>
+        </form>
+
+        <!-- Tab 2: Bulk Import Form -->
+        <div id="bulkImportForm" class="hidden space-y-3.5">
+          <div class="bg-rosepetal-100/70 border border-rosepetal-200 rounded-2xl p-3.5 text-xs text-ink-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-bold text-rosepetal-600">Tải file Excel (.xlsx, .xls, .csv) hoặc dán dữ liệu:</p>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="document.getElementById('bulkExcelFileInput').click()" class="px-3 py-1.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold shadow-2xs flex items-center gap-1.5 transition shrink-0">
+                  <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Chọn file Excel / CSV
+                </button>
+                <button type="button" onclick="downloadSampleCSV()" class="px-2.5 py-1.5 rounded-xl bg-white text-rosepetal-600 font-bold border border-rosepetal-200 hover:bg-rosepetal-50 transition shrink-0">
+                  ⬇ File mẫu
+                </button>
+              </div>
+              <input type="file" id="bulkExcelFileInput" accept=".xlsx,.xls,.csv,.txt" class="hidden" onchange="handleExcelFileUpload(event)" />
+            </div>
+            <p id="selectedExcelFileName" class="hidden text-xs font-bold text-mint-600 bg-mint-100/90 px-2.5 py-1 rounded-lg border border-mint-200"></p>
+            <p>Thứ tự 10 cột chuẩn (đã bổ sung cột <strong>Cấu tạo chữ & Bộ thủ</strong> ở cột 6):</p>
+            <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-rosepetal-200 text-ink-700 overflow-x-auto">
+              Chữ Hán | Pinyin | Nghĩa Việt | Hán Việt | Bài học | Cấu tạo chữ & Bộ thủ | Ví dụ tiếng Trung | Pinyin ví dụ | Dịch ví dụ | Link ảnh
+            </p>
+          </div>
+
+          <textarea id="bulkTextarea" rows="5" oninput="hideBulkDuplicateBox()" placeholder="Chọn file Excel ở nút phía trên hoặc dán trực tiếp từ Excel vào đây:&#10;你好 | nǐ hǎo | Xin chào | NHĨ HẢO | Bài 1 | 你 (bộ Nhân đứng 亻 + Nhĩ 尔) + 好 (bộ Nữ 女 + Tử 子). | 你好！很高兴认识你。 | Nǐ hǎo! Hěn gāoxìng rènshi nǐ. | Xin chào! Rất vui được quen biết bạn.&#10;图书馆 | túshūguǎn | Thư viện | ĐỒ THƯ QUÁN | Bài 5 | 图 (bộ Vi 囗 + Đông 冬) + 书 (sách) + 馆 (bộ Thực 饣 + Quan 官). | 我去图书馆看书。 | Wǒ qù túshūguǎn kànshū. | Tôi đến thư viện đọc sách."
+            class="w-full p-3.5 rounded-2xl bg-blush-50 border border-blush-200 text-sm font-sans focus:outline-none focus:border-rosepetal-400"></textarea>
+
+          <!-- Bulk Duplicate Detection & Skip / Replace Prompt -->
+          <div id="bulkDuplicateBox" class="hidden p-4 rounded-2xl bg-butter-100 border border-butter-200 text-xs text-ink-800 space-y-2.5">
+            <div class="flex items-start gap-2">
+              <span class="text-base">⚠️</span>
+              <div class="space-y-1">
+                <p id="bulkDuplicateSummary" class="font-bold text-amber-800 text-sm">Phát hiện từ trùng lặp trong thư mục!</p>
+                <p id="bulkDuplicateSamples" class="text-ink-700 font-medium"></p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="executeBulkImportWithPolicy('skip')" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-800 font-bold transition">
+                ⏭️ Bỏ qua từ trùng (Skip)
+              </button>
+              <button type="button" onclick="executeBulkImportWithPolicy('replace')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-2xs transition">
+                🔄 Ghi đè từ trùng (Replace)
+              </button>
+              <button type="button" onclick="hideBulkDuplicateBox()" class="px-3 py-2 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-700 font-semibold transition">
+                Hủy
+              </button>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeAddWordModal()" class="px-4 py-2.5 rounded-xl bg-blush-100 text-ink-700 text-sm font-bold hover:bg-blush-200 transition">Hủy</button>
+            <button type="button" id="bulkImportSubmitBtn" onclick="handleBulkImport()" class="px-5 py-2.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-sm font-bold shadow-soft transition">Nhập danh sách từ</button>
+          </div>
+          <div id="bulkImportProgressWrap" class="hidden pt-1 space-y-1">
+            <div class="flex items-center justify-between text-xs font-semibold text-rosepetal-600">
+              <span id="bulkImportProgressText">Đang ghi dữ liệu vào IndexedDB...</span>
+              <span id="bulkImportProgressPercent">0%</span>
+            </div>
+            <div class="w-full h-2 bg-blush-100 rounded-full overflow-hidden">
+              <div id="bulkImportProgressBar" class="h-full bg-gradient-to-r from-rosepetal-400 to-rosepetal-500 transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-ink-800 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2.5 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <span id="toastIcon">🌸</span>
+    <span id="toastMessage">Đã lưu thay đổi!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. FOLDER METADATA, HELPERS & CORE SEED DICTIONARY (12 FOLDERS)
+    // =========================================================================
+    const FOLDERS_META = [
+      { id: 'hanngu-1', group: 'hanngu', shortName: 'Quyển 1', title: 'Giáo trình Hán ngữ — Quyển 1', subtitle: 'Nhập môn ngữ âm, giao tiếp chào hỏi, số đếm, mua sắm, gia đình & thời gian.' },
+      { id: 'hanngu-2', group: 'hanngu', shortName: 'Quyển 2', title: 'Giáo trình Hán ngữ — Quyển 2', subtitle: 'Phương hướng, hỏi đường, sở thích, sinh hoạt hằng ngày, khám bệnh & thuê nhà.' },
+      { id: 'hanngu-3', group: 'hanngu', shortName: 'Quyển 3', title: 'Giáo trình Hán ngữ — Quyển 3', subtitle: 'Cấu trúc câu phức, so sánh, bổ ngữ kết quả, du lịch và trải nghiệm cá nhân.' },
+      { id: 'hanngu-4', group: 'hanngu', shortName: 'Quyển 4', title: 'Giáo trình Hán ngữ — Quyển 4', subtitle: 'Câu chữ 把, câu bị động 被, biểu đạt cảm xúc và giao tiếp xã hội chuyên sâu.' },
+      { id: 'hanngu-5', group: 'hanngu', shortName: 'Quyển 5', title: 'Giáo trình Hán ngữ — Quyển 5', subtitle: 'Từ vựng trung cao cấp, thành ngữ thông dụng, văn hóa & đời sống Trung Hoa.' },
+      { id: 'hanngu-6', group: 'hanngu', shortName: 'Quyển 6', title: 'Giáo trình Hán ngữ — Quyển 6', subtitle: 'Ngôn ngữ viết, nghị luận xã hội, kinh tế, môi trường và tư duy trừu tượng.' },
+      { id: 'hsk-1', group: 'hsk', shortName: 'HSK 1', title: 'Giáo trình Chuẩn HSK 1', subtitle: 'Từ vựng cốt lõi dành cho người mới bắt đầu chinh phục HSK 1.' },
+      { id: 'hsk-2', group: 'hsk', shortName: 'HSK 2', title: 'Giáo trình Chuẩn HSK 2', subtitle: 'Từ vựng giao tiếp cơ bản về thời tiết, sức khỏe, phương tiện & công việc.' },
+      { id: 'hsk-3', group: 'hsk', shortName: 'HSK 3', title: 'Giáo trình Chuẩn HSK 3', subtitle: 'Từ vựng xử lý tình huống đời sống, học tập, cảm xúc và du lịch.' },
+      { id: 'hsk-4', group: 'hsk', shortName: 'HSK 4', title: 'Giáo trình Chuẩn HSK 4', subtitle: 'Từ vựng thảo luận đa dạng chủ đề nghề nghiệp, tình cảm & xã hội.' },
+      { id: 'hsk-5', group: 'hsk', shortName: 'HSK 5', title: 'Giáo trình Chuẩn HSK 5', subtitle: 'Từ vựng đọc hiểu báo chí, thưởng thức văn học nghệ thuật và diễn thuyết.' },
+      { id: 'hsk-6', group: 'hsk', shortName: 'HSK 6', title: 'Giáo trình Chuẩn HSK 6', subtitle: 'Từ vựng chuyên sâu, từ Hán Việt học thuật và thành ngữ bốn chữ.' }
+    ];
+
+    function stripPinyinTones(str) {
+      if (!str) return '';
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ü/g, 'u')
+        .replace(/[^a-z0-9]/g, '');
+    }
+    function createWord(folderId, lesson, hanzi, pinyin, meaning, hanviet = '', emoji = '🌸', radicalInfo = '', example_cn = '', example_py = '', example_vi = '', image = '') {
+      return {
+        id: `${folderId}-${hanzi}`,
+        folderId,
+        lesson,
+        hanzi,
+        pinyin,
+        pinyinPlain: stripPinyinTones(pinyin),
+        meaning,
+        hanviet,
+        emoji,
+        image: image || '',
+        radicalInfo: radicalInfo || `Cấu tạo gồm ${Array.from(hanzi).length} chữ Hán: ${hanzi}.`,
+        example_cn,
+        example_py,
+        example_vi,
+        interval: 0,
+        ease: 2.5,
+        dueDate: Date.now(),
+        starred: false,
+        mastered: false
+      };
+    }
+
+    const SEED_WORDS = [
+      // Giáo trình Hán ngữ 1
+      createWord('hanngu-1', 'Bài 1', '你好', 'nǐ hǎo', 'Xin chào', 'NHĨ HẢO', '👋', '你 (bộ Nhân đứng 亻 + Nhĩ 尔) + 好 (bộ Nữ 女 + Tử 子).', '你好！很高兴认识你。', 'Nǐ hǎo! Hěn gāoxìng rènshi nǐ.', 'Xin chào! Rất vui được quen biết bạn.'),
+      createWord('hanngu-1', 'Bài 1', '好', 'hǎo', 'Tốt, khỏe, đẹp', 'HẢO', '👍', 'Bộ Nữ 女 (phụ nữ) + chữ Tử 子 (con trai).', '今天天气很好。', 'Jīntiān tiānqì hěn hǎo.', 'Hôm nay thời tiết rất đẹp.'),
+      createWord('hanngu-1', 'Bài 2', '忙', 'máng', 'Bận rộn', 'MANG', '💼', 'Bộ Tâm đứng 忄 + chữ Vong 亡.', '你工作忙吗？', 'Nǐ gōngzuò máng ma?', 'Công việc của bạn có bận không?'),
+      createWord('hanngu-1', 'Bài 2', '汉语', 'Hànyǔ', 'Tiếng Hán', 'HÁN NGỮ', '🇨🇳', '汉 (bộ Chấm thủy 氵 + Hựu 又) + 语 (bộ Ngôn 讠 + Ngô 吾).', '我学习汉语。', 'Wǒ xuéxí Hànyǔ.', 'Tôi học tiếng Hán.'),
+      createWord('hanngu-1', 'Bài 2', '难', 'nán', 'Khó', 'NAN', '🧩', 'Bộ Hựu 又 + bộ Chuy 隹.', '汉语发音不太难。', 'Hànyǔ fāyīn bù tài nán.', 'Phát âm tiếng Hán không khó lắm.'),
+      createWord('hanngu-1', 'Bài 2', '爸爸', 'bàba', 'Bố, ba', 'BA BA', '👨', 'Bộ Phụ 父 + chữ Ba 巴.', '我爸爸是医生。', 'Wǒ bàba shì yīshēng.', 'Bố tôi là bác sĩ.'),
+      createWord('hanngu-1', 'Bài 2', '妈妈', 'māma', 'Mẹ, má', 'MA MA', '👩', 'Bộ Nữ 女 + chữ Mã 马.', '妈妈很爱我。', 'Māma hěn ài wǒ.', 'Mẹ rất yêu tôi.'),
+      createWord('hanngu-1', 'Bài 3', '谢谢', 'xièxie', 'Cảm ơn', 'TẠ TẠ', '🙏', 'Bộ Ngôn 讠 + chữ Xạ 射.', '谢谢你的帮助！', 'Xièxie nǐ de bāngzhù!', 'Cảm ơn sự giúp đỡ của bạn!'),
+      createWord('hanngu-1', 'Bài 3', '不客气', 'bù kèqi', 'Đừng khách sáo', 'BẤT KHÁCH KHÍ', '😊', '不 (bộ Nhất 一) + 客 (bộ Miên 宀 + Các 各) + 气 (bộ Khí 气).', '不客气，这是我应该做的。', 'Bù kèqi, zhè shì wǒ yīnggāi zuò de.', 'Đừng khách sáo, đây là việc tôi nên làm.'),
+      createWord('hanngu-1', 'Bài 3', '再见', 'zàijiàn', 'Tạm biệt', 'TÁI KIẾN', '👋', '再 (lặp lại) + 见 (bộ Kiến 见).', '老师，明天见！再见！', 'Lǎoshī, míngtiān jiàn! Zàijiàn!', 'Thưa thầy, hẹn mai gặp lại! Tạm biệt!'),
+      createWord('hanngu-1', 'Bài 4', '今天', 'jīntiān', 'Hôm nay', 'KIM THIÊN', '📅', '今 (bộ Nhân 人) + 天 (bộ Đại 大 + Nhất 一).', '今天星期几？', 'Jīntiān xīngqī jǐ?', 'Hôm nay thứ mấy?'),
+      createWord('hanngu-1', 'Bài 4', '明天', 'míngtiān', 'Ngày mai', 'MINH THIÊN', '🌅', '明 (bộ Nhật 日 + Nguyệt 月) + 天 (bộ Đại 大).', '明天我去学校。', 'Míngtiān wǒ qù xuéxiào.', 'Ngày mai tôi đi đến trường.'),
+      createWord('hanngu-1', 'Bài 5', '请问', 'qǐngwèn', 'Xin hỏi', 'THỈNH VẤN', '🙋', '请 (bộ Ngôn 讠 + Thanh 青) + 问 (bộ Môn 门 + Khẩu 口).', '请问，您贵姓？', 'Qǐngwèn, nín guìxìng?', 'Xin hỏi, quý danh của ngài là gì?'),
+      createWord('hanngu-1', 'Bài 6', '学习', 'xuéxí', 'Học tập', 'HỌC TẬP', '📚', '学 (bộ Tử 子) + 习 (bộ Vũ 羽).', '我每天都学习汉语。', 'Wǒ měitiān dōu xuéxí Hànyǔ.', 'Tôi mỗi ngày đều học tiếng Hán.'),
+      createWord('hanngu-1', 'Bài 7', '饺子', 'jiǎozi', 'Sủi cảo, bánh chẻo', 'GIÁO TỬ', '🥟', '饺 (bộ Thực 饣 + Giao 交) + 子 (bộ Tử 子).', '中国饺子很好吃。', 'Zhōngguó jiǎozi hěn hǎochī.', 'Sủi cảo Trung Quốc rất ngon.'),
+      createWord('hanngu-1', 'Bài 8', '苹果', 'píngguǒ', 'Quả táo', 'BÌNH QUẢ', '🍎', '苹 (bộ Thảo 艹 + Bình 平) + 果 (bộ Mộc 木 + Điền 田).', '苹果多少钱一斤？', 'Píngguǒ duōshao qián yī jīn?', 'Táo bao nhiêu tiền một cân (500g)?'),
+      createWord('hanngu-1', 'Bài 9', '图书馆', 'túshūguǎn', 'Thư viện', 'ĐỒ THƯ QUÁN', '🏛️', '图 (bộ Vi 囗 + Đông 冬) + 书 (sách) + 馆 (bộ Thực 饣 + Quan 官).', '下午我去图书馆看书。', 'Xiàwǔ wǒ qù túshūguǎn kànshū.', 'Buổi chiều tôi đến thư viện đọc sách.'),
+      createWord('hanngu-1', 'Bài 11', '留学生', 'liúxuéshēng', 'Lưu học sinh', 'LƯU HỌC SINH', '🎓', '留 (bộ Điền 田) + 学 (bộ Tử 子) + 生 (bộ Sinh 生).', '我是越南留学生。', 'Wǒ shì Yuènán liúxuéshēng.', 'Tôi là lưu học sinh Việt Nam.'),
+
+      // Giáo trình Hán ngữ 2
+      createWord('hanngu-2', 'Bài 16', '现在', 'xiànzài', 'Bây giờ, hiện tại', 'HIỆN TẠI', '⌚', '现 (bộ Vương 王 + Kiến 见) + 在 (bộ Thổ 土).', '现在几点了？', 'Xiànzài jǐ diǎn le?', 'Bây giờ là mấy giờ rồi?'),
+      createWord('hanngu-2', 'Bài 17', '正在', 'zhèngzài', 'Đang', 'CHÍNH TẠI', '⏳', '正 (bộ Chỉ 止) + 在 (bộ Thổ 土).', '我正在听音乐呢。', 'Wǒ zhèngzài tīng yīnyuè ne.', 'Tôi đang nghe nhạc đây.'),
+      createWord('hanngu-2', 'Bài 18', '邮局', 'yóujú', 'Bưu điện', 'BƯU CỤC', '📮', '邮 (bộ Ấp 阝 + Do 由) + 局 (bộ Thi 尸).', '我去邮局寄包裹。', 'Wǒ qù yóujú jì bāoguǒ.', 'Tôi đi bưu điện gửi bưu kiện.'),
+      createWord('hanngu-2', 'Bài 20', '生日', 'shēngrì', 'Sinh nhật', 'SINH NHẬT', '🎂', '生 (bộ Sinh 生) + 日 (bộ Nhật 日).', '祝你生日快乐！', 'Zhù nǐ shēngrì kuàilè!', 'Chúc bạn sinh nhật vui vẻ!'),
+      createWord('hanngu-2', 'Bài 22', '爱好', 'àihào', 'Sở thích', 'ÁI HIẾU', '🎨', '爱 (bộ Trảo 爫 + Hữu 友) + 好 (bộ Nữ 女 + Tử 子).', '你的爱好是什么？', 'Nǐ de àihào shì shénme?', 'Sở thích của bạn là gì?'),
+      createWord('hanngu-2', 'Bài 24', '坚持', 'jiānchí', 'Kiên trì', 'KIÊN TRÌ', '🌱', '坚 (bộ Thổ 土) + 持 (bộ Tài 扌 + Tự 寺).', '学语言贵在坚持。', 'Xué yǔyán guì zài jiānchí.', 'Học ngoại ngữ quý nhất ở sự kiên trì.'),
+      createWord('hanngu-2', 'Bài 25', '努力', 'nǔlì', 'Nỗ lực, cố gắng', 'NỖ LỰC', '💪', '努 (Nô 奴 + Lực 力) + 力 (bộ Lực 力).', '她学习非常努力。', 'Tā xuéxí fēicháng nǔlì.', 'Cô ấy học tập vô cùng chăm chỉ.'),
+
+      // Giáo trình Hán ngữ 3
+      createWord('hanngu-3', 'Bài 1', '寒假', 'hánjià', 'Kỳ nghỉ đông', 'HÀN GIÁ', '❄️', '寒 (bộ Miên 宀 + Băng 冫) + 假 (bộ Nhân 亻).', '寒假你打算去哪儿旅行？', 'Hánjià nǐ dǎsuàn qù nǎr lǚxíng?', 'Kỳ nghỉ đông bạn dự định đi đâu du lịch?'),
+      createWord('hanngu-3', 'Bài 3', '热闹', 'rènao', 'Náo nhiệt, đông vui', 'NHIỆT NÁO', '🏮', '热 (bộ Hỏa 灬) + 闹 (bộ Môn 门 + Thị 市).', '春节的时候街上非常热闹。', 'Chūnjié de shíhou jiēshang fēicháng rènao.', 'Vào dịp Tết Nguyên Đán trên phố vô cùng náo nhiệt.'),
+      createWord('hanngu-3', 'Bài 4', '变化', 'biànhuà', 'Thay đổi, biến hóa', 'BIẾN HÓA', '🔄', '变 (bộ Hựu 又) + 化 (bộ Nhân 亻 + Chủy 匕).', '这几年家乡的变化很大。', 'Zhè jǐ nián jiāxiāng de biànhuà hěn dà.', 'Mấy năm nay quê hương thay đổi rất nhiều.'),
+      createWord('hanngu-3', 'Bài 5', '经历', 'jīnglì', 'Trải nghiệm, kinh qua', 'KINH LỊCH', '🧭', '经 (bộ Mịch 纟) + 历 (bộ Hán 厂 + Lực 力).', '这是一次难忘的经历。', 'Zhè shì yī cì nánwàng de jīnglì.', 'Đây là một trải nghiệm khó quên.'),
+      createWord('hanngu-3', 'Bài 6', '热情', 'rèqíng', 'Nhiệt tình', 'NHIỆT TÌNH', '❤️‍🔥', '热 (bộ Hỏa 灬) + 情 (bộ Tâm đứng 忄 + Thanh 青).', '当地人对游客非常热情。', 'Dāngdìrén duì yóukè fēicháng rèqíng.', 'Người dân địa phương rất nhiệt tình với du khách.'),
+
+      // Giáo trình Hán ngữ 4
+      createWord('hanngu-4', 'Bài 11', '信任', 'xìnrèn', 'Tin tưởng, tín nhiệm', 'TÍN NHIỆM', '🤝', '信 (bộ Nhân 亻 + Ngôn 言) + 任 (bộ Nhân 亻 + Nhâm 壬).', '朋友之间需要互相理解与信任。', 'Péngyou zhījiān xūyào hùxiāng lǐjiě yǔ xìnrèn.', 'Giữa bạn bè cần sự thấu hiểu và tin tưởng lẫn nhau.'),
+      createWord('hanngu-4', 'Bài 12', '后悔', 'hòuhuǐ', 'Hối hận', 'HẬU HỐI', '😔', '后 (bộ Khẩu 口) + 悔 (bộ Tâm đứng 忄 + Mỗi 每).', '没去参加音乐会，我有点儿后悔。', 'Méi qù cānjiā yīnyuèhuì, wǒ yǒudiǎnr hòuhuǐ.', 'Không đi dự buổi hòa nhạc, tôi hơi hối hận.'),
+      createWord('hanngu-4', 'Bài 15', '幽默', 'yōumò', 'Hài hước', 'U MẶC', '😄', '幽 (bộ Sơn 山) + 默 (bộ Hắc 黑 + Khuyển 犬).', '他说话非常幽默，大家都喜欢他。', 'Tā shuōhuà fēicháng yōumò, dàjiā dōu xǐhuan tā.', 'Anh ấy nói chuyện rất hài hước, ai cũng quý.'),
+      createWord('hanngu-4', 'Bài 19', '顺利', 'shùnlì', 'Thuận lợi, suôn sẻ', 'THUẬN LỢI', '🍀', '顺 (bộ Xuyên 川 + Hiệt 页) + 利 (bộ Hòa 禾 + Đao 刂).', '祝你一切顺利！', 'Zhù nǐ yīqiè shùnlì!', 'Chúc bạn mọi việc thuận lợi!'),
+      createWord('hanngu-4', 'Bài 20', '珍惜', 'zhēnxī', 'Trân trọng, quý trọng', 'TRÂN TÍCH', '💎', '珍 (bộ Vương 王) + 惜 (bộ Tâm đứng 忄 + Tích 昔).', '我们要珍惜眼前的美好时光。', 'Wǒmen yào zhēnxī yǎnqián de měihǎo shíguāng.', 'Chúng ta nên trân trọng quãng thời gian tươi đẹp trước mắt.'),
+
+      // Giáo trình Hán ngữ 5
+      createWord('hanngu-5', 'Bài 1', '犹豫', 'yóuyù', 'Do dự, chần chừ', 'DO DỰ', '🤔', '犹 (bộ Khuyển 犭 + Vưu 尤) + 豫 (bộ Thỉ 豕).', '他毫不犹豫地答应了这个请求。', 'Tā háo bù yóuyù de dāying le zhège qǐngqiú.', 'Anh ấy không chút do dự nhận lời yêu cầu này.'),
+      createWord('hanngu-5', 'Bài 2', '欣赏', 'xīnshǎng', 'Thưởng thức, tán thưởng', 'HÂN THƯỞNG', '🎨', '欣 (bộ Cân 斤 + Khiếm 欠) + 赏 (bộ Bối 贝).', '我们坐在湖边欣赏美丽的夜景。', 'Wǒmen zuò zài húbiān xīnshǎng měilì de yèjǐng.', 'Chúng tôi ngồi bên hồ thưởng thức cảnh đêm tuyệt đẹp.'),
+      createWord('hanngu-5', 'Bài 3', '宽容', 'kuānróng', 'Khoan dung, bao dung', 'KHOAN DUNG', '🤍', '宽 (bộ Miên 宀 + Thảo 艹) + 容 (bộ Miên 宀 + Cốc 谷).', '学会宽容能让生活更快乐。', 'Xuéhuì kuānróng néng ràng shēnghuó gèng kuàilè.', 'Học cách bao dung giúp cuộc sống vui vẻ hơn.'),
+      createWord('hanngu-5', 'Bài 6', '魅力', 'mèilì', 'Sức hút, mị lực', 'MỊ LỰC', '🌟', '魅 (bộ Quỷ 鬼 + Vị 未) + 力 (bộ Lực 力).', '古典文学有着独特的魅力。', 'Gǔdiǎn wénxué yǒuzhe dútè de mèilì.', 'Văn học cổ điển có sức hấp dẫn độc đáo.'),
+      createWord('hanngu-5', 'Bài 10', '追求', 'zhuīqiú', 'Theo đuổi', 'TRUY CẦU', '🎯', '追 (bộ Sước 辶) + 求 (bộ Thủy 水).', '每个人都有追求梦想的权利。', 'Měi gè rén dōu yǒu zhuīqiú mèngxiǎng de quánlì.', 'Mỗi người đều có quyền theo đuổi ước mơ.'),
+
+      // Giáo trình Hán ngữ 6
+      createWord('hanngu-6', 'Bài 1', '领略', 'lǐnglüè', 'Cảm nhận, lĩnh hội sâu sắc', 'LĨNH LƯỢC', '🏔️', '领 (Lệnh 令 + Hiệt 页) + 略 (bộ Điền 田 + Các 各).', '来到这里才能真正领略大自然的魅力。', 'Láidào zhèlǐ cái néng zhēnzhèng lǐnglüè dàzìrán de mèilì.', 'Đến nơi này mới có thể thực sự cảm nhận sức quyến rũ của thiên nhiên.'),
+      createWord('hanngu-6', 'Bài 2', '潜移默化', 'qiányímòhuà', 'Mưa dầm thấm lâu', 'TIỀM DI MẶC HÓA', '🌧️', '潜 (bộ Thủy 氵) + 移 (bộ Hòa 禾) + 默 (bộ Hắc 黑) + 化 (biến hóa).', '家庭环境对孩子有着潜移默化的影响。', 'Jiātíng huánjìng duì háizi yǒuzhe qiányímòhuà de yǐngxiǎng.', 'Môi trường gia đình có sức ảnh hưởng âm thầm sâu sắc tới trẻ nhỏ.'),
+      createWord('hanngu-6', 'Bài 3', '蕴含', 'yùnhán', 'Ẩn chứa, bao hàm', 'UẨN HÀM', '📜', '蕴 (bộ Thảo 艹 + Mịch 纟) + 含 (Kim 今 + Khẩu 口).', '这首古诗蕴含着深刻的人生哲理。', 'Zhè shǒu gǔshī yùnhán zhe shēnkè de rénshēng zhélǐ.', 'Bài thơ cổ này ẩn chứa triết lý nhân sinh sâu sắc.'),
+      createWord('hanngu-6', 'Bài 4', '繁荣', 'fánróng', 'Phồn vinh, thịnh vượng', 'PHỒN VINH', '🏙️', '繁 (Mẫn 敏 + Mịch 糸) + 荣 (bộ Thảo 艹 + Mộc 木).', '祝愿祖国更加繁荣昌盛。', 'Zhùyuàn zǔguó gèngjiā fánróng chāngshèng.', 'Chúc tổ quốc ngày càng phồn vinh thịnh vượng.'),
+
+      // Chuẩn HSK 1
+      createWord('hsk-1', 'Bài 1', '你好', 'nǐ hǎo', 'Xin chào', 'NHĨ HẢO', '👋', '你 (bộ Nhân đứng 亻) + 好 (bộ Nữ 女 + Tử 子).', '你好，我叫爱丽丝。', 'Nǐ hǎo, wǒ jiào Àilìsī.', 'Xin chào, tôi tên là Alice.'),
+      createWord('hsk-1', 'Bài 3', '中国', 'Zhōngguó', 'Trung Quốc', 'TRUNG QUỐC', '🇨🇳', '中 (bộ Cổn 丨 + Khẩu 口) + 国 (bộ Vi 囗 + Ngọc 玉).', '我喜欢中国文化。', 'Wǒ xǐhuan Zhōngguó wénhuà.', 'Tôi thích văn hóa Trung Quốc.'),
+      createWord('hsk-1', 'Bài 4', '朋友', 'péngyou', 'Bạn bè', 'BẰNG HỮU', '🧑‍🤝‍🧑', '朋 (hai bộ Nguyệt 月) + 友 (bộ Hựu 又).', '她是我的好朋友。', 'Tā shì wǒ de hǎo péngyou.', 'Cô ấy là bạn tốt của tôi.'),
+      createWord('hsk-1', 'Bài 14', '漂亮', 'piàoliang', 'Xinh đẹp', 'PHIẾU LƯỢNG', '🌸', '漂 (bộ Thủy 氵 + Phiếu 票) + 亮 (bộ Đầu 亠).', '这件裙子很漂亮。', 'Zhè jiàn qúnzi hěn piàoliang.', 'Chiếc váy này rất xinh đẹp.'),
+      createWord('hsk-1', 'Bài 15', '认识', 'rènshi', 'Quen biết', 'NHẬN THỨC', '🤝', '认 (bộ Ngôn 讠 + Nhân 人) + 识 (bộ Ngôn 讠 + Chỉ 只).', '认识你很高兴。', 'Rènshi nǐ hěn gāoxìng.', 'Quen biết bạn rất vui.'),
+
+      // Chuẩn HSK 2
+      createWord('hsk-2', 'Bài 1', '旅游', 'lǚyóu', 'Du lịch', 'LỮ DU', '✈️', '旅 (bộ Phương 方) + 游 (bộ Thủy 氵).', '九月去北京旅游最好。', 'Jiǔyuè qù Běijīng lǚyóu zuì hǎo.', 'Tháng 9 đi Bắc Kinh du lịch là tuyệt nhất.'),
+      createWord('hsk-2', 'Bài 3', '准备', 'zhǔnbèi', 'Chuẩn bị', 'CHUẨN BỊ', '🧳', '准 (bộ Băng 冫 + Chuy 隹) + 备 (bộ Truy 夂 + Điền 田).', '我在准备明天的考试。', 'Wǒ zài zhǔnbèi míngtiān de kǎoshì.', 'Tôi đang chuẩn bị cho kỳ thi ngày mai.'),
+      createWord('hsk-2', 'Bài 5', '希望', 'xīwàng', 'Hy vọng', 'HI VỌNG', '🌈', '希 (bộ Cân 巾) + 望 (Vong 亡 + Nguyệt 月 + Vương 王).', '我希望明年能去中国。', 'Wǒ xīwàng míngnián néng qù Zhōngguó.', 'Tôi hy vọng năm sau có thể đi Trung Quốc.'),
+      createWord('hsk-2', 'Bài 10', '帮助', 'bāngzhù', 'Giúp đỡ', 'BANG TRỢ', '🤲', '帮 (bộ Cân 巾) + 助 (Thả 且 + Lực 力).', '谢谢你一直帮助我。', 'Xièxie nǐ yīzhí bāngzhù wǒ.', 'Cảm ơn bạn đã luôn giúp đỡ tôi.'),
+      createWord('hsk-2', 'Bài 14', '快乐', 'kuàilè', 'Vui vẻ, hạnh phúc', 'KHOÁI LẠC', '🥳', '快 (bộ Tâm đứng 忄 + Quái 夬) + 乐 (vui vẻ).', '祝你天天快乐！', 'Zhù nǐ tiāntiān kuàilè!', 'Chúc bạn ngày nào cũng vui vẻ!'),
+
+      // Chuẩn HSK 3
+      createWord('hsk-3', 'Bài 1', '周末', 'zhōumò', 'Cuối tuần', 'CHU MẠT', '🎈', '周 (bộ Khẩu 口) + 末 (bộ Mộc 木).', '周末你有什么打算？', 'Zhōumò nǐ yǒu shénme dǎsuàn?', 'Cuối tuần bạn có dự định gì không?'),
+      createWord('hsk-3', 'Bài 2', '习惯', 'xíguàn', 'Thói quen / Quen với', 'TẬP QUÁN', '⏰', '习 (bộ Vũ 羽) + 惯 (bộ Tâm đứng 忄 + Quán 贯).', '早睡早起是一个好习惯。', 'Zǎoshuì zǎoqǐ shì yī gè hǎo xíguàn.', 'Ngủ sớm dậy sớm là một thói quen tốt.'),
+      createWord('hsk-3', 'Bài 6', '环境', 'huánjìng', 'Môi trường, không gian', 'HOÀN CẢNH', '🌿', '环 (bộ Vương 王 + Bất 不) + 境 (bộ Thổ 土 + Cánh 竟).', '这家咖啡店的环境很安静。', 'Zhè jiā kāfēidiàn de huánjìng hěn ānjìng.', 'Không gian quán cà phê này rất yên tĩnh.'),
+      createWord('hsk-3', 'Bài 9', '满意', 'mǎnyì', 'Hài lòng', 'MÃN Ý', '😌', '满 (bộ Thủy 氵 + Thảo 艹) + 意 (Âm 音 + Tâm 心).', '我对这次旅行非常满意。', 'Wǒ duì zhè cì lǚxíng fēicháng mǎnyì.', 'Tôi vô cùng hài lòng với chuyến du lịch lần này.'),
+      createWord('hsk-3', 'Bài 12', '文化', 'wénhuà', 'Văn hóa', 'VĂN HÓA', '🏮', '文 (bộ Văn 文) + 化 (bộ Nhân 亻 + Chủy 匕).', '我对中国茶文化很感兴趣。', 'Wǒ duì Zhōngguó chá wénhuà hěn gǎn xìngqù.', 'Tôi rất có hứng thú với văn hóa trà Trung Quốc.'),
+
+      // Chuẩn HSK 4
+      createWord('hsk-4', 'Bài 1', '浪漫', 'làngmàn', 'Lãng mạn', 'LÃNG MẠN', '🌷', '浪 (bộ Thủy 氵 + Lương 良) + 漫 (bộ Thủy 氵 + Mạn 曼).', '很多年轻人喜欢浪漫的电影。', 'Hěn duō niánqīngrén xǐhuan làngmàn de diànyǐng.', 'Rất nhiều bạn trẻ thích những bộ phim lãng mạn.'),
+      createWord('hsk-4', 'Bài 2', '印象', 'yìnxiàng', 'Ấn tượng', 'ẤN TƯỢNG', '✨', '印 (bộ Tiết 卩) + 象 (hình tượng con voi).', '第一印象非常重要。', 'Dì-yī yìnxiàng fēicháng zhòngyào.', 'Ấn tượng đầu tiên vô cùng quan trọng.'),
+      createWord('hsk-4', 'Bài 5', '积累', 'jīlěi', 'Tích lũy', 'TÍCH LŨY', '📈', '积 (bộ Hòa 禾 + Chỉ 只) + 累 (bộ Điền 田 + Mịch 糸).', '学语言需要每天积累新词汇。', 'Xué yǔyán xūyào měitiān jīlěi xīn cíhuì.', 'Học ngoại ngữ cần tích lũy từ vựng mới mỗi ngày.'),
+      createWord('hsk-4', 'Bài 9', '效率', 'xiàolǜ', 'Hiệu suất, hiệu quả', 'HIỆU SUẤT', '⚡', '效 (Giao 交 + Phộc 攵) + 率 (bộ Huyền 玄).', '找到适合的方法能提高学习效率。', 'Zhǎodào shìhé de fāngfǎ néng tígāo xuéxí xiàolǜ.', 'Tìm được phương pháp phù hợp có thể nâng cao hiệu suất học tập.'),
+      createWord('hsk-4', 'Bài 11', '自信', 'zìxìn', 'Tự tin', 'TỰ TÍN', '👑', '自 (bộ Tự 自) + 信 (bộ Nhân 亻 + Ngôn 言).', '自信的女孩最美丽。', 'Zìxìn de nǚhái zuì měilì.', 'Cô gái tự tin là xinh đẹp nhất.'),
+
+      // Chuẩn HSK 5
+      createWord('hsk-5', 'Bài 1', '启发', 'qǐfā', 'Gợi mở, truyền cảm hứng', 'KHỞI PHÁT', '💡', '启 (bộ Hộ 户 + Khẩu 口) + 发 (phát triển).', '这本书给了我很大的启发。', 'Zhè běn shū gěi le wǒ hěn dà de qǐfā.', 'Cuốn sách này đã mang lại cho tôi nguồn cảm hứng rất lớn.'),
+      createWord('hsk-5', 'Bài 3', '平衡', 'pínghéng', 'Cân bằng', 'BÌNH HÀNH', '⚖️', '平 (bộ Can 干) + 衡 (bộ Xích 彳 + Ngư 鱼).', '我们要学会平衡工作和生活。', 'Wǒmen yào xuéhuì pínghéng gōngzuò hé shēnghuó.', 'Chúng ta cần học cách cân bằng giữa công việc và cuộc sống.'),
+      createWord('hsk-5', 'Bài 5', '谦虚', 'qiānxū', 'Khiêm tốn', 'KHIÊM HƯ', '🎋', '谦 (bộ Ngôn 讠 + Kiêm 兼) + 虚 (bộ Hổ 虍).', '她成绩这么好还如此谦虚。', 'Tā chéngjì zhème hǎo hái rúcǐ qiānxū.', 'Thành tích của cô ấy tốt như vậy mà vẫn rất khiêm tốn.'),
+      createWord('hsk-5', 'Bài 6', '克服', 'kèfú', 'Khắc phục, vượt qua', 'KHẮC PHỤC', '🧗', '克 (Cổ 古 + Nhi 儿) + 服 (bộ Nguyệt 月).', '只要有决心，就能克服一切困难。', 'Zhǐyào yǒu juéxīn, jiù néng kèfú yīqiè kùnnan.', 'Chỉ cần có quyết tâm thì có thể vượt qua mọi khó khăn.'),
+      createWord('hsk-5', 'Bài 9', '乐观', 'lèguān', 'Lạc quan', 'LẠC QUAN', '🌻', '乐 (vui vẻ) + 观 (Hựu 又 + Kiến 见).', '保持乐观的心态很重要。', 'Bǎochí lèguān de xīntài hěn zhòngyào.', 'Giữ tâm thế lạc quan là điều rất quan trọng.'),
+
+      // Chuẩn HSK 6
+      createWord('hsk-6', 'Bài 2', '锲而不舍', 'qiè’érbùshě', 'Kiên trì không bỏ cuộc', 'KHIẾT NHI BẤT XẢ', '🗿', '锲 (bộ Kim 钅) + 而 (bộ Nhi 而) + 不 + 舍 (bộ Nhân 人).', '做学问必须有锲而不舍的精神。', 'Zuò xuéwèn bìxū yǒu qiè’érbùshě de jīngshén.', 'Làm nghiên cứu học thuật nhất thiết phải có tinh thần kiên trì không bỏ cuộc.'),
+      createWord('hsk-6', 'Bài 3', '陶冶', 'táoyě', 'Bồi dưỡng, rèn giũa (tâm hồn)', 'ĐÀO DÃ', '🎼', '陶 (bộ Phụ 阝) + 冶 (bộ Băng 冫 + Đài 台).', '阅读经典文学可以陶冶情操。', 'Yuèdú jīngdiǎn wénxué kěyǐ táoyě qíngcāo.', 'Đọc văn học kinh điển có thể bồi dưỡng tâm hồn.'),
+      createWord('hsk-6', 'Bài 5', '卓越', 'zhuóyuè', 'Xuất sắc, trác tuyệt', 'TRÁC VIỆT', '👑', '卓 (bộ Bốc 卜 + Tảo 早) + 越 (bộ Tẩu 走).', '她以卓越的才能赢得了大家的认可。', 'Tā yǐ zhuóyuè de cáinéng yíngdé le dàjiā de rènkě.', 'Cô ấy giành được sự công nhận của mọi người nhờ tài năng xuất sắc.'),
+      createWord('hsk-6', 'Bài 8', '典雅', 'diǎnyǎ', 'Tao nhã, thanh lịch, cổ điển', 'ĐIỂN NHÃ', '🌸', '典 (bộ Bát 八) + 雅 (Nha 牙 + Chuy 隹).', '这座江南园林的建筑风格十分典雅。', 'Zhè zuò Jiāngnán yuánlín de jiànzhù fēnggé shífēn diǎnyǎ.', 'Phong cách kiến trúc của khu vườn Giang Nam này vô cùng tao nhã.')
+    ];
+
+    // =========================================================================
+    // 2. INDEXEDDB STORAGE LAYER (10,000+ CAPACITY) & AUTO-MIGRATION
+    // =========================================================================
+    const DB_NAME = 'HanNguAliceDB';
+    const DB_VERSION = 1;
+    const STORE_WORDS = 'words';
+    const STORE_META = 'meta';
+
+    const LEGACY_LOCAL_KEYS = ['han_ngu_alice_v2', 'han_ngu_pastel_vocab_v1'];
+    const LEGACY_STREAK_KEY = 'han_ngu_alice_streak_v2';
+    const LEGACY_MATCH_PREFIX = 'han_ngu_alice_match_best_v2_';
+
+    let dbInstance = null;
+    let words = [];
+    let streakData = { count: 1, lastDate: getTodayString() };
+    let matchBestMap = {};
+    let currentFolderId = 'hanngu-1';
+    let currentTab = 'list';
+
+    // Passive Auto-Play state
+    let autoPlayActive = false;
+    let autoPlayTimer = null;
+    let autoPlayIndex = 0;
+    let autoPlayList = [];
+
+    // Flashcard SRS state
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcAutoAudio = true;
+
+    // Dictation state
+    let dictationDeck = [];
+    let dictationIndex = 0;
+    let dictationChecked = false;
+
+    // Match Game state
+    let matchCards = [];
+    let matchSelected = [];
+    let matchMatchedCount = 0;
+    let matchStartTime = 0;
+    let matchTimerInterval = null;
+
+    // Writing state
+    let currentWritingWord = null;
+    let currentWritingChar = '';
+    let hanziWriterInstance = null;
+    let brushColors = ['#3B2D34', '#EC4899', '#9333EA'];
+    let brushColorIndex = 0;
+
+    // Quiz state
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizMode = 'hanzi-to-meaning';
+    let quizAnswered = false;
+
+    function openAliceDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('Trình duyệt không hỗ trợ IndexedDB'));
+          return;
+        }
+        if (dbInstance) {
+          resolve(dbInstance);
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_WORDS)) {
+            const wordStore = db.createObjectStore(STORE_WORDS, { keyPath: 'id' });
+            wordStore.createIndex('folderId', 'folderId', { unique: false });
+            wordStore.createIndex('dueDate', 'dueDate', { unique: false });
+          }
+          if (!db.objectStoreNames.contains(STORE_META)) {
+            db.createObjectStore(STORE_META, { keyPath: 'key' });
+          }
+        };
+        request.onsuccess = (event) => {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = (event) => {
+          reject(event.target.error || new Error('Không thể mở IndexedDB'));
+        };
+      });
+    }
+
+    function readAllWordsFromDB() {
+      return new Promise(async (resolve, reject) => {
+        try {
+          const db = await openAliceDB();
+          const tx = db.transaction(STORE_WORDS, 'readonly');
+          const store = tx.objectStore(STORE_WORDS);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function getMetaFromDB(key) {
+      return new Promise(async (resolve, reject) => {
+        try {
+          const db = await openAliceDB();
+          const tx = db.transaction(STORE_META, 'readonly');
+          const req = tx.objectStore(STORE_META).get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : null);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function setMetaInDB(key, value) {
+      return new Promise(async (resolve, reject) => {
+        try {
+          const db = await openAliceDB();
+          const tx = db.transaction(STORE_META, 'readwrite');
+          const req = tx.objectStore(STORE_META).put({ key, value });
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    // Write words in chunks so large datasets (10,000+ words) never block UI
+    async function saveWordsChunkedToDB(items, onProgress = null) {
+      const db = await openAliceDB();
+      const chunkSize = 400;
+      const total = items.length;
+
+      for (let i = 0; i < total; i += chunkSize) {
+        const chunk = items.slice(i, i + chunkSize);
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_WORDS, 'readwrite');
+          const store = tx.objectStore(STORE_WORDS);
+          for (let j = 0; j < chunk.length; j++) {
+            store.put(chunk[j]);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Lỗi ghi dữ liệu vào IndexedDB'));
+          tx.onabort = () => reject(tx.error || new Error('Giao dịch IndexedDB bị hủy'));
+        });
+
+        if (onProgress) {
+          const done = Math.min(i + chunk.length, total);
+          onProgress(done, total);
+        }
+        // Yield event loop briefly for smooth UI responsiveness on 10k+ imports
+        if (total > 800 && i + chunkSize < total) {
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+    }
+
+    async function putSingleWordToDB(wordObj) {
+      const db = await openAliceDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_WORDS, 'readwrite');
+        const req = tx.objectStore(STORE_WORDS).put(wordObj);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteWordFromDB(id) {
+      const db = await openAliceDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_WORDS, 'readwrite');
+        const req = tx.objectStore(STORE_WORDS).delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function replaceAllWordsInDB(newList) {
+      const db = await openAliceDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_WORDS, 'readwrite');
+        const req = tx.objectStore(STORE_WORDS).clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+      if (newList.length > 0) {
+        await saveWordsChunkedToDB(newList);
+      }
+    }
+
+    function normalizeWordRecord(raw) {
+      const hanzi = (raw.hanzi || '').trim();
+      const pinyin = (raw.pinyin || '').trim();
+      return {
+        id: raw.id || `${raw.folderId || 'hanngu-1'}-${hanzi}-${Math.random().toString(36).slice(2, 6)}`,
+        folderId: raw.folderId || 'hanngu-1',
+        lesson: raw.lesson || 'Bài mở rộng',
+        hanzi,
+        pinyin,
+        pinyinPlain: raw.pinyinPlain || stripPinyinTones(pinyin),
+        meaning: (raw.meaning || '').trim(),
+        hanviet: (raw.hanviet || '').trim(),
+        emoji: raw.emoji || '🌸',
+        image: (raw.image || '').trim(),
+        radicalInfo: raw.radicalInfo || `Cấu tạo gồm ${Array.from(hanzi).length} chữ Hán: ${hanzi}.`,
+        example_cn: raw.example_cn || raw.exampleZh || '',
+        example_py: raw.example_py || raw.examplePy || '',
+        example_vi: raw.example_vi || raw.exampleVi || '',
+        interval: typeof raw.interval === 'number' ? raw.interval : 0,
+        ease: typeof raw.ease === 'number' ? raw.ease : 2.5,
+        dueDate: typeof raw.dueDate === 'number' ? raw.dueDate : Date.now(),
+        starred: Boolean(raw.starred),
+        mastered: Boolean(raw.mastered)
+      };
+    }
+
+    async function migrateLegacyLocalStorageIfNeeded() {
+      let migratedWords = [];
+      for (const key of LEGACY_LOCAL_KEYS) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              migratedWords = parsed.map(normalizeWordRecord);
+              break;
+            }
+          }
+        } catch (err) {
+          console.error('Lỗi đọc dữ liệu cũ từ localStorage:', err);
+        }
+      }
+
+      // Migrate streak
+      try {
+        const rawStreak = localStorage.getItem(LEGACY_STREAK_KEY);
+        if (rawStreak) {
+          const s = JSON.parse(rawStreak);
+          if (s && typeof s.count === 'number') {
+            streakData = { count: s.count, lastDate: s.lastDate || getTodayString() };
+            await setMetaInDB('streak', streakData);
+          }
+        }
+      } catch (err) {
+        console.error('Lỗi chuyển chuỗi ngày học:', err);
+      }
+
+      // Migrate match game best times
+      try {
+        const bestMap = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(LEGACY_MATCH_PREFIX)) {
+            const fId = k.slice(LEGACY_MATCH_PREFIX.length);
+            const val = parseFloat(localStorage.getItem(k));
+            if (!Number.isNaN(val)) bestMap[fId] = val;
+          }
+        }
+        if (Object.keys(bestMap).length > 0) {
+          matchBestMap = bestMap;
+          await setMetaInDB('matchBest', matchBestMap);
+        }
+      } catch (err) {
+        console.error('Lỗi chuyển kỷ lục ghép thẻ:', err);
+      }
+
+      if (migratedWords.length > 0) {
+        await saveWordsChunkedToDB(migratedWords);
+        return migratedWords;
+      }
+      return null;
+    }
+
+    async function loadState() {
+      try {
+        await openAliceDB();
+        const savedMetaStreak = await getMetaFromDB('streak');
+        if (savedMetaStreak && typeof savedMetaStreak.count === 'number') {
+          streakData = savedMetaStreak;
+        }
+        const savedMetaBest = await getMetaFromDB('matchBest');
+        if (savedMetaBest && typeof savedMetaBest === 'object') {
+          matchBestMap = savedMetaBest;
+        }
+
+        let dbWords = await readAllWordsFromDB();
+        if (dbWords.length === 0) {
+          const migrated = await migrateLegacyLocalStorageIfNeeded();
+          if (migrated && migrated.length > 0) {
+            dbWords = migrated;
+            showToast(`Đã chuyển ${migrated.length} từ vựng sang IndexedDB!`, '💾');
+          } else {
+            const initialSeed = SEED_WORDS.map(normalizeWordRecord);
+            await saveWordsChunkedToDB(initialSeed);
+            dbWords = initialSeed;
+          }
+        }
+        words = dbWords.map(normalizeWordRecord);
+      } catch (err) {
+        console.error('Lỗi khởi tạo IndexedDB, dùng bộ nhớ tạm:', err);
+        words = SEED_WORDS.map(normalizeWordRecord);
+        showToast('Đang chạy dự phòng trên bộ nhớ tạm.', '⚠️');
+      }
+      refreshCountersAndStorageUI();
+    }
+
+    function refreshCountersAndStorageUI() {
+      updateSidebarCounts();
+      updateHeaderStats();
+      updateStorageIndicator();
+    }
+
+    function updateStorageIndicator() {
+      const countEl = document.getElementById('storageTotalCount');
+      const badgeEl = document.getElementById('storageStatusBadge');
+      if (countEl) countEl.textContent = words.length.toLocaleString('vi-VN');
+      if (badgeEl) {
+        if (dbInstance) {
+          badgeEl.className = 'text-xs font-semibold px-3 py-0.5 rounded-full bg-mint-100 text-mint-600 border border-mint-200 inline-flex items-center gap-1.5';
+          badgeEl.innerHTML = `<i data-lucide="database" class="w-3.5 h-3.5"></i><span>IndexedDB • <strong id="storageTotalCount">${words.length.toLocaleString('vi-VN')}</strong> từ</span>`;
+        } else {
+          badgeEl.className = 'text-xs font-semibold px-3 py-0.5 rounded-full bg-butter-100 text-amber-700 border border-butter-200 inline-flex items-center gap-1.5';
+          badgeEl.innerHTML = `<i data-lucide="hard-drive" class="w-3.5 h-3.5"></i><span>Bộ nhớ tạm • <strong id="storageTotalCount">${words.length.toLocaleString('vi-VN')}</strong> từ</span>`;
+        }
+        lucide.createIcons();
+      }
+    }
+
+    // Streak Logic persisted in IndexedDB
+    function getTodayString() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getYesterdayString() {
+      const d = new Date(Date.now() - 86400000);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getEffectiveStreak() {
+      const today = getTodayString();
+      const yesterday = getYesterdayString();
+      if (streakData.lastDate === today || streakData.lastDate === yesterday) {
+        return streakData.count || 1;
+      }
+      return 0;
+    }
+
+    async function recordStudyActivity() {
+      const today = getTodayString();
+      const yesterday = getYesterdayString();
+      if (streakData.lastDate !== today) {
+        streakData = {
+          count: (streakData.lastDate === yesterday) ? (streakData.count || 0) + 1 : 1,
+          lastDate: today
+        };
+        try {
+          await setMetaInDB('streak', streakData);
+        } catch (err) {
+          console.error('Lỗi lưu chuỗi ngày học vào IndexedDB:', err);
+        }
+      }
+      updateStreakUI();
+    }
+
+    function updateStreakUI() {
+      const val = getEffectiveStreak() || 1;
+      document.getElementById('desktopStreakCount').textContent = val;
+      document.getElementById('mobileStreakCount').textContent = val;
+    }
+
+    // =========================================================================
+    // 3. SPEECH SYNTHESIS (CHINESE AUDIO PRONUNCIATION)
+    // =========================================================================
+    function speakText(text, rate = 1.0, onEndCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ đọc tự động.', '⚠️');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = rate;
+      utterance.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang.includes('zh-CN') || v.lang.includes('zh'));
+      if (zhVoice) utterance.voice = zhVoice;
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+        utterance.onerror = onEndCallback;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 4. SIDEBAR & FOLDER NAVIGATION
+    // =========================================================================
+    function isWordDueSRS(word) {
+      return !word.dueDate || word.dueDate <= Date.now();
+    }
+
+    function renderSidebar() {
+      const hannguContainer = document.getElementById('group-hanngu-list');
+      const hskContainer = document.getElementById('group-hsk-list');
+      const modalSelect = document.getElementById('modalTargetFolder');
+
+      hannguContainer.innerHTML = '';
+      hskContainer.innerHTML = '';
+      modalSelect.innerHTML = '';
+
+      FOLDERS_META.forEach(folder => {
+        const isActive = currentFolderId === folder.id;
+        const isHanNgu = folder.group === 'hanngu';
+        const count = words.filter(w => w.folderId === folder.id).length;
+
+        const btn = document.createElement('button');
+        btn.id = `folder-btn-${folder.id}`;
+        btn.onclick = () => selectFolder(folder.id);
+        btn.className = `folder-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all ${
+          isActive
+            ? (isHanNgu ? 'bg-rosepetal-500 text-white shadow-soft' : 'bg-lavender-500 text-white shadow-soft')
+            : 'text-ink-700 hover:bg-blush-100'
+        }`;
+
+        btn.innerHTML = `
+          <span class="flex items-center gap-2.5 truncate">
+            <i data-lucide="folder" class="w-4 h-4 shrink-0 ${isActive ? 'text-white' : (isHanNgu ? 'text-rosepetal-500' : 'text-lavender-500')}"></i>
+            <span class="truncate">${isHanNgu ? 'Hán ngữ — ' + folder.shortName : 'Chuẩn ' + folder.shortName}</span>
+          </span>
+          <span id="count-${folder.id}" class="text-xs px-2 py-0.5 rounded-full font-bold ${
+            isActive ? 'bg-white/25 text-white' : 'bg-blush-100 text-ink-700/80'
+          }">${count}</span>
+        `;
+
+        if (isHanNgu) hannguContainer.appendChild(btn);
+        else hskContainer.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = folder.id;
+        opt.textContent = folder.title;
+        modalSelect.appendChild(opt);
+      });
+
+      updateSidebarCounts();
+      lucide.createIcons();
+    }
+
+    function updateSidebarCounts() {
+      const dueTotal = words.filter(w => isWordDueSRS(w)).length;
+      const starredTotal = words.filter(w => w.starred).length;
+
+      document.getElementById('count-srs-due').textContent = dueTotal;
+      document.getElementById('count-starred').textContent = starredTotal;
+
+      FOLDERS_META.forEach(f => {
+        const badge = document.getElementById(`count-${f.id}`);
+        if (badge) badge.textContent = words.filter(w => w.folderId === f.id).length;
+      });
+    }
+
+    function selectFolder(folderId) {
+      stopPassiveAutoPlay();
+      currentFolderId = folderId;
+      renderSidebar();
+
+      const dueBtn = document.getElementById('folder-btn-srs-due');
+      const starredBtn = document.getElementById('folder-btn-starred');
+      dueBtn.classList.toggle('ring-2', folderId === 'srs-due');
+      dueBtn.classList.toggle('ring-rosepetal-400', folderId === 'srs-due');
+      starredBtn.classList.toggle('ring-2', folderId === 'starred');
+      starredBtn.classList.toggle('ring-amber-400', folderId === 'starred');
+
+      const groupBadge = document.getElementById('folderGroupBadge');
+      const titleEl = document.getElementById('currentFolderTitle');
+      const subEl = document.getElementById('currentFolderSubtitle');
+      const mobileLabel = document.getElementById('mobileCurrentFolderLabel');
+
+      if (folderId === 'srs-due') {
+        groupBadge.textContent = 'Lặp lại ngắt quãng thông minh (SRS)';
+        groupBadge.className = 'text-xs font-bold px-3 py-0.5 rounded-full bg-rosepetal-100 text-rosepetal-600';
+        titleEl.textContent = '⏰ Cần ôn hôm nay (SRS)';
+        subEl.textContent = 'Danh sách các từ đã đến hạn ôn tập theo trí nhớ dài hạn của Alice.';
+        mobileLabel.textContent = 'Cần ôn hôm nay';
+      } else if (folderId === 'starred') {
+        groupBadge.textContent = 'Bộ lọc từ trọng tâm';
+        groupBadge.className = 'text-xs font-bold px-3 py-0.5 rounded-full bg-butter-100 text-amber-700';
+        titleEl.textContent = '★ Từ khó đã đánh dấu';
+        subEl.textContent = 'Tập hợp các từ vựng gắn sao ★ để Alice ưu tiên ghi nhớ kỹ hơn.';
+        mobileLabel.textContent = 'Từ khó ★';
+      } else {
+        const meta = FOLDERS_META.find(f => f.id === folderId);
+        const isHanNgu = meta.group === 'hanngu';
+        groupBadge.textContent = isHanNgu ? 'Giáo trình Hán ngữ' : 'Giáo trình Chuẩn HSK';
+        groupBadge.className = isHanNgu
+          ? 'text-xs font-bold px-3 py-0.5 rounded-full bg-rosepetal-100 text-rosepetal-600'
+          : 'text-xs font-bold px-3 py-0.5 rounded-full bg-lavender-100 text-lavender-600';
+        titleEl.textContent = meta.title;
+        subEl.textContent = meta.subtitle;
+        mobileLabel.textContent = meta.shortName;
+      }
+
+      populateLessonFilter();
+      updateHeaderStats();
+      refreshCurrentTabView();
+      toggleMobileSidebar(false);
+    }
+
+    function getFolderWords() {
+      if (currentFolderId === 'srs-due') return words.filter(w => isWordDueSRS(w));
+      if (currentFolderId === 'starred') return words.filter(w => w.starred);
+      return words.filter(w => w.folderId === currentFolderId);
+    }
+
+    function updateHeaderStats() {
+      const list = getFolderWords();
+      const total = list.length;
+      const due = list.filter(w => isWordDueSRS(w)).length;
+      const mastered = list.filter(w => w.mastered).length;
+      const starred = list.filter(w => w.starred).length;
+      const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+      document.getElementById('statTotalWords').textContent = total;
+      document.getElementById('statDueWords').textContent = due;
+      document.getElementById('statMasteredWords').textContent = mastered;
+      document.getElementById('statStarredWords').textContent = starred;
+      document.getElementById('folderProgressBar').style.width = `${percent}%`;
+      document.getElementById('folderProgressPercent').textContent = `${percent}%`;
+    }
+
+    function switchTab(tabName) {
+      stopPassiveAutoPlay();
+      if (matchTimerInterval) clearInterval(matchTimerInterval);
+
+      currentTab = tabName;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.className = 'mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-white text-ink-700 border border-blush-200 hover:bg-rosepetal-100/50';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'mode-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all bg-rosepetal-500 text-white shadow-soft';
+
+      refreshCurrentTabView();
+    }
+
+    function refreshCurrentTabView() {
+      if (currentTab === 'list') renderWordList();
+      else if (currentTab === 'flashcard') initFlashcards();
+      else if (currentTab === 'dictation') initDictation();
+      else if (currentTab === 'match') initMatchGame();
+      else if (currentTab === 'writing') initWritingView();
+      else if (currentTab === 'quiz') resetQuizToSetup();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileSidebar(true));
+
+    // =========================================================================
+    // 5. TAB 1: VOCABULARY LIST & PASSIVE AUTO-PLAY
+    // =========================================================================
+    function populateLessonFilter() {
+      const folderWords = getFolderWords();
+      const lessons = [...new Set(folderWords.map(w => w.lesson).filter(Boolean))];
+
+      ['lessonFilterSelect', 'fcLessonFilter'].forEach(selectId => {
+        const select = document.getElementById(selectId);
+        if (!select) return;
+        const prevVal = select.value;
+        select.innerHTML = '<option value="all">Tất cả bài học</option>';
+        lessons.forEach(ls => {
+          const opt = document.createElement('option');
+          opt.value = ls;
+          opt.textContent = ls;
+          select.appendChild(opt);
+        });
+        if (lessons.includes(prevVal)) select.value = prevVal;
+      });
+    }
+
+    function getFilteredWordList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const lessonFilter = document.getElementById('lessonFilterSelect').value;
+      const statusFilter = document.getElementById('statusFilterSelect').value;
+
+      return getFolderWords().filter(w => {
+        const matchQuery = !query ||
+          w.hanzi.toLowerCase().includes(query) ||
+          w.pinyin.toLowerCase().includes(query) ||
+          w.meaning.toLowerCase().includes(query) ||
+          (w.hanviet && w.hanviet.toLowerCase().includes(query));
+
+        const matchLesson = lessonFilter === 'all' || w.lesson === lessonFilter;
+        const matchStatus =
+          statusFilter === 'all' ||
+          (statusFilter === 'due' && isWordDueSRS(w)) ||
+          (statusFilter === 'starred' && w.starred) ||
+          (statusFilter === 'mastered' && w.mastered);
+
+        return matchQuery && matchLesson && matchStatus;
+      });
+    }
+
+    function renderWordList() {
+      const container = document.getElementById('vocabListContainer');
+      const filtered = getFilteredWordList();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-blush-200">
+            <p class="text-4xl mb-2">🌸</p>
+            <h3 class="font-bold text-base text-ink-800">Không có từ vựng nào trong bộ lọc này</h3>
+            <p class="text-xs sm:text-sm text-ink-700/70 mt-1 mb-4 font-body">Alice có thể đổi bộ lọc hoặc bấm "Thêm / Nhập từ mới" để nạp thêm từ nhé.</p>
+            <button onclick="openAddWordModal()" class="px-4 py-2 rounded-xl bg-rosepetal-500 text-white text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Thêm từ mới ngay
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(word => {
+        const isPlayingThis = autoPlayActive && autoPlayList[autoPlayIndex]?.id === word.id;
+        const safeEmoji = (word.emoji || '🌸').replace(/"/g, '&quot;');
+        const visualHtml = word.image
+          ? `<img src="${word.image.replace(/"/g, '&quot;')}" alt="${word.hanzi}" onclick="openWordImageModal('${word.id}')" onerror="this.outerHTML='<span class=\\'text-2xl\\'>${safeEmoji}</span>'" class="w-full h-full object-cover cursor-zoom-in" />`
+          : `<span class="text-2xl">${word.emoji || '🌸'}</span>`;
+
+        return `
+        <div id="word-card-${word.id}" class="bg-white rounded-2xl p-4 sm:p-5 border transition-all flex flex-col justify-between gap-3 ${
+          isPlayingThis
+            ? 'border-rosepetal-500 ring-2 ring-rosepetal-300 bg-rosepetal-100/30 shadow-soft'
+            : (word.mastered ? 'border-mint-200 bg-mint-100/20 shadow-2xs' : 'border-blush-200 shadow-2xs hover:shadow-card')
+        }">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-blush-50 border border-blush-200 flex items-center justify-center shrink-0 overflow-hidden">
+                  ${visualHtml}
+                </div>
+                <div>
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span class="font-chinese text-2xl font-bold text-ink-800">${word.hanzi}</span>
+                    <span class="text-sm font-bold text-rosepetal-600">${word.pinyin}</span>
+                    ${word.hanviet ? `<span class="text-[11px] font-semibold text-ink-700/60 uppercase">[${word.hanviet}]</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-blush-100 text-ink-700 font-semibold">${word.lesson || 'Từ vựng'}</span>
+                    ${word.interval > 0 ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-lavender-100 text-lavender-600 font-bold">SRS: ${word.interval} ngày</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="speakText('${word.hanzi.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 transition" title="Nghe phát âm">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+                <button onclick="triggerQuickWordImageUpload('${word.id}')" class="p-2 rounded-xl ${word.image ? 'bg-mint-100 text-mint-600' : 'bg-blush-100 text-ink-700/70 hover:text-rosepetal-600'} transition" title="${word.image ? 'Đổi hình ảnh minh họa' : 'Thêm hình ảnh cho từ này'}">
+                  <i data-lucide="image-plus" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openStrokeForWord('${word.id}')" class="p-2 rounded-xl bg-lavender-100 hover:bg-lavender-200 text-lavender-600 transition" title="Xem hướng dẫn nét viết">
+                  <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleWordStar('${word.id}')" class="p-2 rounded-xl ${word.starred ? 'bg-butter-100 text-amber-500' : 'bg-blush-50 text-ink-700/40 hover:text-amber-500'} transition" title="Đánh dấu từ khó ★">
+                  <i data-lucide="star" class="w-4 h-4 ${word.starred ? 'fill-amber-400' : ''}"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-base font-bold text-ink-800 mt-3">${word.meaning}</p>
+
+            ${word.example_cn ? `
+              <div class="mt-2.5 p-2.5 rounded-xl bg-blush-50 border border-blush-100 text-xs space-y-0.5 font-body">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-chinese text-sm text-ink-800 font-medium">${word.example_cn}</p>
+                  <button onclick="speakText('${word.example_cn.replace(/'/g, "\\'")}')" class="text-rosepetal-600 hover:text-rosepetal-700 shrink-0" title="Nghe câu ví dụ">
+                    <i data-lucide="volume-1" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                ${word.example_py ? `<p class="text-rosepetal-600 font-medium">${word.example_py}</p>` : ''}
+                ${word.example_vi ? `<p class="text-ink-700/80 italic">${word.example_vi}</p>` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="pt-2.5 border-t border-blush-100 flex items-center justify-between text-xs">
+            <button onclick="toggleWordMastered('${word.id}')" class="inline-flex items-center gap-1.5 font-bold px-2.5 py-1 rounded-lg transition ${
+              word.mastered ? 'bg-mint-500 text-white' : 'bg-blush-100 text-ink-700 hover:bg-mint-100 hover:text-mint-600'
+            }">
+              <i data-lucide="${word.mastered ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+              <span>${word.mastered ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}</span>
+            </button>
+
+            <button onclick="deleteWord('${word.id}')" class="text-ink-700/40 hover:text-rosepetal-500 p-1 rounded-lg transition" title="Xóa từ">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `}).join('');
+
+      lucide.createIcons();
+    }
+
+    // Passive Audio Auto-play Loop (Reads CN twice -> pause -> next word)
+    function togglePassiveAutoPlay() {
+      if (autoPlayActive) {
+        stopPassiveAutoPlay();
+      } else {
+        autoPlayList = getFilteredWordList();
+        if (autoPlayList.length === 0) {
+          showToast('Không có từ nào để phát tự động!', '⚠️');
+          return;
+        }
+        autoPlayActive = true;
+        autoPlayIndex = 0;
+        updateAutoPlayUI();
+        runAutoPlayStep();
+      }
+    }
+
+    function stopPassiveAutoPlay() {
+      autoPlayActive = false;
+      clearTimeout(autoPlayTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateAutoPlayUI();
+      if (currentTab === 'list') renderWordList();
+    }
+
+    function updateAutoPlayUI() {
+      const btn = document.getElementById('autoPlayToggleBtn');
+      const statusText = document.getElementById('autoPlayStatusText');
+      const pulseIcon = document.getElementById('autoPlayPulseIcon');
+
+      if (autoPlayActive) {
+        btn.innerHTML = `<i data-lucide="square" class="w-3.5 h-3.5"></i> <span>Dừng phát</span>`;
+        btn.className = 'px-4 py-2 rounded-xl bg-ink-800 hover:bg-ink-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition';
+        pulseIcon.classList.add('animate-pulse');
+      } else {
+        btn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> <span>Phát tất cả</span>`;
+        btn.className = 'px-4 py-2 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition';
+        pulseIcon.classList.remove('animate-pulse');
+        statusText.textContent = 'Đọc tiếng Trung 2 lần → nghỉ nhịp → tự động chuyển từ tiếp theo.';
+      }
+      lucide.createIcons();
+    }
+
+    function runAutoPlayStep() {
+      if (!autoPlayActive || autoPlayList.length === 0) return;
+      if (autoPlayIndex >= autoPlayList.length) {
+        autoPlayIndex = 0; // Loop back cleanly
+      }
+
+      const word = autoPlayList[autoPlayIndex];
+      const speed = parseFloat(document.getElementById('autoPlaySpeedSelect').value || '1.0');
+      document.getElementById('autoPlayStatusText').innerHTML = `Đang đọc (${autoPlayIndex + 1}/${autoPlayList.length}): <strong class="text-rosepetal-600 font-chinese text-sm">${word.hanzi}</strong> (${word.pinyin}) — ${word.meaning}`;
+
+      renderWordList();
+      const cardEl = document.getElementById(`word-card-${word.id}`);
+      if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Read 1st time
+      speakText(word.hanzi, speed, () => {
+        if (!autoPlayActive) return;
+        autoPlayTimer = setTimeout(() => {
+          // Read 2nd time
+          speakText(word.hanzi, speed, () => {
+            if (!autoPlayActive) return;
+            autoPlayTimer = setTimeout(() => {
+              autoPlayIndex++;
+              runAutoPlayStep();
+            }, 1300);
+          });
+        }, 650);
+      });
+    }
+
+    function toggleWordStar(id) {
+      const w = words.find(item => item.id === id);
+      if (!w) return;
+      w.starred = !w.starred;
+      refreshCountersAndStorageUI();
+      renderWordList();
+      putSingleWordToDB(w).catch(err => console.error('Lỗi lưu trạng thái sao:', err));
+      showToast(w.starred ? `Đã gắn sao ★ cho "${w.hanzi}"` : `Đã bỏ sao "${w.hanzi}"`, w.starred ? '⭐' : '🌸');
+    }
+
+    function toggleWordMastered(id) {
+      const w = words.find(item => item.id === id);
+      if (!w) return;
+      w.mastered = !w.mastered;
+      if (w.mastered) {
+        w.interval = Math.max(w.interval, 10);
+        w.dueDate = Date.now() + 10 * 86400000;
+        recordStudyActivity();
+      }
+      refreshCountersAndStorageUI();
+      renderWordList();
+      putSingleWordToDB(w).catch(err => console.error('Lỗi lưu trạng thái thuộc:', err));
+    }
+
+    function deleteWord(id) {
+      words = words.filter(w => w.id !== id);
+      refreshCountersAndStorageUI();
+      populateLessonFilter();
+      renderWordList();
+      deleteWordFromDB(id).catch(err => console.error('Lỗi xóa từ khỏi IndexedDB:', err));
+      showToast('Đã xóa từ vựng.', '🗑️');
+    }
+
+    // =========================================================================
+    // 6. TAB 2: SMART FLASHCARD SRS (ANKI SPACED REPETITION)
+    // =========================================================================
+    function initFlashcards() {
+      const onlyDue = document.getElementById('fcOnlyDue').checked;
+      const lessonFilter = document.getElementById('fcLessonFilter')?.value || 'all';
+      let list = getFolderWords();
+      if (lessonFilter !== 'all') list = list.filter(w => w.lesson === lessonFilter);
+      if (onlyDue) list = list.filter(w => isWordDueSRS(w));
+
+      fcDeck = [...list];
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('Đã trộn ngẫu nhiên bộ thẻ!', '🔀');
+    }
+
+    function renderFlashcard() {
+      const emptyState = document.getElementById('flashcardEmptyState');
+      const stage = document.getElementById('flashcardStage');
+      const counter = document.getElementById('fcCounter');
+
+      if (fcDeck.length === 0) {
+        emptyState.classList.remove('hidden');
+        stage.classList.add('hidden');
+        counter.textContent = '0 / 0';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      stage.classList.remove('hidden');
+
+      const card = fcDeck[fcIndex];
+      counter.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.toggle('rotate-y-180', fcFlipped);
+
+      // Front
+      document.getElementById('fcLessonTag').textContent = card.lesson || 'Từ vựng';
+      document.getElementById('fcSrsStatusTag').textContent = card.interval > 0 ? `Chu kỳ: ${card.interval} ngày` : 'Thẻ mới';
+      const visualBadge = document.getElementById('fcVisualBadge');
+      if (card.image) {
+        visualBadge.className = 'w-28 h-28 mx-auto mb-3 rounded-2xl bg-white border-2 border-rosepetal-200 flex items-center justify-center shadow-soft overflow-hidden';
+        const fallbackEmoji = (card.emoji || '🌸').replace(/'/g, '');
+        visualBadge.innerHTML = `<img src="${card.image.replace(/"/g, '&quot;')}" alt="${card.hanzi}" onerror="this.parentElement.className='w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs'; this.parentElement.textContent='${fallbackEmoji}';" class="w-full h-full object-cover" />`;
+      } else {
+        visualBadge.className = 'w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs overflow-hidden';
+        visualBadge.textContent = card.emoji || '🌸';
+      }
+      document.getElementById('fcHanzi').textContent = card.hanzi;
+      const pinyinHint = document.getElementById('fcPinyinHint');
+      pinyinHint.textContent = card.pinyin;
+      pinyinHint.classList.add('opacity-0');
+
+      const starBtn = document.getElementById('fcFrontStarBtn');
+      starBtn.innerHTML = `<i data-lucide="star" class="w-5 h-5 ${card.starred ? 'fill-amber-400 text-amber-500' : ''}"></i>`;
+
+      // Back
+      document.getElementById('fcBackHanzi').textContent = card.hanzi;
+      document.getElementById('fcBackPinyin').textContent = card.pinyin;
+      document.getElementById('fcBackHanViet').textContent = card.hanviet ? `Hán Việt: ${card.hanviet}` : '';
+      document.getElementById('fcMeaning').textContent = card.meaning;
+      document.getElementById('fcRadicalInfo').textContent = card.radicalInfo || `Gồm các chữ Hán: ${card.hanzi}`;
+
+      document.getElementById('fcExampleZh').textContent = card.example_cn || 'Chưa có câu ví dụ cho từ này.';
+      document.getElementById('fcExamplePy').textContent = card.example_py || '';
+      document.getElementById('fcExampleVi').textContent = card.example_vi || '';
+
+      lucide.createIcons();
+
+      if (fcAutoAudio && !fcFlipped) {
+        speakText(card.hanzi, 1.0);
+      }
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function togglePinyinHint() {
+      document.getElementById('fcPinyinHint').classList.toggle('opacity-0');
+    }
+
+    function toggleAutoPlayAudio() {
+      fcAutoAudio = !fcAutoAudio;
+      const btn = document.getElementById('fcAutoAudioBtn');
+      btn.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Tự đọc: ${fcAutoAudio ? 'Bật' : 'Tắt'}`;
+      btn.className = fcAutoAudio
+        ? 'px-2.5 py-1.5 rounded-xl bg-rosepetal-100 text-rosepetal-600 text-xs font-bold flex items-center gap-1 transition'
+        : 'px-2.5 py-1.5 rounded-xl bg-blush-100 text-ink-700 text-xs font-semibold flex items-center gap-1 transition';
+      lucide.createIcons();
+    }
+
+    function speakCurrentFlashcard(rate = 1.0) {
+      if (fcDeck[fcIndex]) speakText(fcDeck[fcIndex].hanzi, rate);
+    }
+
+    function speakExampleFlashcard() {
+      if (fcDeck[fcIndex]?.example_cn) speakText(fcDeck[fcIndex].example_cn, 0.95);
+    }
+
+    function toggleStarCurrentFlashcard() {
+      const card = fcDeck[fcIndex];
+      if (!card) return;
+      const realWord = words.find(w => w.id === card.id);
+      if (realWord) {
+        realWord.starred = !realWord.starred;
+        card.starred = realWord.starred;
+        refreshCountersAndStorageUI();
+        renderFlashcard();
+        putSingleWordToDB(realWord).catch(err => console.error('Lỗi cập nhật sao Flashcard:', err));
+      }
+    }
+
+    // Anki SRS Rating Handler
+    function rateFlashcardSRS(rating) {
+      const card = fcDeck[fcIndex];
+      if (!card) return;
+      const realWord = words.find(w => w.id === card.id);
+      const now = Date.now();
+
+      if (realWord) {
+        if (rating === 'again') {
+          realWord.interval = 0;
+          realWord.ease = Math.max(1.3, (realWord.ease || 2.5) - 0.2);
+          realWord.dueDate = now + 60 * 1000; // 1 minute
+          realWord.starred = true;
+          realWord.mastered = false;
+          showToast('Sẽ nhắc lại thẻ này sau 1 phút & gắn sao ★', '⏰');
+        } else if (rating === 'hard') {
+          realWord.interval = 1;
+          realWord.dueDate = now + 1 * 86400000; // 1 day
+          showToast('Hẹn ôn lại sau 1 ngày!', '📅');
+        } else if (rating === 'good') {
+          realWord.interval = 4;
+          realWord.dueDate = now + 4 * 86400000; // 4 days
+          realWord.mastered = true;
+          showToast('Tốt lắm! Hẹn ôn lại sau 4 ngày.', '💜');
+        } else if (rating === 'easy') {
+          realWord.interval = 10;
+          realWord.ease = (realWord.ease || 2.5) + 0.15;
+          realWord.dueDate = now + 10 * 86400000; // 10 days
+          realWord.mastered = true;
+          showToast('Xuất sắc Alice! Đã thuộc (ôn lại sau 10 ngày).', '🌸');
+        }
+        recordStudyActivity();
+        refreshCountersAndStorageUI();
+        putSingleWordToDB(realWord).catch(err => console.error('Lỗi lưu lịch SRS:', err));
+      }
+      nextFlashcard();
+    }
+
+    function nextFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function openStrokeModalForCurrent() {
+      const card = fcDeck[fcIndex];
+      if (card) openStrokeForWord(card.id);
+    }
+
+    // =========================================================================
+    // 7. TAB 3: DICTATION (NGHE & CHÉP CHÍNH TẢ)
+    // =========================================================================
+    function initDictation() {
+      const pool = getFolderWords();
+      dictationDeck = [...pool].sort(() => Math.random() - 0.5);
+      dictationIndex = 0;
+      renderDictationWord();
+    }
+
+    function renderDictationWord() {
+      const counterBadge = document.getElementById('dictationCounterBadge');
+      const inputEl = document.getElementById('dictationInput');
+      const hintEl = document.getElementById('dictationMeaningHint');
+      const resultBox = document.getElementById('dictationResultBox');
+
+      dictationChecked = false;
+      inputEl.value = '';
+      hintEl.classList.add('hidden');
+      resultBox.classList.add('hidden');
+
+      if (dictationDeck.length === 0) {
+        counterBadge.textContent = '0 / 0';
+        inputEl.disabled = true;
+        return;
+      }
+
+      inputEl.disabled = false;
+      const word = dictationDeck[dictationIndex];
+      counterBadge.textContent = `Câu ${dictationIndex + 1} / ${dictationDeck.length}`;
+      hintEl.textContent = `Nghĩa: ${word.meaning}`;
+
+      setTimeout(() => {
+        speakText(word.hanzi, 1.0);
+        inputEl.focus();
+      }, 150);
+    }
+
+    function playDictationAudio(rate = 1.0) {
+      const word = dictationDeck[dictationIndex];
+      if (word) speakText(word.hanzi, rate);
+    }
+
+    function toggleDictationMeaningHint() {
+      document.getElementById('dictationMeaningHint').classList.toggle('hidden');
+    }
+
+    function checkDictationAnswer(e) {
+      e.preventDefault();
+      if (dictationDeck.length === 0) return;
+      if (dictationChecked) {
+        nextDictationWord();
+        return;
+      }
+
+      const rawUser = document.getElementById('dictationInput').value.trim();
+      if (!rawUser) {
+        showToast('Alice hãy gõ Pinyin hoặc Chữ Hán vừa nghe nhé!', '✍️');
+        return;
+      }
+
+      dictationChecked = true;
+      const word = dictationDeck[dictationIndex];
+      const userPlain = stripPinyinTones(rawUser);
+      const targetPlain = word.pinyinPlain || stripPinyinTones(word.pinyin);
+      const isCorrect =
+        rawUser === word.hanzi ||
+        rawUser.toLowerCase() === word.pinyin.toLowerCase() ||
+        (userPlain.length > 0 && userPlain === targetPlain);
+
+      const resultBox = document.getElementById('dictationResultBox');
+      const resultTitle = document.getElementById('dictationResultTitle');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('dictationRevealHanzi').textContent = word.hanzi;
+      document.getElementById('dictationRevealPinyin').textContent = word.pinyin;
+      document.getElementById('dictationRevealMeaning').textContent = `— ${word.meaning}`;
+
+      if (isCorrect) {
+        resultBox.className = 'mt-5 p-4 rounded-2xl border border-mint-200 bg-mint-100/70 transition-all space-y-1.5';
+        resultTitle.className = 'font-bold text-sm text-mint-600';
+        resultTitle.textContent = '✓ Chính xác tuyệt đối! Giỏi lắm Alice 🌸';
+        recordStudyActivity();
+      } else {
+        resultBox.className = 'mt-5 p-4 rounded-2xl border border-rosepetal-200 bg-rosepetal-100/60 transition-all space-y-1.5';
+        resultTitle.className = `font-bold text-sm text-rosepetal-600`;
+        resultTitle.textContent = `✕ Chưa khớp (Bạn gõ: "${rawUser}"). Đáp án đúng là:`;
+        const realWord = words.find(w => w.id === word.id);
+        if (realWord && !realWord.starred) {
+          realWord.starred = true;
+          refreshCountersAndStorageUI();
+          putSingleWordToDB(realWord).catch(err => console.error(err));
+        }
+      }
+      speakText(word.hanzi, 1.0);
+    }
+
+    function nextDictationWord() {
+      if (dictationDeck.length === 0) return;
+      dictationIndex = (dictationIndex + 1) % dictationDeck.length;
+      renderDictationWord();
+    }
+
+    // =========================================================================
+    // 8. TAB 4: SPEED MATCH MINI-GAME (GHÉP THẺ TỐC ĐỘ)
+    // =========================================================================
+    function initMatchGame() {
+      if (matchTimerInterval) clearInterval(matchTimerInterval);
+      const grid = document.getElementById('matchGridContainer');
+      const victoryBanner = document.getElementById('matchVictoryBanner');
+      const timerDisplay = document.getElementById('matchTimerDisplay');
+      const bestDisplay = document.getElementById('matchBestTimeDisplay');
+
+      victoryBanner.classList.add('hidden');
+      grid.classList.remove('hidden');
+      timerDisplay.textContent = '0.0s';
+
+      const bestTime = matchBestMap[currentFolderId];
+      bestDisplay.textContent = typeof bestTime === 'number' ? `${bestTime.toFixed(1)}s` : '--';
+
+      const pool = getFolderWords();
+      if (pool.length < 2) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-ink-700/75">Thư mục cần ít nhất 2 từ vựng để chơi ghép thẻ tốc độ.</div>`;
+        return;
+      }
+
+      const selectedWords = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+      matchCards = [];
+      selectedWords.forEach(w => {
+        matchCards.push({ uid: `h-${w.id}`, pairId: w.id, type: 'hanzi', text: w.hanzi, sub: '' });
+        matchCards.push({ uid: `m-${w.id}`, pairId: w.id, type: 'meaning', text: w.meaning, sub: w.pinyin });
+      });
+      matchCards.sort(() => Math.random() - 0.5);
+
+      matchSelected = [];
+      matchMatchedCount = 0;
+      matchStartTime = performance.now();
+
+      matchTimerInterval = setInterval(() => {
+        const elapsed = (performance.now() - matchStartTime) / 1000;
+        timerDisplay.textContent = `${elapsed.toFixed(1)}s`;
+      }, 100);
+
+      grid.innerHTML = matchCards.map((c, idx) => `
+        <button onclick="handleMatchCardClick(${idx})" id="match-card-${idx}"
+          class="min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none">
+          ${c.type === 'hanzi'
+            ? `<span class="font-chinese text-2xl font-bold text-ink-800">${c.text}</span>`
+            : `<span class="text-xs sm:text-sm font-bold text-ink-800 line-clamp-2">${c.text}</span>
+               <span class="text-[11px] font-semibold text-rosepetal-600 mt-0.5">${c.sub}</span>`
+          }
+        </button>
+      `).join('');
+    }
+
+    async function handleMatchCardClick(idx) {
+      const card = matchCards[idx];
+      const btn = document.getElementById(`match-card-${idx}`);
+      if (!card || !btn || btn.classList.contains('matched-card')) return;
+
+      if (matchSelected.some(s => s.idx === idx)) {
+        btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none';
+        matchSelected = matchSelected.filter(s => s.idx !== idx);
+        return;
+      }
+
+      if (matchSelected.length >= 2) return;
+
+      btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-rosepetal-500 bg-rosepetal-100 flex flex-col items-center justify-center text-center transition select-none shadow-soft';
+      matchSelected.push({ idx, card, btn });
+      if (card.type === 'hanzi') speakText(card.text, 1.0);
+
+      if (matchSelected.length === 2) {
+        const [first, second] = matchSelected;
+        if (first.card.pairId === second.card.pairId && first.idx !== second.idx) {
+          first.btn.classList.add('matched-card');
+          second.btn.classList.add('matched-card');
+          matchSelected = [];
+          matchMatchedCount++;
+
+          if (matchMatchedCount === matchCards.length / 2) {
+            clearInterval(matchTimerInterval);
+            const finalSec = (performance.now() - matchStartTime) / 1000;
+            document.getElementById('matchTimerDisplay').textContent = `${finalSec.toFixed(1)}s`;
+            document.getElementById('matchFinalTimeMsg').textContent = `Thời gian hoàn thành: ${finalSec.toFixed(1)} giây`;
+            document.getElementById('matchVictoryBanner').classList.remove('hidden');
+            recordStudyActivity();
+
+            const prevBest = matchBestMap[currentFolderId];
+            if (typeof prevBest !== 'number' || finalSec < prevBest) {
+              matchBestMap[currentFolderId] = finalSec;
+              document.getElementById('matchBestTimeDisplay').textContent = `${finalSec.toFixed(1)}s`;
+              setMetaInDB('matchBest', matchBestMap).catch(err => console.error(err));
+              showToast(`Kỷ lục mới: ${finalSec.toFixed(1)} giây!`, '🏆');
+            }
+          }
+        } else {
+          first.btn.classList.add('shake-card');
+          second.btn.classList.add('shake-card');
+          setTimeout(() => {
+            first.btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none';
+            second.btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none';
+            matchSelected = [];
+          }, 340);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. TAB 5: STROKE ORDER (HANZIWRITER) & FREEHAND CALLIGRAPHY PAD
+    // =========================================================================
+    function openStrokeForWord(wordId) {
+      const targetWord = words.find(w => w.id === wordId);
+      if (!targetWord) return;
+      currentWritingWord = targetWord;
+      switchTab('writing');
+    }
+
+    function initWritingView() {
+      const list = getFolderWords();
+      const selectorEl = document.getElementById('writingWordSelector');
+
+      if (list.length === 0) {
+        selectorEl.innerHTML = '<p class="text-xs text-ink-700/70 p-4 text-center">Thư mục chưa có từ vựng nào.</p>';
+        return;
+      }
+
+      if (!currentWritingWord || !list.some(w => w.id === currentWritingWord.id)) {
+        currentWritingWord = list[0];
+      }
+
+      selectorEl.innerHTML = list.map(w => {
+        const active = w.id === currentWritingWord.id;
+        return `
+          <button onclick="selectWritingWord('${w.id}')" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition ${
+            active ? 'bg-rosepetal-500 text-white font-semibold shadow-2xs' : 'hover:bg-blush-100 text-ink-800'
+          }">
+            <div class="flex items-center gap-2.5">
+              <span class="font-chinese text-lg font-bold">${w.hanzi}</span>
+              <span class="text-xs ${active ? 'text-white/90' : 'text-rosepetal-600'}">${w.pinyin}</span>
+            </div>
+            <span class="text-xs truncate max-w-[110px] ${active ? 'text-white/90' : 'text-ink-700/70'}">${w.meaning}</span>
+          </button>
+        `;
+      }).join('');
+
+      loadWritingWordDetails(currentWritingWord);
+    }
+
+    function selectWritingWord(wordId) {
+      const w = words.find(item => item.id === wordId);
+      if (!w) return;
+      currentWritingWord = w;
+      initWritingView();
+    }
+
+    function nextWritingWord() {
+      const list = getFolderWords();
+      if (list.length === 0) return;
+      const idx = list.findIndex(w => w.id === currentWritingWord?.id);
+      const next = list[(idx + 1) % list.length];
+      selectWritingWord(next.id);
+    }
+
+    function loadWritingWordDetails(word) {
+      document.getElementById('writingSelectedEmoji').textContent = word.emoji || '✍️';
+      document.getElementById('writingSelectedWord').textContent = word.hanzi;
+      document.getElementById('writingSelectedPinyin').textContent = word.pinyin;
+      document.getElementById('writingSelectedMeaning').textContent = word.meaning;
+
+      const chars = Array.from(word.hanzi).filter(ch => /[\u4e00-\u9fa5]/.test(ch));
+      const pillsContainer = document.getElementById('charPillsContainer');
+
+      if (chars.length === 0) {
+        pillsContainer.innerHTML = '';
+        return;
+      }
+
+      pillsContainer.innerHTML = chars.map((ch, i) => `
+        <button onclick="selectSingleCharToWrite('${ch}')" id="char-pill-${i}"
+          class="char-pill-btn w-9 h-9 rounded-xl font-chinese text-lg font-bold border transition ${
+            i === 0 ? 'bg-rosepetal-500 text-white border-rosepetal-500 shadow-2xs' : 'bg-blush-50 text-ink-800 border-blush-200 hover:bg-rosepetal-100'
+          }">
+          ${ch}
+        </button>
+      `).join('');
+
+      selectSingleCharToWrite(chars[0]);
+    }
+
+    function selectSingleCharToWrite(char) {
+      currentWritingChar = char;
+
+      document.querySelectorAll('.char-pill-btn').forEach(btn => {
+        if (btn.textContent.trim() === char) {
+          btn.className = 'char-pill-btn w-9 h-9 rounded-xl font-chinese text-lg font-bold border transition bg-rosepetal-500 text-white border-rosepetal-500 shadow-2xs';
+        } else {
+          btn.className = 'char-pill-btn w-9 h-9 rounded-xl font-chinese text-lg font-bold border transition bg-blush-50 text-ink-800 border-blush-200 hover:bg-rosepetal-100';
+        }
+      });
+
+      drawWatermarkOnCanvas();
+      clearFreehandCanvas();
+
+      const targetEl = document.getElementById('hanziWriterTarget');
+      targetEl.innerHTML = '';
+      document.getElementById('strokeStatusBadge').textContent = 'Đang tải nét...';
+      document.getElementById('hanziQuizFeedback').textContent = 'Bấm "Tập tô chấm điểm" rồi viết theo thứ tự nét trên ô Mễ Tự Cách.';
+
+      try {
+        if (typeof HanziWriter === 'undefined') {
+          targetEl.innerHTML = `<span class="font-chinese text-[130px] text-ink-800">${char}</span>`;
+          document.getElementById('strokeStatusBadge').textContent = 'Chế độ tĩnh';
+          return;
+        }
+        hanziWriterInstance = HanziWriter.create('hanziWriterTarget', char, {
+          width: 220,
+          height: 220,
+          padding: 14,
+          showOutline: true,
+          strokeAnimationSpeed: 1,
+          delayBetweenStrokes: 250,
+          strokeColor: '#3B2D34',
+          radicalColor: '#EC4899',
+          outlineColor: '#FCE7F3',
+          drawingColor: '#A855F7',
+          drawingWidth: 16,
+          onLoadCharDataSuccess: () => {
+            document.getElementById('strokeStatusBadge').textContent = 'Sẵn sàng';
+            hanziWriterInstance.animateCharacter();
+          },
+          onLoadCharDataError: () => {
+            document.getElementById('strokeStatusBadge').textContent = 'Không có dữ liệu nét';
+          }
+        });
+      } catch (err) {
+        console.error('HanziWriter error:', err);
+      }
+    }
+
+    function animateHanziStroke() {
+      if (hanziWriterInstance) {
+        document.getElementById('strokeStatusBadge').textContent = 'Đang chạy mẫu';
+        hanziWriterInstance.cancelQuiz();
+        hanziWriterInstance.animateCharacter();
+      }
+    }
+
+    function startHanziStrokeQuiz() {
+      if (!hanziWriterInstance) return;
+      document.getElementById('strokeStatusBadge').textContent = 'Chế độ tập tô';
+      document.getElementById('hanziQuizFeedback').textContent = `Hãy viết nét đầu tiên của chữ "${currentWritingChar}"...`;
+
+      hanziWriterInstance.quiz({
+        onMistake: function() {
+          document.getElementById('hanziQuizFeedback').textContent = 'Chưa đúng thứ tự nét hoặc hướng nét, thử lại nhé!';
+        },
+        onCorrectStroke: function(strokeData) {
+          document.getElementById('hanziQuizFeedback').textContent = `Chuẩn xác! Còn ${strokeData.strokesRemaining} nét nữa.`;
+        },
+        onComplete: function(summaryData) {
+          document.getElementById('strokeStatusBadge').textContent = 'Hoàn thành ✓';
+          document.getElementById('hanziQuizFeedback').textContent = `Xuất sắc! Alice hoàn thành chữ "${currentWritingChar}" (sai ${summaryData.totalMistakes} nét).`;
+          speakText(currentWritingChar);
+          recordStudyActivity();
+        }
+      });
+    }
+
+    function initFreehandCanvas() {
+      const canvas = document.getElementById('freehandCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = brushColors[brushColorIndex];
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        ctx.strokeStyle = brushColors[brushColorIndex];
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function toggleBrushColor() {
+      brushColorIndex = (brushColorIndex + 1) % brushColors.length;
+      const color = brushColors[brushColorIndex];
+      const btn = document.getElementById('brushColorBtn');
+      if (btn) btn.style.backgroundColor = color;
+    }
+
+    function clearFreehandCanvas() {
+      const canvas = document.getElementById('freehandCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawWatermarkOnCanvas() {
+      const show = document.getElementById('toggleWatermarkChar')?.checked;
+      const wm = document.getElementById('canvasWatermark');
+      if (wm) wm.textContent = show ? currentWritingChar : '';
+    }
+
+    // =========================================================================
+    // 10. TAB 6: REFLEX QUIZ ENGINE
+    // =========================================================================
+    function resetQuizToSetup() {
+      document.getElementById('quizSetupPanel').classList.remove('hidden');
+      document.getElementById('quizActivePanel').classList.add('hidden');
+      document.getElementById('quizResultPanel').classList.add('hidden');
+    }
+
+    function startQuiz(mode) {
+      const pool = getFolderWords();
+      if (pool.length < 2) {
+        showToast('Thư mục cần ít nhất 2 từ vựng để tạo bài trắc nghiệm!', '⚠️');
+        return;
+      }
+
+      quizMode = mode;
+      quizIndex = 0;
+      quizScore = 0;
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+      const distractorPool = pool.length >= 4 ? pool : words;
+
+      quizQuestions = shuffled.map(correctWord => {
+        const distractors = distractorPool
+          .filter(w => w.id !== correctWord.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [correctWord, ...distractors].sort(() => Math.random() - 0.5);
+        return { word: correctWord, options };
+      });
+
+      document.getElementById('quizSetupPanel').classList.add('hidden');
+      document.getElementById('quizResultPanel').classList.add('hidden');
+      document.getElementById('quizActivePanel').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIndex];
+      const total = quizQuestions.length;
+
+      document.getElementById('quizProgressText').textContent = `Câu ${quizIndex + 1} / ${total}`;
+      document.getElementById('quizProgressBar').style.width = `${((quizIndex + 1) / total) * 100}%`;
+      document.getElementById('quizScoreBadge').textContent = `Điểm: ${quizScore}`;
+      document.getElementById('quizFeedbackBar').classList.add('hidden');
+
+      const instrEl = document.getElementById('quizPromptInstruction');
+      const promptEl = document.getElementById('quizPromptDisplay');
+
+      if (quizMode === 'hanzi-to-meaning') {
+        instrEl.textContent = 'Chọn nghĩa tiếng Việt đúng của từ sau:';
+        promptEl.className = 'font-chinese text-4xl sm:text-5xl font-bold text-ink-800 my-2';
+        promptEl.textContent = q.word.hanzi;
+      } else if (quizMode === 'audio-to-hanzi') {
+        instrEl.textContent = 'Lắng nghe phát âm và chọn Chữ Hán tương ứng:';
+        promptEl.className = 'text-3xl my-2';
+        promptEl.textContent = '🔊 • • •';
+        speakText(q.word.hanzi);
+      } else {
+        instrEl.textContent = 'Chọn Chữ Hán & Pinyin khớp với nghĩa sau:';
+        promptEl.className = 'font-sans text-2xl sm:text-3xl font-bold text-ink-800 my-2';
+        promptEl.textContent = q.word.meaning;
+      }
+
+      const grid = document.getElementById('quizOptionsGrid');
+      grid.innerHTML = q.options.map((opt, idx) => {
+        let labelHtml = '';
+        if (quizMode === 'hanzi-to-meaning') {
+          labelHtml = `<span class="font-semibold text-sm sm:text-base">${opt.meaning}</span>`;
+        } else {
+          labelHtml = `
+            <span class="font-chinese text-xl font-bold block">${opt.hanzi}</span>
+            <span class="text-xs text-rosepetal-600 font-medium">${opt.pinyin}</span>
+          `;
+        }
+
+        return `
+          <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}"
+            class="quiz-opt-btn p-4 rounded-2xl border-2 border-blush-200 bg-white hover:border-rosepetal-400 hover:bg-rosepetal-100/30 text-center transition">
+            ${labelHtml}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function replayQuizAudio() {
+      const q = quizQuestions[quizIndex];
+      if (q) speakText(q.word.hanzi);
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = quizQuestions[quizIndex];
+      const chosen = q.options[selectedIdx];
+      const isCorrect = chosen.id === q.word.id;
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        btn.disabled = true;
+        if (opt.id === q.word.id) {
+          btn.className = 'p-4 rounded-2xl border-2 border-mint-500 bg-mint-100 text-mint-600 text-center transition font-bold';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'p-4 rounded-2xl border-2 border-rosepetal-400 bg-rosepetal-100 text-rosepetal-600 text-center transition';
+        } else {
+          btn.className = 'p-4 rounded-2xl border border-blush-200 bg-blush-50/50 opacity-60 text-center';
+        }
+      });
+
+      const fbBar = document.getElementById('quizFeedbackBar');
+      const fbMsg = document.getElementById('quizFeedbackMessage');
+      fbBar.classList.remove('hidden');
+
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('quizScoreBadge').textContent = `Điểm: ${quizScore}`;
+        fbMsg.className = 'text-sm font-bold text-mint-600';
+        fbMsg.textContent = `✓ Chính xác! ${q.word.hanzi} (${q.word.pinyin}) — ${q.word.meaning}`;
+        speakText(q.word.hanzi);
+        recordStudyActivity();
+      } else {
+        fbMsg.className = 'text-sm font-bold text-rosepetal-600';
+        fbMsg.textContent = `✕ Chưa đúng. Đáp án: ${q.word.hanzi} (${q.word.pinyin})`;
+        const realWord = words.find(w => w.id === q.word.id);
+        if (realWord) {
+          realWord.starred = true;
+          refreshCountersAndStorageUI();
+          putSingleWordToDB(realWord).catch(err => console.error(err));
+        }
+      }
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      if (quizIndex >= quizQuestions.length) {
+        document.getElementById('quizActivePanel').classList.add('hidden');
+        document.getElementById('quizResultPanel').classList.remove('hidden');
+        document.getElementById('quizFinalScoreText').innerHTML = `Alice trả lời đúng <strong class="text-rosepetal-600">${quizScore}/${quizQuestions.length}</strong> câu hỏi.`;
+      } else {
+        renderQuizQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 11. ADD WORD MODAL, IMAGE HANDLING, EXCEL / CSV IMPORT & JSON BACKUP
+    // =========================================================================
+    let pendingSingleImageData = '';
+    let quickImageTargetWordId = null;
+    let pendingSingleWordCandidate = null;
+    let pendingSingleExistingId = null;
+    let pendingBulkParsedBatch = null;
+    let pendingBulkTargetFolder = null;
+
+    function compressImageFileToDataURL(file, maxDim = 420, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Không thể đọc định dạng ảnh'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Lỗi đọc tệp ảnh'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSingleImageFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFileToDataURL(file);
+        pendingSingleImageData = compressed;
+        document.getElementById('inputImageUrl').value = '';
+        showSingleImagePreview(compressed);
+        showToast('Đã tải ảnh minh họa lên!', '🖼️');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể xử lý tệp hình ảnh này.', '⚠️');
+      }
+      event.target.value = '';
+    }
+
+    function previewSingleImageUrl(url) {
+      const clean = url.trim();
+      pendingSingleImageData = clean;
+      if (clean) showSingleImagePreview(clean);
+      else clearSingleWordImage();
+    }
+
+    function showSingleImagePreview(src) {
+      const wrap = document.getElementById('singleImagePreviewWrap');
+      const img = document.getElementById('singleImagePreview');
+      const clearBtn = document.getElementById('clearSingleImageBtn');
+      img.src = src;
+      wrap.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+    }
+
+    function clearSingleWordImage() {
+      pendingSingleImageData = '';
+      const urlInput = document.getElementById('inputImageUrl');
+      if (urlInput) urlInput.value = '';
+      document.getElementById('singleImagePreviewWrap')?.classList.add('hidden');
+      document.getElementById('clearSingleImageBtn')?.classList.add('hidden');
+    }
+
+    function triggerQuickWordImageUpload(wordId) {
+      quickImageTargetWordId = wordId;
+      let picker = document.getElementById('quickWordImageInput');
+      if (!picker) {
+        picker = document.createElement('input');
+        picker.type = 'file';
+        picker.id = 'quickWordImageInput';
+        picker.accept = 'image/*';
+        picker.className = 'hidden';
+        picker.onchange = async (e) => {
+          const file = e.target.files?.[0];
+          if (!file || !quickImageTargetWordId) return;
+          const target = words.find(item => item.id === quickImageTargetWordId);
+          if (!target) return;
+          try {
+            target.image = await compressImageFileToDataURL(file);
+            await putSingleWordToDB(target);
+            renderWordList();
+            showToast(`Đã cập nhật hình ảnh cho "${target.hanzi}"!`, '🖼️');
+          } catch (err) {
+            console.error(err);
+            showToast('Không thể tải ảnh lên cho từ này.', '⚠️');
+          }
+          e.target.value = '';
+        };
+        document.body.appendChild(picker);
+      }
+      picker.click();
+    }
+
+    function openWordImageModal(wordId) {
+      const w = words.find(item => item.id === wordId);
+      if (!w || !w.image) return;
+      let lightbox = document.getElementById('wordImageLightbox');
+      if (!lightbox) {
+        lightbox = document.createElement('div');
+        lightbox.id = 'wordImageLightbox';
+        lightbox.className = 'fixed inset-0 z-50 bg-ink-800/70 backdrop-blur-xs flex items-center justify-center p-4';
+        lightbox.onclick = () => lightbox.classList.add('hidden');
+        lightbox.innerHTML = `
+          <div class="bg-white rounded-3xl p-4 max-w-md w-full border border-blush-200 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+              <div>
+                <span id="lightboxHanzi" class="font-chinese text-2xl font-bold text-ink-800"></span>
+                <span id="lightboxPinyin" class="text-sm font-bold text-rosepetal-600 ml-2"></span>
+              </div>
+              <button onclick="document.getElementById('wordImageLightbox').classList.add('hidden')" class="p-1.5 rounded-xl bg-blush-100 text-ink-700 hover:bg-blush-200">✕</button>
+            </div>
+            <img id="lightboxImg" src="" alt="" class="w-full max-h-[65vh] object-contain rounded-2xl bg-blush-50 border border-blush-100" />
+            <p id="lightboxMeaning" class="text-sm font-bold text-center text-ink-800"></p>
+          </div>
+        `;
+        document.body.appendChild(lightbox);
+      }
+      document.getElementById('lightboxHanzi').textContent = w.hanzi;
+      document.getElementById('lightboxPinyin').textContent = w.pinyin;
+      document.getElementById('lightboxImg').src = w.image;
+      document.getElementById('lightboxMeaning').textContent = w.meaning;
+      lightbox.classList.remove('hidden');
+    }
+
+    async function handleExcelFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const fileLabel = document.getElementById('selectedExcelFileName');
+      fileLabel.textContent = `⏳ Đang đọc tệp: ${file.name}...`;
+      fileLabel.classList.remove('hidden');
+
+      try {
+        const buffer = await file.arrayBuffer();
+        if (typeof XLSX === 'undefined') {
+          // Fallback plain text reader for CSV/TXT if SheetJS hasn't loaded
+          const text = new TextDecoder('utf-8').decode(buffer);
+          document.getElementById('bulkTextarea').value = text.trim();
+          fileLabel.textContent = `✓ Đã nạp nội dung từ tệp: ${file.name}`;
+          showToast('Đã đọc tệp văn bản/CSV vào khung nhập!', '📄');
+          event.target.value = '';
+          return;
+        }
+
+        const workbook = XLSX.read(buffer, { type: 'array' });
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+        const formattedLines = rows
+          .filter(row => Array.isArray(row) && row.some(cell => String(cell).trim() !== ''))
+          .map(row => row.map(cell => String(cell).replace(/[\r\n]+/g, ' ').trim()).join(' | '));
+
+        if (formattedLines.length === 0) {
+          fileLabel.textContent = `⚠️ Tệp ${file.name} không có dữ liệu.`;
+          showToast('Tệp Excel trống, vui lòng kiểm tra lại!', '⚠️');
+        } else {
+          document.getElementById('bulkTextarea').value = formattedLines.join('\n');
+          fileLabel.textContent = `✓ Đã đọc ${formattedLines.length.toLocaleString('vi-VN')} dòng từ "${file.name}". Bấm "Nhập danh sách từ" để lưu!`;
+          showToast(`Đã đọc ${formattedLines.length.toLocaleString('vi-VN')} dòng từ Excel!`, '📊');
+        }
+      } catch (err) {
+        console.error('Lỗi đọc file Excel:', err);
+        fileLabel.textContent = `✕ Lỗi khi đọc tệp ${file.name}.`;
+        showToast('Không thể đọc file Excel này. Hãy thử lưu dưới dạng .xlsx hoặc .csv!', '⚠️');
+      }
+      event.target.value = '';
+    }
+
+    function openAddWordModal() {
+      const modal = document.getElementById('addWordModal');
+      const select = document.getElementById('modalTargetFolder');
+      if (currentFolderId !== 'starred' && currentFolderId !== 'srs-due') {
+        select.value = currentFolderId;
+      }
+      hideSingleDuplicateBox();
+      hideBulkDuplicateBox();
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAddWordModal() {
+      hideSingleDuplicateBox();
+      hideBulkDuplicateBox();
+      document.getElementById('addWordModal').classList.add('hidden');
+    }
+
+    function hideSingleDuplicateBox() {
+      pendingSingleWordCandidate = null;
+      pendingSingleExistingId = null;
+      document.getElementById('singleDuplicateBox')?.classList.add('hidden');
+    }
+
+    function hideBulkDuplicateBox() {
+      pendingBulkParsedBatch = null;
+      pendingBulkTargetFolder = null;
+      document.getElementById('bulkDuplicateBox')?.classList.add('hidden');
+    }
+
+    function switchAddModalTab(mode) {
+      const singleForm = document.getElementById('singleWordForm');
+      const bulkForm = document.getElementById('bulkImportForm');
+      const tabSingle = document.getElementById('modalTabSingle');
+      const tabBulk = document.getElementById('modalTabBulk');
+
+      if (mode === 'single') {
+        singleForm.classList.remove('hidden');
+        bulkForm.classList.add('hidden');
+        tabSingle.className = 'pb-2.5 px-3 text-sm font-bold border-b-2 border-rosepetal-500 text-rosepetal-600 transition';
+        tabBulk.className = 'pb-2.5 px-3 text-sm font-semibold border-b-2 border-transparent text-ink-700/70 hover:text-ink-800 transition';
+      } else {
+        singleForm.classList.add('hidden');
+        bulkForm.classList.remove('hidden');
+        tabBulk.className = 'pb-2.5 px-3 text-sm font-bold border-b-2 border-rosepetal-500 text-rosepetal-600 transition';
+        tabSingle.className = 'pb-2.5 px-3 text-sm font-semibold border-b-2 border-transparent text-ink-700/70 hover:text-ink-800 transition';
+      }
+    }
+
+    async function handleSaveSingleWord(e) {
+      e.preventDefault();
+      const targetFolder = document.getElementById('modalTargetFolder').value;
+      const hanzi = document.getElementById('inputHanzi').value.trim();
+      const pinyin = document.getElementById('inputPinyin').value.trim();
+      const meaning = document.getElementById('inputMeaning').value.trim();
+
+      if (!hanzi || !pinyin || !meaning) return;
+
+      const newWord = createWord(
+        targetFolder,
+        document.getElementById('inputLesson').value.trim() || 'Từ mới',
+        hanzi,
+        pinyin,
+        meaning,
+        document.getElementById('inputHanViet').value.trim().toUpperCase(),
+        document.getElementById('inputEmoji').value.trim() || '🌸',
+        document.getElementById('inputRadical').value.trim(),
+        document.getElementById('inputExampleZh').value.trim(),
+        document.getElementById('inputExamplePy').value.trim(),
+        document.getElementById('inputExampleVi').value.trim(),
+        pendingSingleImageData
+      );
+      newWord.id = 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+
+      const existing = words.find(w => w.folderId === targetFolder && w.hanzi === hanzi);
+      if (existing) {
+        pendingSingleWordCandidate = newWord;
+        pendingSingleExistingId = existing.id;
+        const dupBox = document.getElementById('singleDuplicateBox');
+        const dupMsg = document.getElementById('singleDuplicateMsg');
+        dupMsg.textContent = `⚠️ Từ "${hanzi}" (${existing.pinyin} — ${existing.meaning}) đã có sẵn trong thư mục này. Alice muốn xử lý thế nào?`;
+        dupBox.classList.remove('hidden');
+        return;
+      }
+
+      await commitSingleWord(newWord, targetFolder, 'add');
+    }
+
+    async function resolveSingleDuplicate(action) {
+      if (!pendingSingleWordCandidate) return;
+      const candidate = pendingSingleWordCandidate;
+      const existingId = pendingSingleExistingId;
+      const targetFolder = candidate.folderId;
+
+      if (action === 'skip') {
+        hideSingleDuplicateBox();
+        showToast(`Đã bỏ qua từ trùng "${candidate.hanzi}".`, '⏭️');
+        return;
+      }
+
+      if (action === 'replace' && existingId) {
+        const idx = words.findIndex(w => w.id === existingId);
+        if (idx !== -1) {
+          const old = words[idx];
+          candidate.id = old.id;
+          candidate.interval = old.interval;
+          candidate.ease = old.ease;
+          candidate.dueDate = old.dueDate;
+          candidate.starred = old.starred;
+          candidate.mastered = old.mastered;
+          if (!candidate.image && old.image) candidate.image = old.image;
+          words[idx] = candidate;
+        } else {
+          words.unshift(candidate);
+        }
+        await commitSingleWord(candidate, targetFolder, 'replace');
+        return;
+      }
+
+      await commitSingleWord(candidate, targetFolder, 'add');
+    }
+
+    async function commitSingleWord(wordObj, targetFolder, mode) {
+      if (mode === 'add') {
+        words.unshift(wordObj);
+      }
+      refreshCountersAndStorageUI();
+      document.getElementById('singleWordForm').reset();
+      clearSingleWordImage();
+      closeAddWordModal();
+
+      try {
+        await putSingleWordToDB(wordObj);
+      } catch (err) {
+        console.error('Lỗi lưu từ mới vào IndexedDB:', err);
+      }
+
+      if (currentFolderId !== targetFolder && currentFolderId !== 'starred' && currentFolderId !== 'srs-due') {
+        selectFolder(targetFolder);
+      } else {
+        populateLessonFilter();
+        refreshCurrentTabView();
+      }
+      showToast(
+        mode === 'replace'
+          ? `Đã ghi đè cập nhật từ "${wordObj.hanzi}"!`
+          : `Đã thêm "${wordObj.hanzi}" vào IndexedDB!`,
+        mode === 'replace' ? '🔄' : '🌸'
+      );
+    }
+
+    async function handleBulkImport() {
+      const targetFolder = document.getElementById('modalTargetFolder').value;
+      const rawText = document.getElementById('bulkTextarea').value.trim();
+      if (!rawText) {
+        showToast('Vui lòng dán danh sách từ vựng trước khi nhập!', '⚠️');
+        return;
+      }
+
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsedBatch = [];
+      const baseStamp = Date.now();
+
+      for (let idx = 0; idx < lines.length; idx++) {
+        const line = lines[idx];
+        let parts = [];
+        if (line.includes('|')) parts = line.split('|').map(s => s.trim());
+        else if (line.includes('\t')) parts = line.split('\t').map(s => s.trim());
+        else parts = line.split(',').map(s => s.trim());
+
+        if (parts[0] && (parts[0].toLowerCase() === 'chữ hán' || parts[0].toLowerCase() === 'hanzi')) continue;
+
+        if (parts.length >= 3 && parts[0] && parts[2]) {
+          // Support 10-column layout (with Cấu tạo chữ & Bộ thủ at index 5), 9-column, and legacy 8-column layouts
+          let radicalInfo = '';
+          let exampleCn = '';
+          let examplePy = '';
+          let exampleVi = '';
+          let imageVal = '';
+
+          if (parts.length >= 10) {
+            radicalInfo = parts[5] || '';
+            exampleCn = parts[6] || '';
+            examplePy = parts[7] || '';
+            exampleVi = parts[8] || '';
+            imageVal = parts[9] || '';
+          } else if (parts.length === 9) {
+            // Check if parts[8] is an image URL (9-col without radical) or parts[5] is radical analysis
+            const col8 = parts[8] || '';
+            if (/^https?:\/\//i.test(col8) || col8.startsWith('data:image/')) {
+              exampleCn = parts[5] || '';
+              examplePy = parts[6] || '';
+              exampleVi = parts[7] || '';
+              imageVal = col8;
+            } else {
+              radicalInfo = parts[5] || '';
+              exampleCn = parts[6] || '';
+              examplePy = parts[7] || '';
+              exampleVi = col8;
+            }
+          } else if (parts.length === 8) {
+            exampleCn = parts[5] || '';
+            examplePy = parts[6] || '';
+            exampleVi = parts[7] || '';
+          } else {
+            // 6 or 7 columns: check if parts[5] is radical or Chinese example
+            const col5 = parts[5] || '';
+            const col6 = parts[6] || '';
+            if (col5.includes('bộ ') || col5.includes('Bộ ') || col5.includes('+')) {
+              radicalInfo = col5;
+              exampleCn = col6;
+            } else {
+              exampleCn = col5;
+              if (/^https?:\/\//i.test(col6) || col6.startsWith('data:image/')) {
+                imageVal = col6;
+              } else {
+                exampleVi = col6;
+              }
+            }
+          }
+
+          const item = createWord(
+            targetFolder,
+            parts[4] || 'Từ nhập thêm',
+            parts[0],
+            parts[1] || '',
+            parts[2],
+            (parts[3] || '').toUpperCase(),
+            '🌸',
+            radicalInfo,
+            exampleCn,
+            examplePy,
+            exampleVi,
+            imageVal
+          );
+          item.id = `bulk-${baseStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+          parsedBatch.push(item);
+        }
+      }
+
+      if (parsedBatch.length === 0) {
+        showToast('Không nhận diện được dòng hợp lệ. Hãy kiểm tra định dạng nhé!', '⚠️');
+        return;
+      }
+
+      // Check for duplicates against existing words in targetFolder (and internal duplicates in batch)
+      const existingByHanzi = new Map();
+      words.forEach(w => {
+        if (w.folderId === targetFolder && !existingByHanzi.has(w.hanzi)) {
+          existingByHanzi.set(w.hanzi, w);
+        }
+      });
+
+      const seenInBatch = new Set();
+      const duplicateHanziList = [];
+      parsedBatch.forEach(item => {
+        if (existingByHanzi.has(item.hanzi) || seenInBatch.has(item.hanzi)) {
+          duplicateHanziList.push(item.hanzi);
+        }
+        seenInBatch.add(item.hanzi);
+      });
+
+      if (duplicateHanziList.length > 0) {
+        pendingBulkParsedBatch = parsedBatch;
+        pendingBulkTargetFolder = targetFolder;
+        const uniqueDupSample = [...new Set(duplicateHanziList)].slice(0, 8).join(', ');
+        document.getElementById('bulkDuplicateSummary').textContent =
+          `Phát hiện ${duplicateHanziList.length.toLocaleString('vi-VN')} từ trùng lặp trên tổng số ${parsedBatch.length.toLocaleString('vi-VN')} dòng!`;
+        document.getElementById('bulkDuplicateSamples').textContent =
+          `Ví dụ từ trùng: ${uniqueDupSample}${duplicateHanziList.length > 8 ? '...' : ''}. Alice muốn bỏ qua hay ghi đè các từ trùng?`;
+        document.getElementById('bulkDuplicateBox').classList.remove('hidden');
+        return;
+      }
+
+      await runBulkImportCommit(parsedBatch, targetFolder, 'skip');
+    }
+
+    async function executeBulkImportWithPolicy(policy) {
+      if (!pendingBulkParsedBatch || !pendingBulkTargetFolder) return;
+      const batch = pendingBulkParsedBatch;
+      const targetFolder = pendingBulkTargetFolder;
+      hideBulkDuplicateBox();
+      await runBulkImportCommit(batch, targetFolder, policy);
+    }
+
+    async function runBulkImportCommit(parsedBatch, targetFolder, policy) {
+      const existingMap = new Map();
+      words.forEach((w, idx) => {
+        if (w.folderId === targetFolder && !existingMap.has(w.hanzi)) {
+          existingMap.set(w.hanzi, { word: w, index: idx });
+        }
+      });
+
+      const toPutInDB = [];
+      const newAdditions = [];
+      const seenBatch = new Set();
+      let skippedCount = 0;
+      let replacedCount = 0;
+
+      for (const item of parsedBatch) {
+        const existingEntry = existingMap.get(item.hanzi);
+
+        if (policy === 'skip') {
+          if (existingEntry || seenBatch.has(item.hanzi)) {
+            skippedCount++;
+            continue;
+          }
+          seenBatch.add(item.hanzi);
+          newAdditions.push(item);
+          toPutInDB.push(item);
+        } else {
+          // policy === 'replace'
+          if (existingEntry) {
+            const old = existingEntry.word;
+            item.id = old.id;
+            item.interval = old.interval;
+            item.ease = old.ease;
+            item.dueDate = old.dueDate;
+            item.starred = old.starred;
+            item.mastered = old.mastered;
+            if (!item.image && old.image) item.image = old.image;
+            words[existingEntry.index] = item;
+            toPutInDB.push(item);
+            if (!seenBatch.has(item.hanzi)) {
+              replacedCount++;
+              seenBatch.add(item.hanzi);
+            }
+          } else if (seenBatch.has(item.hanzi)) {
+            const prevIdx = newAdditions.findIndex(w => w.hanzi === item.hanzi);
+            if (prevIdx !== -1) {
+              item.id = newAdditions[prevIdx].id;
+              newAdditions[prevIdx] = item;
+              toPutInDB.push(item);
+            }
+          } else {
+            seenBatch.add(item.hanzi);
+            newAdditions.push(item);
+            toPutInDB.push(item);
+          }
+        }
+      }
+
+      if (toPutInDB.length === 0) {
+        showToast(`Đã bỏ qua toàn bộ ${skippedCount.toLocaleString('vi-VN')} từ trùng lặp!`, '⏭️');
+        return;
+      }
+
+      const submitBtn = document.getElementById('bulkImportSubmitBtn');
+      const progressWrap = document.getElementById('bulkImportProgressWrap');
+      const progressText = document.getElementById('bulkImportProgressText');
+      const progressPercent = document.getElementById('bulkImportProgressPercent');
+      const progressBar = document.getElementById('bulkImportProgressBar');
+
+      submitBtn.disabled = true;
+      progressWrap.classList.remove('hidden');
+      progressText.textContent = `Đang ghi ${toPutInDB.length.toLocaleString('vi-VN')} từ vào IndexedDB...`;
+      progressPercent.textContent = '0%';
+      progressBar.style.width = '0%';
+
+      try {
+        await saveWordsChunkedToDB(toPutInDB, (done, total) => {
+          const pct = Math.round((done / total) * 100);
+          progressPercent.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+          progressText.textContent = `Đã lưu ${done.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')} từ...`;
+        });
+
+        if (newAdditions.length > 0) {
+          words = newAdditions.concat(words);
+        }
+        refreshCountersAndStorageUI();
+        document.getElementById('bulkTextarea').value = '';
+        document.getElementById('selectedExcelFileName')?.classList.add('hidden');
+        closeAddWordModal();
+        selectFolder(targetFolder);
+
+        const summaryParts = [];
+        if (newAdditions.length > 0) summaryParts.push(`thêm ${newAdditions.length.toLocaleString('vi-VN')} từ mới`);
+        if (replacedCount > 0) summaryParts.push(`ghi đè ${replacedCount.toLocaleString('vi-VN')} từ`);
+        if (skippedCount > 0) summaryParts.push(`bỏ qua ${skippedCount.toLocaleString('vi-VN')} từ trùng`);
+        showToast(`Hoàn tất: ${summaryParts.join(', ')}!`, '🎉');
+      } catch (err) {
+        console.error('Lỗi nhập hàng loạt vào IndexedDB:', err);
+        showToast('Có lỗi khi ghi dữ liệu vào IndexedDB.', '⚠️');
+      } finally {
+        submitBtn.disabled = false;
+        progressWrap.classList.add('hidden');
+      }
+    }
+
+    function downloadSampleCSV() {
+      const csvContent = '\uFEFFChữ Hán|Pinyin|Nghĩa Việt|Hán Việt|Bài học|Cấu tạo chữ & Bộ thủ|Ví dụ tiếng Trung|Pinyin ví dụ|Dịch ví dụ|Link ảnh\n' +
+        '你好|nǐ hǎo|Xin chào|NHĨ HẢO|Bài 1|你 (bộ Nhân đứng 亻 + Nhĩ 尔) + 好 (bộ Nữ 女 + Tử 子).|你好！很高兴认识你。|Nǐ hǎo! Hěn gāoxìng rènshi nǐ.|Xin chào! Rất vui được quen biết bạn.|\n' +
+        '图书馆|túshūguǎn|Thư viện|ĐỒ THƯ QUÁN|Bài 5|图 (bộ Vi 囗 + Đông 冬) + 书 (sách) + 馆 (bộ Thực 饣 + Quan 官).|我去图书馆看书。|Wǒ qù túshūguǎn kànshū.|Tôi đến thư viện đọc sách.|\n' +
+        '努力|nǔlì|Nỗ lực, cố gắng|NỖ LỰC|Bài 6|努 (Nô 奴 + Lực 力) + 力 (bộ Lực 力).|我们要努力学习。|Wǒmen yào nǔlì xuéxí.|Chúng ta cần nỗ lực học tập.|';
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mau-nhap-tu-vung-han-ngu-alice.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file mẫu CSV (có Cấu tạo chữ & Bộ thủ) về máy!', '📄');
+    }
+
+    function exportDataJSON() {
+      const payload = {
+        app: 'han-ngu-alice',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        streak: streakData,
+        matchBest: matchBestMap,
+        words
+      };
+      const dataStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `han-ngu-alice-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file sao lưu Hán ngữ Alice 🌸!', '💾');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.words) ? parsed.words : null);
+          if (rawList && rawList.length > 0) {
+            const normalized = rawList.map(normalizeWordRecord);
+            await replaceAllWordsInDB(normalized);
+            words = normalized;
+
+            if (!Array.isArray(parsed)) {
+              if (parsed.streak && typeof parsed.streak.count === 'number') {
+                streakData = parsed.streak;
+                await setMetaInDB('streak', streakData);
+                updateStreakUI();
+              }
+              if (parsed.matchBest && typeof parsed.matchBest === 'object') {
+                matchBestMap = parsed.matchBest;
+                await setMetaInDB('matchBest', matchBestMap);
+              }
+            }
+
+            refreshCountersAndStorageUI();
+            selectFolder(currentFolderId);
+            showToast(`Đã khôi phục ${words.length.toLocaleString('vi-VN')} từ vào IndexedDB!`, '✅');
+          } else {
+            showToast('File sao lưu không đúng định dạng.', '⚠️');
+          }
+        } catch (err) {
+          console.error('Lỗi đọc file JSON:', err);
+          showToast('Lỗi đọc file JSON sao lưu.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function showToast(message, icon = '🌸') {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 12. INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    // 12. KEYBOARD SHORTCUTS FOR FLASHCARD & INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    document.addEventListener('keydown', function (e) {
+      if (currentTab !== 'flashcard') return;
+
+      // Ignore shortcuts while typing in inputs/textareas or when modal is open
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const addModal = document.getElementById('addWordModal');
+      if (addModal && !addModal.classList.contains('hidden')) return;
+      if (!fcDeck || fcDeck.length === 0) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextFlashcard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevFlashcard();
+      }
+    });
+
+    window.onload = async function () {
+      await loadState();
+      updateStreakUI();
+      renderSidebar();
+      initFreehandCanvas();
+      selectFolder('hanngu-1');
+    };
+  </script>
+</body>
+</html>
