@@ -16,6 +16,9 @@
   <!-- HanziWriter CDN for Stroke Order Animation & Quiz -->
   <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
   
+  <!-- SheetJS (XLSX) CDN for direct Excel (.xlsx / .xls / .csv) file upload -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -478,7 +481,7 @@
 
               <!-- Center Hanzi & Illustration -->
               <div class="my-auto text-center py-4">
-                <div id="fcVisualBadge" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs">
+                <div id="fcVisualBadge" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs overflow-hidden">
                   🌸
                 </div>
                 <div id="fcHanzi" class="font-chinese text-5xl sm:text-6xl font-bold text-ink-800 tracking-wide">
@@ -547,8 +550,9 @@
                 </div>
               </div>
 
-              <div class="text-center text-[11px] text-ink-700/60">
-                Chọn mức độ ghi nhớ bên dưới để hệ thống SRS xếp lịch ôn tập
+              <div class="text-center text-[11px] text-ink-700/60 space-y-0.5">
+                <div>Chọn mức độ ghi nhớ bên dưới để hệ thống SRS xếp lịch ôn tập</div>
+                <div class="text-rosepetal-600/80 font-semibold">⌨️ Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">Space</kbd> Lật thẻ • <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">→</kbd> Từ tiếp • <kbd class="px-1.5 py-0.5 rounded bg-blush-100 border border-blush-200">←</kbd> Từ trước</div>
               </div>
             </div>
           </div>
@@ -953,14 +957,62 @@
             </div>
           </div>
 
+          <!-- Image Upload or URL Input -->
+          <div class="bg-blush-50/80 p-3 rounded-2xl border border-blush-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold text-ink-700 flex items-center gap-1.5">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-rosepetal-500"></i>
+                <span>Hình ảnh minh họa (Tùy chọn)</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="document.getElementById('inputImageFile').click()" class="px-2.5 py-1 rounded-lg bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 text-xs font-bold flex items-center gap-1 transition">
+                  <i data-lucide="upload" class="w-3 h-3"></i> Tải ảnh từ máy
+                </button>
+                <button type="button" id="clearSingleImageBtn" onclick="clearSingleWordImage()" class="hidden px-2 py-1 rounded-lg bg-white border border-blush-200 text-ink-700 text-xs font-semibold hover:text-rosepetal-600 transition">
+                  Xóa ảnh
+                </button>
+              </div>
+              <input type="file" id="inputImageFile" accept="image/*" class="hidden" onchange="handleSingleImageFileUpload(event)" />
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input type="text" id="inputImageUrl" oninput="previewSingleImageUrl(this.value)" placeholder="Hoặc dán đường link hình ảnh (https://...)..."
+                class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-blush-200 text-xs focus:outline-none focus:border-rosepetal-400" />
+              <div id="singleImagePreviewWrap" class="hidden w-11 h-11 rounded-xl border border-rosepetal-200 bg-white overflow-hidden shrink-0">
+                <img id="singleImagePreview" src="" alt="Xem trước" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
           <div>
             <label class="block text-xs font-bold text-ink-700 mb-1">Câu ví dụ tiếng Trung</label>
             <input type="text" id="inputExampleZh" placeholder="VD: 我每天都学习汉语。" class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 font-chinese text-sm focus:outline-none focus:border-rosepetal-400" />
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-ink-700 mb-1">Dịch nghĩa câu ví dụ</label>
-            <input type="text" id="inputExampleVi" placeholder="VD: Tôi mỗi ngày đều học tiếng Hán." class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Pinyin của câu ví dụ</label>
+              <input type="text" id="inputExamplePy" placeholder="VD: Wǒ měitiān dōu xuéxí Hànyǔ." class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ink-700 mb-1">Dịch nghĩa câu ví dụ</label>
+              <input type="text" id="inputExampleVi" placeholder="VD: Tôi mỗi ngày đều học tiếng Hán." class="w-full px-3.5 py-2 rounded-xl bg-blush-50 border border-blush-200 text-sm focus:outline-none focus:border-rosepetal-400" />
+            </div>
+          </div>
+
+          <!-- Single Word Duplicate Warning Box -->
+          <div id="singleDuplicateBox" class="hidden p-3.5 rounded-2xl bg-butter-100 border border-butter-200 text-xs text-ink-800 space-y-2.5">
+            <p id="singleDuplicateMsg" class="font-bold text-amber-800">⚠️ Từ này đã có trong thư mục!</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resolveSingleDuplicate('skip')" class="px-3 py-1.5 rounded-xl bg-white border border-butter-200 hover:bg-butter-200/50 text-ink-800 font-bold transition">
+                Bỏ qua (Skip)
+              </button>
+              <button type="button" onclick="resolveSingleDuplicate('replace')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold transition">
+                Ghi đè từ cũ (Replace)
+              </button>
+              <button type="button" onclick="resolveSingleDuplicate('add-new')" class="px-3 py-1.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold transition">
+                Vẫn thêm bản mới
+              </button>
+            </div>
           </div>
 
           <div class="pt-2 flex justify-end gap-2">
@@ -971,21 +1023,50 @@
 
         <!-- Tab 2: Bulk Import Form -->
         <div id="bulkImportForm" class="hidden space-y-3.5">
-          <div class="bg-rosepetal-100/70 border border-rosepetal-200 rounded-2xl p-3.5 text-xs text-ink-800 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <p class="font-bold text-rosepetal-600">Dán hàng ngàn từ từ Excel / CSV chỉ với 1 lần:</p>
-              <button type="button" onclick="downloadSampleCSV()" class="px-2.5 py-1 rounded-lg bg-white text-rosepetal-600 font-bold border border-rosepetal-200 hover:bg-rosepetal-50 transition shrink-0">
-                ⬇ Tải file mẫu CSV
-              </button>
+          <div class="bg-rosepetal-100/70 border border-rosepetal-200 rounded-2xl p-3.5 text-xs text-ink-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-bold text-rosepetal-600">Tải file Excel (.xlsx, .xls, .csv) hoặc dán dữ liệu:</p>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="document.getElementById('bulkExcelFileInput').click()" class="px-3 py-1.5 rounded-xl bg-rosepetal-500 hover:bg-rosepetal-600 text-white font-bold shadow-2xs flex items-center gap-1.5 transition shrink-0">
+                  <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Chọn file Excel / CSV
+                </button>
+                <button type="button" onclick="downloadSampleCSV()" class="px-2.5 py-1.5 rounded-xl bg-white text-rosepetal-600 font-bold border border-rosepetal-200 hover:bg-rosepetal-50 transition shrink-0">
+                  ⬇ File mẫu
+                </button>
+              </div>
+              <input type="file" id="bulkExcelFileInput" accept=".xlsx,.xls,.csv,.txt" class="hidden" onchange="handleExcelFileUpload(event)" />
             </div>
-            <p>Mỗi dòng 1 từ, ngăn cách bằng dấu <code class="bg-white px-1.5 py-0.5 rounded font-bold">|</code>, dấu phẩy <code class="bg-white px-1.5 py-0.5 rounded font-bold">,</code> hoặc dán thẳng từ các cột Excel theo thứ tự:</p>
-            <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-rosepetal-200 text-ink-700">
-              Chữ Hán | Pinyin | Nghĩa Việt | Hán Việt | Bài học | Ví dụ tiếng Trung
+            <p id="selectedExcelFileName" class="hidden text-xs font-bold text-mint-600 bg-mint-100/90 px-2.5 py-1 rounded-lg border border-mint-200"></p>
+            <p>Thứ tự 10 cột chuẩn (đã bổ sung cột <strong>Cấu tạo chữ & Bộ thủ</strong> ở cột 6):</p>
+            <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-rosepetal-200 text-ink-700 overflow-x-auto">
+              Chữ Hán | Pinyin | Nghĩa Việt | Hán Việt | Bài học | Cấu tạo chữ & Bộ thủ | Ví dụ tiếng Trung | Pinyin ví dụ | Dịch ví dụ | Link ảnh
             </p>
           </div>
 
-          <textarea id="bulkTextarea" rows="6" placeholder="Ví dụ:&#10;图书馆 | túshūguǎn | Thư viện | ĐỒ THƯ QUÁN | Bài 5 | 我去图书馆看书。&#10;咖啡 | kāfēi | Cà phê | CA PHÊ | Bài 5 | 我喜欢喝咖啡。"
+          <textarea id="bulkTextarea" rows="5" oninput="hideBulkDuplicateBox()" placeholder="Chọn file Excel ở nút phía trên hoặc dán trực tiếp từ Excel vào đây:&#10;你好 | nǐ hǎo | Xin chào | NHĨ HẢO | Bài 1 | 你 (bộ Nhân đứng 亻 + Nhĩ 尔) + 好 (bộ Nữ 女 + Tử 子). | 你好！很高兴认识你。 | Nǐ hǎo! Hěn gāoxìng rènshi nǐ. | Xin chào! Rất vui được quen biết bạn.&#10;图书馆 | túshūguǎn | Thư viện | ĐỒ THƯ QUÁN | Bài 5 | 图 (bộ Vi 囗 + Đông 冬) + 书 (sách) + 馆 (bộ Thực 饣 + Quan 官). | 我去图书馆看书。 | Wǒ qù túshūguǎn kànshū. | Tôi đến thư viện đọc sách."
             class="w-full p-3.5 rounded-2xl bg-blush-50 border border-blush-200 text-sm font-sans focus:outline-none focus:border-rosepetal-400"></textarea>
+
+          <!-- Bulk Duplicate Detection & Skip / Replace Prompt -->
+          <div id="bulkDuplicateBox" class="hidden p-4 rounded-2xl bg-butter-100 border border-butter-200 text-xs text-ink-800 space-y-2.5">
+            <div class="flex items-start gap-2">
+              <span class="text-base">⚠️</span>
+              <div class="space-y-1">
+                <p id="bulkDuplicateSummary" class="font-bold text-amber-800 text-sm">Phát hiện từ trùng lặp trong thư mục!</p>
+                <p id="bulkDuplicateSamples" class="text-ink-700 font-medium"></p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="executeBulkImportWithPolicy('skip')" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-800 font-bold transition">
+                ⏭️ Bỏ qua từ trùng (Skip)
+              </button>
+              <button type="button" onclick="executeBulkImportWithPolicy('replace')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-2xs transition">
+                🔄 Ghi đè từ trùng (Replace)
+              </button>
+              <button type="button" onclick="hideBulkDuplicateBox()" class="px-3 py-2 rounded-xl bg-blush-100 hover:bg-blush-200 text-ink-700 font-semibold transition">
+                Hủy
+              </button>
+            </div>
+          </div>
 
           <div class="flex justify-end gap-2">
             <button type="button" onclick="closeAddWordModal()" class="px-4 py-2.5 rounded-xl bg-blush-100 text-ink-700 text-sm font-bold hover:bg-blush-200 transition">Hủy</button>
@@ -1039,8 +1120,7 @@
         .replace(/ü/g, 'u')
         .replace(/[^a-z0-9]/g, '');
     }
-
-    function createWord(folderId, lesson, hanzi, pinyin, meaning, hanviet = '', emoji = '🌸', radicalInfo = '', example_cn = '', example_py = '', example_vi = '') {
+    function createWord(folderId, lesson, hanzi, pinyin, meaning, hanviet = '', emoji = '🌸', radicalInfo = '', example_cn = '', example_py = '', example_vi = '', image = '') {
       return {
         id: `${folderId}-${hanzi}`,
         folderId,
@@ -1051,6 +1131,7 @@
         meaning,
         hanviet,
         emoji,
+        image: image || '',
         radicalInfo: radicalInfo || `Cấu tạo gồm ${Array.from(hanzi).length} chữ Hán: ${hanzi}.`,
         example_cn,
         example_py,
@@ -1370,6 +1451,7 @@
         meaning: (raw.meaning || '').trim(),
         hanviet: (raw.hanviet || '').trim(),
         emoji: raw.emoji || '🌸',
+        image: (raw.image || '').trim(),
         radicalInfo: raw.radicalInfo || `Cấu tạo gồm ${Array.from(hanzi).length} chữ Hán: ${hanzi}.`,
         example_cn: raw.example_cn || raw.exampleZh || '',
         example_py: raw.example_py || raw.examplePy || '',
@@ -1807,6 +1889,11 @@
 
       container.innerHTML = filtered.map(word => {
         const isPlayingThis = autoPlayActive && autoPlayList[autoPlayIndex]?.id === word.id;
+        const safeEmoji = (word.emoji || '🌸').replace(/"/g, '&quot;');
+        const visualHtml = word.image
+          ? `<img src="${word.image.replace(/"/g, '&quot;')}" alt="${word.hanzi}" onclick="openWordImageModal('${word.id}')" onerror="this.outerHTML='<span class=\\'text-2xl\\'>${safeEmoji}</span>'" class="w-full h-full object-cover cursor-zoom-in" />`
+          : `<span class="text-2xl">${word.emoji || '🌸'}</span>`;
+
         return `
         <div id="word-card-${word.id}" class="bg-white rounded-2xl p-4 sm:p-5 border transition-all flex flex-col justify-between gap-3 ${
           isPlayingThis
@@ -1816,8 +1903,8 @@
           <div>
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-blush-50 border border-blush-200 flex items-center justify-center text-2xl shrink-0">
-                  ${word.emoji || '🌸'}
+                <div class="w-12 h-12 rounded-2xl bg-blush-50 border border-blush-200 flex items-center justify-center shrink-0 overflow-hidden">
+                  ${visualHtml}
                 </div>
                 <div>
                   <div class="flex items-baseline gap-2 flex-wrap">
@@ -1835,6 +1922,9 @@
               <div class="flex items-center gap-1 shrink-0">
                 <button onclick="speakText('${word.hanzi.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-rosepetal-100 hover:bg-rosepetal-200 text-rosepetal-600 transition" title="Nghe phát âm">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+                <button onclick="triggerQuickWordImageUpload('${word.id}')" class="p-2 rounded-xl ${word.image ? 'bg-mint-100 text-mint-600' : 'bg-blush-100 text-ink-700/70 hover:text-rosepetal-600'} transition" title="${word.image ? 'Đổi hình ảnh minh họa' : 'Thêm hình ảnh cho từ này'}">
+                  <i data-lucide="image-plus" class="w-4 h-4"></i>
                 </button>
                 <button onclick="openStrokeForWord('${word.id}')" class="p-2 rounded-xl bg-lavender-100 hover:bg-lavender-200 text-lavender-600 transition" title="Xem hướng dẫn nét viết">
                   <i data-lucide="pen-tool" class="w-4 h-4"></i>
@@ -2036,7 +2126,15 @@
       // Front
       document.getElementById('fcLessonTag').textContent = card.lesson || 'Từ vựng';
       document.getElementById('fcSrsStatusTag').textContent = card.interval > 0 ? `Chu kỳ: ${card.interval} ngày` : 'Thẻ mới';
-      document.getElementById('fcVisualBadge').textContent = card.emoji || '🌸';
+      const visualBadge = document.getElementById('fcVisualBadge');
+      if (card.image) {
+        visualBadge.className = 'w-28 h-28 mx-auto mb-3 rounded-2xl bg-white border-2 border-rosepetal-200 flex items-center justify-center shadow-soft overflow-hidden';
+        const fallbackEmoji = (card.emoji || '🌸').replace(/'/g, '');
+        visualBadge.innerHTML = `<img src="${card.image.replace(/"/g, '&quot;')}" alt="${card.hanzi}" onerror="this.parentElement.className='w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs'; this.parentElement.textContent='${fallbackEmoji}';" class="w-full h-full object-cover" />`;
+      } else {
+        visualBadge.className = 'w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blush-50 to-rosepetal-100 border border-blush-200 flex items-center justify-center text-3xl shadow-2xs overflow-hidden';
+        visualBadge.textContent = card.emoji || '🌸';
+      }
       document.getElementById('fcHanzi').textContent = card.hanzi;
       const pinyinHint = document.getElementById('fcPinyinHint');
       pinyinHint.textContent = card.pinyin;
@@ -2164,41 +2262,43 @@
     // 7. TAB 3: DICTATION (NGHE & CHÉP CHÍNH TẢ)
     // =========================================================================
     function initDictation() {
-      const list = getFolderWords();
-      dictationDeck = [...list].sort(() => Math.random() - 0.5);
+      const pool = getFolderWords();
+      dictationDeck = [...pool].sort(() => Math.random() - 0.5);
       dictationIndex = 0;
       renderDictationWord();
     }
 
     function renderDictationWord() {
+      const counterBadge = document.getElementById('dictationCounterBadge');
       const inputEl = document.getElementById('dictationInput');
-      const resultBox = document.getElementById('dictationResultBox');
       const hintEl = document.getElementById('dictationMeaningHint');
-      const counterEl = document.getElementById('dictationCounterBadge');
+      const resultBox = document.getElementById('dictationResultBox');
 
-      inputEl.value = '';
-      inputEl.disabled = false;
-      resultBox.classList.add('hidden');
-      hintEl.classList.add('hidden');
       dictationChecked = false;
+      inputEl.value = '';
+      hintEl.classList.add('hidden');
+      resultBox.classList.add('hidden');
 
       if (dictationDeck.length === 0) {
-        counterEl.textContent = '0 / 0';
+        counterBadge.textContent = '0 / 0';
+        inputEl.disabled = true;
         return;
       }
 
+      inputEl.disabled = false;
       const word = dictationDeck[dictationIndex];
-      counterEl.textContent = `Câu ${dictationIndex + 1} / ${dictationDeck.length}`;
-      hintEl.textContent = `Nghĩa tiếng Việt: ${word.meaning}`;
-      inputEl.focus();
+      counterBadge.textContent = `Câu ${dictationIndex + 1} / ${dictationDeck.length}`;
+      hintEl.textContent = `Nghĩa: ${word.meaning}`;
 
-      setTimeout(() => speakText(word.hanzi, 1.0), 200);
+      setTimeout(() => {
+        speakText(word.hanzi, 1.0);
+        inputEl.focus();
+      }, 150);
     }
 
     function playDictationAudio(rate = 1.0) {
-      if (dictationDeck[dictationIndex]) {
-        speakText(dictationDeck[dictationIndex].hanzi, rate);
-      }
+      const word = dictationDeck[dictationIndex];
+      if (word) speakText(word.hanzi, rate);
     }
 
     function toggleDictationMeaningHint() {
@@ -2213,19 +2313,20 @@
         return;
       }
 
-      const word = dictationDeck[dictationIndex];
       const rawUser = document.getElementById('dictationInput').value.trim();
       if (!rawUser) {
-        showToast('Alice hãy gõ Pinyin hoặc Chữ Hán trước khi kiểm tra nhé!', '✍️');
+        showToast('Alice hãy gõ Pinyin hoặc Chữ Hán vừa nghe nhé!', '✍️');
         return;
       }
 
       dictationChecked = true;
-      const cleanUserPlain = stripPinyinTones(rawUser);
+      const word = dictationDeck[dictationIndex];
+      const userPlain = stripPinyinTones(rawUser);
       const targetPlain = word.pinyinPlain || stripPinyinTones(word.pinyin);
-      const isHanziMatch = rawUser.replace(/\s+/g, '') === word.hanzi.replace(/\s+/g, '');
-      const isPinyinMatch = cleanUserPlain.length > 0 && cleanUserPlain === targetPlain;
-      const isCorrect = isHanziMatch || isPinyinMatch;
+      const isCorrect =
+        rawUser === word.hanzi ||
+        rawUser.toLowerCase() === word.pinyin.toLowerCase() ||
+        (userPlain.length > 0 && userPlain === targetPlain);
 
       const resultBox = document.getElementById('dictationResultBox');
       const resultTitle = document.getElementById('dictationResultTitle');
@@ -2236,19 +2337,19 @@
       document.getElementById('dictationRevealMeaning').textContent = `— ${word.meaning}`;
 
       if (isCorrect) {
-        resultBox.className = 'mt-5 p-4 rounded-2xl border-2 border-mint-500 bg-mint-100/70 space-y-1.5';
+        resultBox.className = 'mt-5 p-4 rounded-2xl border border-mint-200 bg-mint-100/70 transition-all space-y-1.5';
         resultTitle.className = 'font-bold text-sm text-mint-600';
-        resultTitle.textContent = '✓ Chính xác tuyệt đối! Nghe chuẩn quá Alice ơi!';
+        resultTitle.textContent = '✓ Chính xác tuyệt đối! Giỏi lắm Alice 🌸';
         recordStudyActivity();
       } else {
-        resultBox.className = 'mt-5 p-4 rounded-2xl border-2 border-rosepetal-400 bg-rosepetal-100/70 space-y-1.5';
-        resultTitle.className = 'font-bold text-sm text-rosepetal-600';
-        resultTitle.textContent = `✕ Chưa khớp (Bạn gõ: "${rawUser}"). Từ này đã được gắn sao ★ để ôn lại!`;
+        resultBox.className = 'mt-5 p-4 rounded-2xl border border-rosepetal-200 bg-rosepetal-100/60 transition-all space-y-1.5';
+        resultTitle.className = `font-bold text-sm text-rosepetal-600`;
+        resultTitle.textContent = `✕ Chưa khớp (Bạn gõ: "${rawUser}"). Đáp án đúng là:`;
         const realWord = words.find(w => w.id === word.id);
-        if (realWord) {
+        if (realWord && !realWord.starred) {
           realWord.starred = true;
           refreshCountersAndStorageUI();
-          putSingleWordToDB(realWord).catch(err => console.error('Lỗi lưu từ khó chính tả:', err));
+          putSingleWordToDB(realWord).catch(err => console.error(err));
         }
       }
       speakText(word.hanzi, 1.0);
@@ -2265,24 +2366,29 @@
     // =========================================================================
     function initMatchGame() {
       if (matchTimerInterval) clearInterval(matchTimerInterval);
-      document.getElementById('matchVictoryBanner').classList.add('hidden');
+      const grid = document.getElementById('matchGridContainer');
+      const victoryBanner = document.getElementById('matchVictoryBanner');
+      const timerDisplay = document.getElementById('matchTimerDisplay');
+      const bestDisplay = document.getElementById('matchBestTimeDisplay');
 
-      const savedBest = matchBestMap[currentFolderId];
-      document.getElementById('matchBestTimeDisplay').textContent = typeof savedBest === 'number' ? `${savedBest}s` : '--';
+      victoryBanner.classList.add('hidden');
+      grid.classList.remove('hidden');
+      timerDisplay.textContent = '0.0s';
+
+      const bestTime = matchBestMap[currentFolderId];
+      bestDisplay.textContent = typeof bestTime === 'number' ? `${bestTime.toFixed(1)}s` : '--';
 
       const pool = getFolderWords();
-      const grid = document.getElementById('matchGridContainer');
-
-      if (pool.length < 3) {
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-ink-700">Thư mục cần ít nhất 3 từ vựng để chơi Ghép thẻ tốc độ!</div>`;
+      if (pool.length < 2) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-ink-700/75">Thư mục cần ít nhất 2 từ vựng để chơi ghép thẻ tốc độ.</div>`;
         return;
       }
 
-      const chosenWords = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+      const selectedWords = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
       matchCards = [];
-      chosenWords.forEach(w => {
-        matchCards.push({ uid: `${w.id}-zh`, pairId: w.id, type: 'hanzi', text: w.hanzi, sub: '' });
-        matchCards.push({ uid: `${w.id}-vi`, pairId: w.id, type: 'meaning', text: w.meaning, sub: w.pinyin });
+      selectedWords.forEach(w => {
+        matchCards.push({ uid: `h-${w.id}`, pairId: w.id, type: 'hanzi', text: w.hanzi, sub: '' });
+        matchCards.push({ uid: `m-${w.id}`, pairId: w.id, type: 'meaning', text: w.meaning, sub: w.pinyin });
       });
       matchCards.sort(() => Math.random() - 0.5);
 
@@ -2291,88 +2397,77 @@
       matchStartTime = performance.now();
 
       matchTimerInterval = setInterval(() => {
-        const elapsed = ((performance.now() - matchStartTime) / 1000).toFixed(1);
-        document.getElementById('matchTimerDisplay').textContent = `${elapsed}s`;
+        const elapsed = (performance.now() - matchStartTime) / 1000;
+        timerDisplay.textContent = `${elapsed.toFixed(1)}s`;
       }, 100);
 
-      renderMatchGrid();
-    }
-
-    function renderMatchGrid() {
-      const grid = document.getElementById('matchGridContainer');
       grid.innerHTML = matchCards.map((c, idx) => `
         <button onclick="handleMatchCardClick(${idx})" id="match-card-${idx}"
-          class="min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/70 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition-all shadow-2xs select-none">
+          class="min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none">
           ${c.type === 'hanzi'
-            ? `<span class="font-chinese text-2xl sm:text-3xl font-bold text-ink-800">${c.text}</span>`
+            ? `<span class="font-chinese text-2xl font-bold text-ink-800">${c.text}</span>`
             : `<span class="text-xs sm:text-sm font-bold text-ink-800 line-clamp-2">${c.text}</span>
-               <span class="text-[11px] font-semibold text-rosepetal-600 mt-1">${c.sub}</span>`
+               <span class="text-[11px] font-semibold text-rosepetal-600 mt-0.5">${c.sub}</span>`
           }
         </button>
       `).join('');
     }
 
-    function handleMatchCardClick(idx) {
+    async function handleMatchCardClick(idx) {
       const card = matchCards[idx];
       const btn = document.getElementById(`match-card-${idx}`);
-      if (!btn || btn.classList.contains('matched-card')) return;
+      if (!card || !btn || btn.classList.contains('matched-card')) return;
 
-      // Deselect if clicked twice
-      if (matchSelected.length === 1 && matchSelected[0].idx === idx) {
-        btn.classList.remove('border-rosepetal-500', 'bg-rosepetal-100', 'ring-2', 'ring-rosepetal-300');
-        matchSelected = [];
+      if (matchSelected.some(s => s.idx === idx)) {
+        btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none';
+        matchSelected = matchSelected.filter(s => s.idx !== idx);
         return;
       }
 
       if (matchSelected.length >= 2) return;
 
-      btn.classList.add('border-rosepetal-500', 'bg-rosepetal-100', 'ring-2', 'ring-rosepetal-300');
-      if (card.type === 'hanzi') speakText(card.text, 1.1);
-
+      btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-rosepetal-500 bg-rosepetal-100 flex flex-col items-center justify-center text-center transition select-none shadow-soft';
       matchSelected.push({ idx, card, btn });
+      if (card.type === 'hanzi') speakText(card.text, 1.0);
 
       if (matchSelected.length === 2) {
         const [first, second] = matchSelected;
-        if (first.card.pairId === second.card.pairId && first.card.type !== second.card.type) {
-          // Match!
-          first.btn.classList.add('matched-card', 'border-mint-500', 'bg-mint-100');
-          second.btn.classList.add('matched-card', 'border-mint-500', 'bg-mint-100');
+        if (first.card.pairId === second.card.pairId && first.idx !== second.idx) {
+          first.btn.classList.add('matched-card');
+          second.btn.classList.add('matched-card');
           matchSelected = [];
           matchMatchedCount++;
 
           if (matchMatchedCount === matchCards.length / 2) {
             clearInterval(matchTimerInterval);
-            const finalSec = ((performance.now() - matchStartTime) / 1000).toFixed(1);
-            document.getElementById('matchTimerDisplay').textContent = `${finalSec}s`;
-            const prevBest = parseFloat(matchBestMap[currentFolderId]);
-            let recordMsg = `Thời gian hoàn thành: ${finalSec} giây`;
-            if (!prevBest || parseFloat(finalSec) < prevBest) {
-              const bestNum = parseFloat(finalSec);
-              matchBestMap[currentFolderId] = bestNum;
-              document.getElementById('matchBestTimeDisplay').textContent = `${finalSec}s`;
-              recordMsg = `🏆 KỶ LỤC MỚI CỦA ALICE: ${finalSec} giây!`;
-              setMetaInDB('matchBest', matchBestMap).catch(err => console.error('Lỗi lưu kỷ lục ghép thẻ:', err));
-            }
-
-            document.getElementById('matchFinalTimeMsg').textContent = recordMsg;
+            const finalSec = (performance.now() - matchStartTime) / 1000;
+            document.getElementById('matchTimerDisplay').textContent = `${finalSec.toFixed(1)}s`;
+            document.getElementById('matchFinalTimeMsg').textContent = `Thời gian hoàn thành: ${finalSec.toFixed(1)} giây`;
             document.getElementById('matchVictoryBanner').classList.remove('hidden');
             recordStudyActivity();
+
+            const prevBest = matchBestMap[currentFolderId];
+            if (typeof prevBest !== 'number' || finalSec < prevBest) {
+              matchBestMap[currentFolderId] = finalSec;
+              document.getElementById('matchBestTimeDisplay').textContent = `${finalSec.toFixed(1)}s`;
+              setMetaInDB('matchBest', matchBestMap).catch(err => console.error(err));
+              showToast(`Kỷ lục mới: ${finalSec.toFixed(1)} giây!`, '🏆');
+            }
           }
         } else {
-          // Mismatch
-          first.btn.classList.add('shake-card', 'border-red-400', 'bg-red-50');
-          second.btn.classList.add('shake-card', 'border-red-400', 'bg-red-50');
+          first.btn.classList.add('shake-card');
+          second.btn.classList.add('shake-card');
           setTimeout(() => {
-            first.btn.classList.remove('shake-card', 'border-red-400', 'bg-red-50', 'border-rosepetal-500', 'bg-rosepetal-100', 'ring-2', 'ring-rosepetal-300');
-            second.btn.classList.remove('shake-card', 'border-red-400', 'bg-red-50', 'border-rosepetal-500', 'bg-rosepetal-100', 'ring-2', 'ring-rosepetal-300');
+            first.btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none';
+            second.btn.className = 'min-h-[88px] p-3 rounded-2xl border-2 border-blush-200 bg-blush-50/60 hover:border-rosepetal-400 hover:bg-white flex flex-col items-center justify-center text-center transition select-none';
             matchSelected = [];
-          }, 360);
+          }, 340);
         }
       }
     }
 
     // =========================================================================
-    // 9. TAB 5: STROKE ORDER (HANZIWRITER) & FREEHAND CANVAS
+    // 9. TAB 5: STROKE ORDER (HANZIWRITER) & FREEHAND CALLIGRAPHY PAD
     // =========================================================================
     function openStrokeForWord(wordId) {
       const targetWord = words.find(w => w.id === wordId);
@@ -2398,11 +2493,11 @@
         const active = w.id === currentWritingWord.id;
         return `
           <button onclick="selectWritingWord('${w.id}')" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition ${
-            active ? 'bg-rosepetal-500 text-white font-bold shadow-2xs' : 'hover:bg-blush-100 text-ink-800'
+            active ? 'bg-rosepetal-500 text-white font-semibold shadow-2xs' : 'hover:bg-blush-100 text-ink-800'
           }">
             <div class="flex items-center gap-2.5">
               <span class="font-chinese text-lg font-bold">${w.hanzi}</span>
-              <span class="text-xs ${active ? 'text-white/90' : 'text-rosepetal-600 font-semibold'}">${w.pinyin}</span>
+              <span class="text-xs ${active ? 'text-white/90' : 'text-rosepetal-600'}">${w.pinyin}</span>
             </div>
             <span class="text-xs truncate max-w-[110px] ${active ? 'text-white/90' : 'text-ink-700/70'}">${w.meaning}</span>
           </button>
@@ -2442,7 +2537,7 @@
       }
 
       pillsContainer.innerHTML = chars.map((ch, i) => `
-        <button onclick="selectSingleCharToWrite('${ch}')"
+        <button onclick="selectSingleCharToWrite('${ch}')" id="char-pill-${i}"
           class="char-pill-btn w-9 h-9 rounded-xl font-chinese text-lg font-bold border transition ${
             i === 0 ? 'bg-rosepetal-500 text-white border-rosepetal-500 shadow-2xs' : 'bg-blush-50 text-ink-800 border-blush-200 hover:bg-rosepetal-100'
           }">
@@ -2473,13 +2568,18 @@
       document.getElementById('hanziQuizFeedback').textContent = 'Bấm "Tập tô chấm điểm" rồi viết theo thứ tự nét trên ô Mễ Tự Cách.';
 
       try {
+        if (typeof HanziWriter === 'undefined') {
+          targetEl.innerHTML = `<span class="font-chinese text-[130px] text-ink-800">${char}</span>`;
+          document.getElementById('strokeStatusBadge').textContent = 'Chế độ tĩnh';
+          return;
+        }
         hanziWriterInstance = HanziWriter.create('hanziWriterTarget', char, {
           width: 220,
           height: 220,
           padding: 14,
           showOutline: true,
           strokeAnimationSpeed: 1,
-          delayBetweenStrokes: 240,
+          delayBetweenStrokes: 250,
           strokeColor: '#3B2D34',
           radicalColor: '#EC4899',
           outlineColor: '#FCE7F3',
@@ -2508,7 +2608,7 @@
 
     function startHanziStrokeQuiz() {
       if (!hanziWriterInstance) return;
-      document.getElementById('strokeStatusBadge').textContent = 'Tập tô chấm điểm';
+      document.getElementById('strokeStatusBadge').textContent = 'Chế độ tập tô';
       document.getElementById('hanziQuizFeedback').textContent = `Hãy viết nét đầu tiên của chữ "${currentWritingChar}"...`;
 
       hanziWriterInstance.quiz({
@@ -2529,6 +2629,7 @@
 
     function initFreehandCanvas() {
       const canvas = document.getElementById('freehandCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let drawing = false;
 
@@ -2579,23 +2680,26 @@
 
     function toggleBrushColor() {
       brushColorIndex = (brushColorIndex + 1) % brushColors.length;
+      const color = brushColors[brushColorIndex];
       const btn = document.getElementById('brushColorBtn');
-      btn.style.backgroundColor = brushColors[brushColorIndex];
+      if (btn) btn.style.backgroundColor = color;
     }
 
     function clearFreehandCanvas() {
       const canvas = document.getElementById('freehandCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
     function drawWatermarkOnCanvas() {
-      const show = document.getElementById('toggleWatermarkChar').checked;
-      document.getElementById('canvasWatermark').textContent = show ? currentWritingChar : '';
+      const show = document.getElementById('toggleWatermarkChar')?.checked;
+      const wm = document.getElementById('canvasWatermark');
+      if (wm) wm.textContent = show ? currentWritingChar : '';
     }
 
     // =========================================================================
-    // 10. TAB 6: REFLEX QUIZ
+    // 10. TAB 6: REFLEX QUIZ ENGINE
     // =========================================================================
     function resetQuizToSetup() {
       document.getElementById('quizSetupPanel').classList.remove('hidden');
@@ -2665,11 +2769,11 @@
       grid.innerHTML = q.options.map((opt, idx) => {
         let labelHtml = '';
         if (quizMode === 'hanzi-to-meaning') {
-          labelHtml = `<span class="font-bold text-sm sm:text-base">${opt.meaning}</span>`;
+          labelHtml = `<span class="font-semibold text-sm sm:text-base">${opt.meaning}</span>`;
         } else {
           labelHtml = `
             <span class="font-chinese text-xl font-bold block">${opt.hanzi}</span>
-            <span class="text-xs text-rosepetal-600 font-bold">${opt.pinyin}</span>
+            <span class="text-xs text-rosepetal-600 font-medium">${opt.pinyin}</span>
           `;
         }
 
@@ -2725,7 +2829,7 @@
         if (realWord) {
           realWord.starred = true;
           refreshCountersAndStorageUI();
-          putSingleWordToDB(realWord).catch(err => console.error('Lỗi lưu từ khó trắc nghiệm:', err));
+          putSingleWordToDB(realWord).catch(err => console.error(err));
         }
       }
     }
@@ -2742,19 +2846,220 @@
     }
 
     // =========================================================================
-    // 11. ADD WORD MODAL, BULK IMPORT, SAMPLE CSV & JSON BACKUP
+    // 11. ADD WORD MODAL, IMAGE HANDLING, EXCEL / CSV IMPORT & JSON BACKUP
     // =========================================================================
+    let pendingSingleImageData = '';
+    let quickImageTargetWordId = null;
+    let pendingSingleWordCandidate = null;
+    let pendingSingleExistingId = null;
+    let pendingBulkParsedBatch = null;
+    let pendingBulkTargetFolder = null;
+
+    function compressImageFileToDataURL(file, maxDim = 420, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Không thể đọc định dạng ảnh'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Lỗi đọc tệp ảnh'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSingleImageFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFileToDataURL(file);
+        pendingSingleImageData = compressed;
+        document.getElementById('inputImageUrl').value = '';
+        showSingleImagePreview(compressed);
+        showToast('Đã tải ảnh minh họa lên!', '🖼️');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể xử lý tệp hình ảnh này.', '⚠️');
+      }
+      event.target.value = '';
+    }
+
+    function previewSingleImageUrl(url) {
+      const clean = url.trim();
+      pendingSingleImageData = clean;
+      if (clean) showSingleImagePreview(clean);
+      else clearSingleWordImage();
+    }
+
+    function showSingleImagePreview(src) {
+      const wrap = document.getElementById('singleImagePreviewWrap');
+      const img = document.getElementById('singleImagePreview');
+      const clearBtn = document.getElementById('clearSingleImageBtn');
+      img.src = src;
+      wrap.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+    }
+
+    function clearSingleWordImage() {
+      pendingSingleImageData = '';
+      const urlInput = document.getElementById('inputImageUrl');
+      if (urlInput) urlInput.value = '';
+      document.getElementById('singleImagePreviewWrap')?.classList.add('hidden');
+      document.getElementById('clearSingleImageBtn')?.classList.add('hidden');
+    }
+
+    function triggerQuickWordImageUpload(wordId) {
+      quickImageTargetWordId = wordId;
+      let picker = document.getElementById('quickWordImageInput');
+      if (!picker) {
+        picker = document.createElement('input');
+        picker.type = 'file';
+        picker.id = 'quickWordImageInput';
+        picker.accept = 'image/*';
+        picker.className = 'hidden';
+        picker.onchange = async (e) => {
+          const file = e.target.files?.[0];
+          if (!file || !quickImageTargetWordId) return;
+          const target = words.find(item => item.id === quickImageTargetWordId);
+          if (!target) return;
+          try {
+            target.image = await compressImageFileToDataURL(file);
+            await putSingleWordToDB(target);
+            renderWordList();
+            showToast(`Đã cập nhật hình ảnh cho "${target.hanzi}"!`, '🖼️');
+          } catch (err) {
+            console.error(err);
+            showToast('Không thể tải ảnh lên cho từ này.', '⚠️');
+          }
+          e.target.value = '';
+        };
+        document.body.appendChild(picker);
+      }
+      picker.click();
+    }
+
+    function openWordImageModal(wordId) {
+      const w = words.find(item => item.id === wordId);
+      if (!w || !w.image) return;
+      let lightbox = document.getElementById('wordImageLightbox');
+      if (!lightbox) {
+        lightbox = document.createElement('div');
+        lightbox.id = 'wordImageLightbox';
+        lightbox.className = 'fixed inset-0 z-50 bg-ink-800/70 backdrop-blur-xs flex items-center justify-center p-4';
+        lightbox.onclick = () => lightbox.classList.add('hidden');
+        lightbox.innerHTML = `
+          <div class="bg-white rounded-3xl p-4 max-w-md w-full border border-blush-200 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+              <div>
+                <span id="lightboxHanzi" class="font-chinese text-2xl font-bold text-ink-800"></span>
+                <span id="lightboxPinyin" class="text-sm font-bold text-rosepetal-600 ml-2"></span>
+              </div>
+              <button onclick="document.getElementById('wordImageLightbox').classList.add('hidden')" class="p-1.5 rounded-xl bg-blush-100 text-ink-700 hover:bg-blush-200">✕</button>
+            </div>
+            <img id="lightboxImg" src="" alt="" class="w-full max-h-[65vh] object-contain rounded-2xl bg-blush-50 border border-blush-100" />
+            <p id="lightboxMeaning" class="text-sm font-bold text-center text-ink-800"></p>
+          </div>
+        `;
+        document.body.appendChild(lightbox);
+      }
+      document.getElementById('lightboxHanzi').textContent = w.hanzi;
+      document.getElementById('lightboxPinyin').textContent = w.pinyin;
+      document.getElementById('lightboxImg').src = w.image;
+      document.getElementById('lightboxMeaning').textContent = w.meaning;
+      lightbox.classList.remove('hidden');
+    }
+
+    async function handleExcelFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const fileLabel = document.getElementById('selectedExcelFileName');
+      fileLabel.textContent = `⏳ Đang đọc tệp: ${file.name}...`;
+      fileLabel.classList.remove('hidden');
+
+      try {
+        const buffer = await file.arrayBuffer();
+        if (typeof XLSX === 'undefined') {
+          // Fallback plain text reader for CSV/TXT if SheetJS hasn't loaded
+          const text = new TextDecoder('utf-8').decode(buffer);
+          document.getElementById('bulkTextarea').value = text.trim();
+          fileLabel.textContent = `✓ Đã nạp nội dung từ tệp: ${file.name}`;
+          showToast('Đã đọc tệp văn bản/CSV vào khung nhập!', '📄');
+          event.target.value = '';
+          return;
+        }
+
+        const workbook = XLSX.read(buffer, { type: 'array' });
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+        const formattedLines = rows
+          .filter(row => Array.isArray(row) && row.some(cell => String(cell).trim() !== ''))
+          .map(row => row.map(cell => String(cell).replace(/[\r\n]+/g, ' ').trim()).join(' | '));
+
+        if (formattedLines.length === 0) {
+          fileLabel.textContent = `⚠️ Tệp ${file.name} không có dữ liệu.`;
+          showToast('Tệp Excel trống, vui lòng kiểm tra lại!', '⚠️');
+        } else {
+          document.getElementById('bulkTextarea').value = formattedLines.join('\n');
+          fileLabel.textContent = `✓ Đã đọc ${formattedLines.length.toLocaleString('vi-VN')} dòng từ "${file.name}". Bấm "Nhập danh sách từ" để lưu!`;
+          showToast(`Đã đọc ${formattedLines.length.toLocaleString('vi-VN')} dòng từ Excel!`, '📊');
+        }
+      } catch (err) {
+        console.error('Lỗi đọc file Excel:', err);
+        fileLabel.textContent = `✕ Lỗi khi đọc tệp ${file.name}.`;
+        showToast('Không thể đọc file Excel này. Hãy thử lưu dưới dạng .xlsx hoặc .csv!', '⚠️');
+      }
+      event.target.value = '';
+    }
+
     function openAddWordModal() {
       const modal = document.getElementById('addWordModal');
       const select = document.getElementById('modalTargetFolder');
       if (currentFolderId !== 'starred' && currentFolderId !== 'srs-due') {
         select.value = currentFolderId;
       }
+      hideSingleDuplicateBox();
+      hideBulkDuplicateBox();
       modal.classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function closeAddWordModal() {
+      hideSingleDuplicateBox();
+      hideBulkDuplicateBox();
       document.getElementById('addWordModal').classList.add('hidden');
+    }
+
+    function hideSingleDuplicateBox() {
+      pendingSingleWordCandidate = null;
+      pendingSingleExistingId = null;
+      document.getElementById('singleDuplicateBox')?.classList.add('hidden');
+    }
+
+    function hideBulkDuplicateBox() {
+      pendingBulkParsedBatch = null;
+      pendingBulkTargetFolder = null;
+      document.getElementById('bulkDuplicateBox')?.classList.add('hidden');
     }
 
     function switchAddModalTab(mode) {
@@ -2795,18 +3100,71 @@
         document.getElementById('inputEmoji').value.trim() || '🌸',
         document.getElementById('inputRadical').value.trim(),
         document.getElementById('inputExampleZh').value.trim(),
-        '',
-        document.getElementById('inputExampleVi').value.trim()
+        document.getElementById('inputExamplePy').value.trim(),
+        document.getElementById('inputExampleVi').value.trim(),
+        pendingSingleImageData
       );
       newWord.id = 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
 
-      words.unshift(newWord);
+      const existing = words.find(w => w.folderId === targetFolder && w.hanzi === hanzi);
+      if (existing) {
+        pendingSingleWordCandidate = newWord;
+        pendingSingleExistingId = existing.id;
+        const dupBox = document.getElementById('singleDuplicateBox');
+        const dupMsg = document.getElementById('singleDuplicateMsg');
+        dupMsg.textContent = `⚠️ Từ "${hanzi}" (${existing.pinyin} — ${existing.meaning}) đã có sẵn trong thư mục này. Alice muốn xử lý thế nào?`;
+        dupBox.classList.remove('hidden');
+        return;
+      }
+
+      await commitSingleWord(newWord, targetFolder, 'add');
+    }
+
+    async function resolveSingleDuplicate(action) {
+      if (!pendingSingleWordCandidate) return;
+      const candidate = pendingSingleWordCandidate;
+      const existingId = pendingSingleExistingId;
+      const targetFolder = candidate.folderId;
+
+      if (action === 'skip') {
+        hideSingleDuplicateBox();
+        showToast(`Đã bỏ qua từ trùng "${candidate.hanzi}".`, '⏭️');
+        return;
+      }
+
+      if (action === 'replace' && existingId) {
+        const idx = words.findIndex(w => w.id === existingId);
+        if (idx !== -1) {
+          const old = words[idx];
+          candidate.id = old.id;
+          candidate.interval = old.interval;
+          candidate.ease = old.ease;
+          candidate.dueDate = old.dueDate;
+          candidate.starred = old.starred;
+          candidate.mastered = old.mastered;
+          if (!candidate.image && old.image) candidate.image = old.image;
+          words[idx] = candidate;
+        } else {
+          words.unshift(candidate);
+        }
+        await commitSingleWord(candidate, targetFolder, 'replace');
+        return;
+      }
+
+      await commitSingleWord(candidate, targetFolder, 'add');
+    }
+
+    async function commitSingleWord(wordObj, targetFolder, mode) {
+      if (mode === 'add') {
+        words.unshift(wordObj);
+      }
       refreshCountersAndStorageUI();
       document.getElementById('singleWordForm').reset();
+      clearSingleWordImage();
       closeAddWordModal();
 
       try {
-        await putSingleWordToDB(newWord);
+        await putSingleWordToDB(wordObj);
       } catch (err) {
         console.error('Lỗi lưu từ mới vào IndexedDB:', err);
       }
@@ -2817,7 +3175,12 @@
         populateLessonFilter();
         refreshCurrentTabView();
       }
-      showToast(`Đã thêm "${hanzi}" vào IndexedDB!`, '🌸');
+      showToast(
+        mode === 'replace'
+          ? `Đã ghi đè cập nhật từ "${wordObj.hanzi}"!`
+          : `Đã thêm "${wordObj.hanzi}" vào IndexedDB!`,
+        mode === 'replace' ? '🔄' : '🌸'
+      );
     }
 
     async function handleBulkImport() {
@@ -2842,6 +3205,54 @@
         if (parts[0] && (parts[0].toLowerCase() === 'chữ hán' || parts[0].toLowerCase() === 'hanzi')) continue;
 
         if (parts.length >= 3 && parts[0] && parts[2]) {
+          // Support 10-column layout (with Cấu tạo chữ & Bộ thủ at index 5), 9-column, and legacy 8-column layouts
+          let radicalInfo = '';
+          let exampleCn = '';
+          let examplePy = '';
+          let exampleVi = '';
+          let imageVal = '';
+
+          if (parts.length >= 10) {
+            radicalInfo = parts[5] || '';
+            exampleCn = parts[6] || '';
+            examplePy = parts[7] || '';
+            exampleVi = parts[8] || '';
+            imageVal = parts[9] || '';
+          } else if (parts.length === 9) {
+            // Check if parts[8] is an image URL (9-col without radical) or parts[5] is radical analysis
+            const col8 = parts[8] || '';
+            if (/^https?:\/\//i.test(col8) || col8.startsWith('data:image/')) {
+              exampleCn = parts[5] || '';
+              examplePy = parts[6] || '';
+              exampleVi = parts[7] || '';
+              imageVal = col8;
+            } else {
+              radicalInfo = parts[5] || '';
+              exampleCn = parts[6] || '';
+              examplePy = parts[7] || '';
+              exampleVi = col8;
+            }
+          } else if (parts.length === 8) {
+            exampleCn = parts[5] || '';
+            examplePy = parts[6] || '';
+            exampleVi = parts[7] || '';
+          } else {
+            // 6 or 7 columns: check if parts[5] is radical or Chinese example
+            const col5 = parts[5] || '';
+            const col6 = parts[6] || '';
+            if (col5.includes('bộ ') || col5.includes('Bộ ') || col5.includes('+')) {
+              radicalInfo = col5;
+              exampleCn = col6;
+            } else {
+              exampleCn = col5;
+              if (/^https?:\/\//i.test(col6) || col6.startsWith('data:image/')) {
+                imageVal = col6;
+              } else {
+                exampleVi = col6;
+              }
+            }
+          }
+
           const item = createWord(
             targetFolder,
             parts[4] || 'Từ nhập thêm',
@@ -2850,10 +3261,11 @@
             parts[2],
             (parts[3] || '').toUpperCase(),
             '🌸',
-            '',
-            parts[5] || '',
-            '',
-            parts[6] || ''
+            radicalInfo,
+            exampleCn,
+            examplePy,
+            exampleVi,
+            imageVal
           );
           item.id = `bulk-${baseStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
           parsedBatch.push(item);
@@ -2865,6 +3277,108 @@
         return;
       }
 
+      // Check for duplicates against existing words in targetFolder (and internal duplicates in batch)
+      const existingByHanzi = new Map();
+      words.forEach(w => {
+        if (w.folderId === targetFolder && !existingByHanzi.has(w.hanzi)) {
+          existingByHanzi.set(w.hanzi, w);
+        }
+      });
+
+      const seenInBatch = new Set();
+      const duplicateHanziList = [];
+      parsedBatch.forEach(item => {
+        if (existingByHanzi.has(item.hanzi) || seenInBatch.has(item.hanzi)) {
+          duplicateHanziList.push(item.hanzi);
+        }
+        seenInBatch.add(item.hanzi);
+      });
+
+      if (duplicateHanziList.length > 0) {
+        pendingBulkParsedBatch = parsedBatch;
+        pendingBulkTargetFolder = targetFolder;
+        const uniqueDupSample = [...new Set(duplicateHanziList)].slice(0, 8).join(', ');
+        document.getElementById('bulkDuplicateSummary').textContent =
+          `Phát hiện ${duplicateHanziList.length.toLocaleString('vi-VN')} từ trùng lặp trên tổng số ${parsedBatch.length.toLocaleString('vi-VN')} dòng!`;
+        document.getElementById('bulkDuplicateSamples').textContent =
+          `Ví dụ từ trùng: ${uniqueDupSample}${duplicateHanziList.length > 8 ? '...' : ''}. Alice muốn bỏ qua hay ghi đè các từ trùng?`;
+        document.getElementById('bulkDuplicateBox').classList.remove('hidden');
+        return;
+      }
+
+      await runBulkImportCommit(parsedBatch, targetFolder, 'skip');
+    }
+
+    async function executeBulkImportWithPolicy(policy) {
+      if (!pendingBulkParsedBatch || !pendingBulkTargetFolder) return;
+      const batch = pendingBulkParsedBatch;
+      const targetFolder = pendingBulkTargetFolder;
+      hideBulkDuplicateBox();
+      await runBulkImportCommit(batch, targetFolder, policy);
+    }
+
+    async function runBulkImportCommit(parsedBatch, targetFolder, policy) {
+      const existingMap = new Map();
+      words.forEach((w, idx) => {
+        if (w.folderId === targetFolder && !existingMap.has(w.hanzi)) {
+          existingMap.set(w.hanzi, { word: w, index: idx });
+        }
+      });
+
+      const toPutInDB = [];
+      const newAdditions = [];
+      const seenBatch = new Set();
+      let skippedCount = 0;
+      let replacedCount = 0;
+
+      for (const item of parsedBatch) {
+        const existingEntry = existingMap.get(item.hanzi);
+
+        if (policy === 'skip') {
+          if (existingEntry || seenBatch.has(item.hanzi)) {
+            skippedCount++;
+            continue;
+          }
+          seenBatch.add(item.hanzi);
+          newAdditions.push(item);
+          toPutInDB.push(item);
+        } else {
+          // policy === 'replace'
+          if (existingEntry) {
+            const old = existingEntry.word;
+            item.id = old.id;
+            item.interval = old.interval;
+            item.ease = old.ease;
+            item.dueDate = old.dueDate;
+            item.starred = old.starred;
+            item.mastered = old.mastered;
+            if (!item.image && old.image) item.image = old.image;
+            words[existingEntry.index] = item;
+            toPutInDB.push(item);
+            if (!seenBatch.has(item.hanzi)) {
+              replacedCount++;
+              seenBatch.add(item.hanzi);
+            }
+          } else if (seenBatch.has(item.hanzi)) {
+            const prevIdx = newAdditions.findIndex(w => w.hanzi === item.hanzi);
+            if (prevIdx !== -1) {
+              item.id = newAdditions[prevIdx].id;
+              newAdditions[prevIdx] = item;
+              toPutInDB.push(item);
+            }
+          } else {
+            seenBatch.add(item.hanzi);
+            newAdditions.push(item);
+            toPutInDB.push(item);
+          }
+        }
+      }
+
+      if (toPutInDB.length === 0) {
+        showToast(`Đã bỏ qua toàn bộ ${skippedCount.toLocaleString('vi-VN')} từ trùng lặp!`, '⏭️');
+        return;
+      }
+
       const submitBtn = document.getElementById('bulkImportSubmitBtn');
       const progressWrap = document.getElementById('bulkImportProgressWrap');
       const progressText = document.getElementById('bulkImportProgressText');
@@ -2873,24 +3387,32 @@
 
       submitBtn.disabled = true;
       progressWrap.classList.remove('hidden');
-      progressText.textContent = `Đang ghi ${parsedBatch.length.toLocaleString('vi-VN')} từ vào IndexedDB...`;
+      progressText.textContent = `Đang ghi ${toPutInDB.length.toLocaleString('vi-VN')} từ vào IndexedDB...`;
       progressPercent.textContent = '0%';
       progressBar.style.width = '0%';
 
       try {
-        await saveWordsChunkedToDB(parsedBatch, (done, total) => {
+        await saveWordsChunkedToDB(toPutInDB, (done, total) => {
           const pct = Math.round((done / total) * 100);
           progressPercent.textContent = `${pct}%`;
           progressBar.style.width = `${pct}%`;
           progressText.textContent = `Đã lưu ${done.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')} từ...`;
         });
 
-        words = parsedBatch.concat(words);
+        if (newAdditions.length > 0) {
+          words = newAdditions.concat(words);
+        }
         refreshCountersAndStorageUI();
         document.getElementById('bulkTextarea').value = '';
+        document.getElementById('selectedExcelFileName')?.classList.add('hidden');
         closeAddWordModal();
         selectFolder(targetFolder);
-        showToast(`Đã nhập thành công ${parsedBatch.length.toLocaleString('vi-VN')} từ vào IndexedDB!`, '🎉');
+
+        const summaryParts = [];
+        if (newAdditions.length > 0) summaryParts.push(`thêm ${newAdditions.length.toLocaleString('vi-VN')} từ mới`);
+        if (replacedCount > 0) summaryParts.push(`ghi đè ${replacedCount.toLocaleString('vi-VN')} từ`);
+        if (skippedCount > 0) summaryParts.push(`bỏ qua ${skippedCount.toLocaleString('vi-VN')} từ trùng`);
+        showToast(`Hoàn tất: ${summaryParts.join(', ')}!`, '🎉');
       } catch (err) {
         console.error('Lỗi nhập hàng loạt vào IndexedDB:', err);
         showToast('Có lỗi khi ghi dữ liệu vào IndexedDB.', '⚠️');
@@ -2901,10 +3423,10 @@
     }
 
     function downloadSampleCSV() {
-      const csvContent = '\uFEFFChữ Hán|Pinyin|Nghĩa Việt|Hán Việt|Bài học|Ví dụ tiếng Trung|Dịch ví dụ\n' +
-        '图书馆|túshūguǎn|Thư viện|ĐỒ THƯ QUÁN|Bài 5|我去图书馆看书。|Tôi đến thư viện đọc sách.\n' +
-        '咖啡|kāfēi|Cà phê|CA PHÊ|Bài 5|我喜欢喝咖啡。|Tôi thích uống cà phê.\n' +
-        '努力|nǔlì|Nỗ lực, cố gắng|NỖ LỰC|Bài 6|我们要努力学习。|Chúng ta cần nỗ lực học tập.';
+      const csvContent = '\uFEFFChữ Hán|Pinyin|Nghĩa Việt|Hán Việt|Bài học|Cấu tạo chữ & Bộ thủ|Ví dụ tiếng Trung|Pinyin ví dụ|Dịch ví dụ|Link ảnh\n' +
+        '你好|nǐ hǎo|Xin chào|NHĨ HẢO|Bài 1|你 (bộ Nhân đứng 亻 + Nhĩ 尔) + 好 (bộ Nữ 女 + Tử 子).|你好！很高兴认识你。|Nǐ hǎo! Hěn gāoxìng rènshi nǐ.|Xin chào! Rất vui được quen biết bạn.|\n' +
+        '图书馆|túshūguǎn|Thư viện|ĐỒ THƯ QUÁN|Bài 5|图 (bộ Vi 囗 + Đông 冬) + 书 (sách) + 馆 (bộ Thực 饣 + Quan 官).|我去图书馆看书。|Wǒ qù túshūguǎn kànshū.|Tôi đến thư viện đọc sách.|\n' +
+        '努力|nǔlì|Nỗ lực, cố gắng|NỖ LỰC|Bài 6|努 (Nô 奴 + Lực 力) + 力 (bộ Lực 力).|我们要努力学习。|Wǒmen yào nǔlì xuéxí.|Chúng ta cần nỗ lực học tập.|';
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2912,7 +3434,7 @@
       a.download = 'mau-nhap-tu-vung-han-ngu-alice.csv';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã tải file mẫu CSV về máy!', '📄');
+      showToast('Đã tải file mẫu CSV (có Cấu tạo chữ & Bộ thủ) về máy!', '📄');
     }
 
     function exportDataJSON() {
@@ -2988,6 +3510,30 @@
     // =========================================================================
     // 12. INITIALIZE ON WINDOW LOAD
     // =========================================================================
+    // 12. KEYBOARD SHORTCUTS FOR FLASHCARD & INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    document.addEventListener('keydown', function (e) {
+      if (currentTab !== 'flashcard') return;
+
+      // Ignore shortcuts while typing in inputs/textareas or when modal is open
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const addModal = document.getElementById('addWordModal');
+      if (addModal && !addModal.classList.contains('hidden')) return;
+      if (!fcDeck || fcDeck.length === 0) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextFlashcard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevFlashcard();
+      }
+    });
+
     window.onload = async function () {
       await loadState();
       updateStreakUI();
